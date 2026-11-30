@@ -2,7 +2,7 @@
 
 TypeScript SDK for the Unipile API.
 
-This SDK is only for **Unipile API v2 (BETA)**. Use https://github.com/unipile/unipile-node-sdk for Unipile API v1.
+This SDK is only for **Unipile API v2**. Use https://github.com/unipile/unipile-node-sdk for Unipile API v1.
 
 ## Installation
 
@@ -12,11 +12,30 @@ npm install @unipile/sdk
 
 ## Usage
 
-```ts
-import { UnipileMessaging } from "unipile";
+Set `UNIPILE_API_KEY` in your environment and configure the shared client once at startup. SDK classes use this client by default.
 
-const key = "apikey";
-const messagingApi = new UnipileMessaging({ key });
+```ts
+import { client, UnipileAccounts } from "@unipile/sdk";
+
+client.setConfig({ auth: process.env.UNIPILE_API_KEY });
+
+const accounts = new UnipileAccounts();
+const { data } = await accounts.listAccounts();
+```
+
+If you need different credentials for an instance, pass it a dedicated client.
+
+```ts
+import { createClient, UnipileAccounts } from "@unipile/sdk";
+
+const accounts = new UnipileAccounts({
+  client: createClient({
+    baseUrl: "https://api.unipile.com",
+    auth: process.env.UNIPILE_API_KEY,
+  }),
+});
+
+const { data } = await accounts.listAccounts();
 ```
 
 For endpoint details, see the Unipile v2 API documentation.
