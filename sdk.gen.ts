@@ -2,7 +2,7 @@
 
 import type { Client, Options as Options2, TDataShape } from './client';
 import { client } from './client.gen';
-import type { AcceptChatRequestData, AcceptChatRequestResponses, AcceptCommunityJoinRequestData, AcceptCommunityJoinRequestResponses, AcceptRelationRequestData, AcceptRelationRequestResponses, AddCommunityChatData, AddCommunityChatResponses, AddCommunityMemberData, AddCommunityMemberResponses, AddEventAttendeeData, AddEventAttendeeResponses, AddGroupMemberData, AddGroupMemberResponses, AddMessageReactionData, AddMessageReactionResponses, AddParticipantData, AddParticipantResponses, AddPostCommentData, AddPostCommentReactionData, AddPostCommentReactionResponses, AddPostCommentResponses, AddPostReactionData, AddPostReactionResponses, BlockUserData, BlockUserResponses, BrowseSalesAccountListData, BrowseSalesAccountListResponses, BrowseSalesLeadListData, BrowseSalesLeadListResponses, CancelCalendarEventData, CancelCalendarEventResponses, CancelCommunityJoinRequestData, CancelCommunityJoinRequestResponses, CancelRelationRequestData, CancelRelationRequestResponses, CloseClassicJobPostingData, CloseClassicJobPostingResponses, CloseRecruiterJobPostingData, CloseRecruiterJobPostingResponses, CreateApiKeyData, CreateApiKeyResponses, CreateAuthLinkData, CreateAuthLinkResponses, CreateCalendarData, CreateCalendarEventData, CreateCalendarEventResponses, CreateCalendarResponses, CreateClassicJobPostingDraftData, CreateClassicJobPostingDraftResponses, CreateCommunityData, CreateCommunityResponses, CreateDraftData, CreateDraftResponses, CreateEmailCategoryData, CreateEmailCategoryResponses, CreateEventData, CreateEventResponses, CreateFolderData, CreateFolderResponses, CreateGroupData, CreateGroupPostData, CreateGroupPostResponses, CreateGroupResponses, CreatePostData, CreatePostResponses, CreateRecruiterHiringProjectData, CreateRecruiterHiringProjectResponses, CreateRecruiterJobPostingDraftInExistingProjectData, CreateRecruiterJobPostingDraftInExistingProjectResponses, CreateRecruiterJobPostingDraftInNewProjectData, CreateRecruiterJobPostingDraftInNewProjectResponses, CreateRelationRequestData, CreateRelationRequestResponses, CreateScopeData, CreateScopeResponses, CreateStoryData, CreateStoryResponses, CreateWebhookEndpointData, CreateWebhookEndpointResponses, DeleteApiKeyData, DeleteApiKeyResponses, DeleteCalendarData, DeleteCalendarEventData, DeleteCalendarEventResponses, DeleteCalendarResponses, DeleteChatData, DeleteChatResponses, DeleteDraftData, DeleteDraftResponses, DeleteEmailCategoryData, DeleteEmailCategoryResponses, DeleteEventData, DeleteEventResponses, DeleteFolderData, DeleteFolderResponses, DeleteMessageData, DeleteMessageResponses, DeletePostCommentData, DeletePostCommentResponses, DeletePostData, DeletePostResponses, DeleteRelationData, DeleteRelationResponses, DeleteScopeData, DeleteScopeResponses, DeleteWebhookEndpointData, DeleteWebhookEndpointResponses, EditClassicJobPostingData, EditClassicJobPostingResponses, EditRecruiterHiringProjectData, EditRecruiterHiringProjectResponses, EditRecruiterJobPostingData, EditRecruiterJobPostingResponses, EndorseClassicMemberSkillData, EndorseClassicMemberSkillResponses, FollowUserData, FollowUserResponses, ForwardMessageData, ForwardMessageResponses, GetAccountData, GetAccountResponses, GetAvailableContractsData, GetAvailableContractsResponses, GetCalendarData, GetCalendarEventData, GetCalendarEventListData, GetCalendarEventListResponses, GetCalendarEventResponses, GetCalendarResponses, GetCalendarsListData, GetCalendarsListResponses, GetCategoryEmailsListData, GetCategoryEmailsListResponses, GetChatData, GetChatInviteLinkData, GetChatInviteLinkResponses, GetChatPictureData, GetChatPictureResponses, GetChatResponses, GetChatsListData, GetChatsListResponses, GetClassicApplicantByIdData, GetClassicApplicantByIdResponses, GetClassicApplicantResumeData, GetClassicApplicantResumeResponses, GetClassicApplicantsData, GetClassicApplicantsResponses, GetClassicCompanyProfileData, GetClassicCompanyProfileResponses, GetClassicJobPostingBudgetData, GetClassicJobPostingBudgetResponses, GetClassicJobPostingData, GetClassicJobPostingResponses, GetClassicSearchParametersData, GetClassicSearchParametersResponses, GetCommunityChatsListData, GetCommunityChatsListResponses, GetCommunityData, GetCommunityInviteLinkData, GetCommunityInviteLinkResponses, GetCommunityJoinRequestsListData, GetCommunityJoinRequestsListResponses, GetCommunityMembersListData, GetCommunityMembersListResponses, GetCommunityResponses, GetCompanyFollowInvitationCreditsData, GetCompanyFollowInvitationCreditsResponses, GetContactsListData, GetContactsListResponses, GetDraftData, GetDraftResponses, GetDraftsListData, GetDraftsListResponses, GetEmailAttachmentData, GetEmailAttachmentResponses, GetEmailCategoriesData, GetEmailCategoriesResponses, GetEmailData, GetEmailResponses, GetEmailSendersData, GetEmailSendersResponses, GetEmailsListData, GetEmailsListResponses, GetEventAttendeesListData, GetEventAttendeesListResponses, GetEventData, GetEventResponses, GetFolderData, GetFolderEmailsListData, GetFolderEmailsListResponses, GetFolderResponses, GetFoldersListData, GetFoldersListResponses, GetGroupData, GetGroupEventsListData, GetGroupEventsListResponses, GetGroupMembersListData, GetGroupMembersListResponses, GetGroupPostsListData, GetGroupPostsListResponses, GetGroupResponses, GetInboxChatsListData, GetInboxChatsListResponses, GetInboxesListData, GetInboxesListResponses, GetInmailCreditsData, GetInmailCreditsResponses, GetManagedCompanyPagesData, GetManagedCompanyPagesResponses, GetMessageAttachmentData, GetMessageAttachmentResponses, GetMessageData, GetMessageReactionsListData, GetMessageReactionsListResponses, GetMessageResponses, GetMessagesListData, GetMessagesListResponses, GetParticipantsListData, GetParticipantsListResponses, GetPostCommentReactionsListData, GetPostCommentReactionsListResponses, GetPostCommentRepliesListData, GetPostCommentRepliesListResponses, GetPostCommentsListData, GetPostCommentsListResponses, GetPostData, GetPostReactionsListData, GetPostReactionsListResponses, GetPostRepostsListData, GetPostRepostsListResponses, GetPostResponses, GetPostsListData, GetPostsListResponses, GetProfileViewsData, GetProfileViewsResponses, GetRecruiterApplicantByIdData, GetRecruiterApplicantByIdResponses, GetRecruiterApplicantResumeData, GetRecruiterApplicantResumeResponses, GetRecruiterHiringProjectData, GetRecruiterHiringProjectListData, GetRecruiterHiringProjectListResponses, GetRecruiterHiringProjectResponses, GetRecruiterJobPostingBudgetData, GetRecruiterJobPostingBudgetResponses, GetRecruiterJobPostingByIdData, GetRecruiterJobPostingByIdResponses, GetRecruiterJobPostingByProjectIdData, GetRecruiterJobPostingByProjectIdResponses, GetRecruiterJobPostingListData, GetRecruiterJobPostingListResponses, GetRecruiterJobSlotsCreditsData, GetRecruiterJobSlotsCreditsResponses, GetRecruiterPipelineCandidatesData, GetRecruiterPipelineCandidatesResponses, GetRecruiterSearchParametersData, GetRecruiterSearchParametersResponses, GetRecruiterTalentPoolApplicantsData, GetRecruiterTalentPoolApplicantsResponses, GetRecruiterTalentPoolApplyStartersData, GetRecruiterTalentPoolApplyStartersResponses, GetRelationRequestsListData, GetRelationRequestsListResponses, GetSalesAccountListsData, GetSalesAccountListsResponses, GetSalesLeadListsData, GetSalesLeadListsResponses, GetSalesSearchParametersData, GetSalesSearchParametersResponses, GetScopeData, GetScopeResponses, GetSearchParametersData, GetSearchParametersResponses, GetThreadData, GetThreadResponses, GetUserChatData, GetUserChatResponses, GetUserCommentsListData, GetUserCommentsListResponses, GetUserPictureData, GetUserPictureResponses, GetUserPresenceData, GetUserPresenceResponses, GetUserProfileData, GetUserProfileResponses, GetUserReactionsListData, GetUserReactionsListResponses, GetUserRelationsData, GetUserRelationsResponses, GetV2Data, GetV2Responses, GetWebhookEndpointData, GetWebhookEndpointResponses, JoinChatData, JoinChatResponses, JoinCommunityData, JoinCommunityResponses, JoinGroupData, JoinGroupResponses, LeaveCommunityData, LeaveCommunityResponses, ListAccountsData, ListAccountsResponses, ListApiKeysData, ListApiKeysResponses, ListClassicUserJobPostingsData, ListClassicUserJobPostingsResponses, ListPollVotesData, ListPollVotesResponses, ListScopesData, ListScopesResponses, ListUserFollowersData, ListUserFollowersResponses, ListUserFollowingData, ListUserFollowingResponses, ListWebhookConversationsData, ListWebhookConversationsResponses, ListWebhookEndpointsData, ListWebhookEndpointsResponses, ModifyEmailData, ModifyEmailResponses, ModifyMessageData, ModifyMessageResponses, PerformClassicCompaniesSearchData, PerformClassicCompaniesSearchResponses, PerformClassicJobsSearchData, PerformClassicJobsSearchResponses, PerformClassicPeopleSearchData, PerformClassicPeopleSearchResponses, PerformClassicPostsSearchData, PerformClassicPostsSearchResponses, PerformClassicSearchFromUrlData, PerformClassicSearchFromUrlResponses, PerformCommunitiesSearchData, PerformCommunitiesSearchResponses, PerformEventsSearchData, PerformEventsSearchResponses, PerformGroupsSearchData, PerformGroupsSearchResponses, PerformPagesSearchData, PerformPagesSearchResponses, PerformPeopleSearchData, PerformPeopleSearchResponses, PerformPostsSearchData, PerformPostsSearchResponses, PerformRecruiterPeopleSearchData, PerformRecruiterPeopleSearchFromTalentPoolData, PerformRecruiterPeopleSearchFromTalentPoolResponses, PerformRecruiterPeopleSearchResponses, PerformRecruiterSearchFromUrlData, PerformRecruiterSearchFromUrlResponses, PerformSalesCompaniesSearchData, PerformSalesCompaniesSearchResponses, PerformSalesPeopleSearchData, PerformSalesPeopleSearchResponses, PerformSalesSearchFromUrlData, PerformSalesSearchFromUrlResponses, PinMessageData, PinMessageResponses, PinPostCommentData, PinPostCommentResponses, ProxyRequestData, ProxyRequestResponses, PublishClassicJobPostingData, PublishClassicJobPostingResponses, PublishRecruiterJobPostingData, PublishRecruiterJobPostingResponses, ReadEmailData, ReadEmailResponses, ReadMessageData, ReadMessageResponses, RemoveAccountData, RemoveAccountResponses, RemoveCommunityChatData, RemoveCommunityChatResponses, RemoveCommunityMemberData, RemoveCommunityMemberResponses, RemoveMessageReactionData, RemoveMessageReactionResponses, RemoveParticipantData, RemoveParticipantResponses, RemovePostCommentReactionData, RemovePostCommentReactionResponses, RemovePostReactionData, RemovePostReactionResponses, ReplayWebhookEventData, ReplayWebhookEventResponses, ReplyToCommentData, ReplyToCommentResponses, RequestCheckpointData, RequestCheckpointResponses, ResendCheckpointData, ResendCheckpointResponses, ResetChatInviteLinkData, ResetChatInviteLinkResponses, ResetCommunityInviteLinkData, ResetCommunityInviteLinkResponses, RestoreCalendarEventData, RestoreCalendarEventResponses, SaveRecruiterCandidateToPipelineData, SaveRecruiterCandidateToPipelineResponses, SaveSalesAccountToListData, SaveSalesAccountToListResponses, SaveSalesLeadToListData, SaveSalesLeadToListResponses, SearchLocationsData, SearchLocationsResponses, SelectContractData, SelectContractResponses, SendCompanyFollowInvitationData, SendCompanyFollowInvitationResponses, SendDraftData, SendDraftResponses, SendEmailData, SendEmailResponses, SendMessageData, SendMessageResponses, SetCalendarEventRsvpData, SetCalendarEventRsvpResponses, SetComposingStatusData, SetComposingStatusResponses, SetEventRsvpData, SetEventRsvpResponses, SetPresenceData, SetPresenceResponses, SignOutOtherRecruiterSessionsData, SignOutOtherRecruiterSessionsResponses, SignOutRecruiterSessionData, SignOutRecruiterSessionResponses, SolveCheckpointData, SolveCheckpointResponses, StarMessageData, StarMessageResponses, StartAuthIntentData, StartAuthIntentResponses, StartChatData, StartChatFromInboxData, StartChatFromInboxResponses, StartChatResponses, SubmitClassicCompanyOtpCodeData, SubmitClassicCompanyOtpCodeResponses, SubmitRecruiterOtpCodeData, SubmitRecruiterOtpCodeResponses, SyncAccountData, SyncAccountResponses, TrashEmailData, TrashEmailResponses, UnblockUserData, UnblockUserResponses, UnfollowUserData, UnfollowUserResponses, UnpinPostCommentData, UnpinPostCommentResponses, UnreadEmailData, UnreadEmailResponses, UpdateAccountData, UpdateAccountResponses, UpdateCalendarData, UpdateCalendarEventData, UpdateCalendarEventResponses, UpdateCalendarResponses, UpdateChatData, UpdateChatResponses, UpdateCommunityData, UpdateCommunityMemberData, UpdateCommunityMemberResponses, UpdateCommunityResponses, UpdateDraftData, UpdateDraftResponses, UpdateFolderData, UpdateFolderResponses, UpdatePostCommentData, UpdatePostCommentResponses, UpdatePostData, UpdatePostResponses, UpdateScopeData, UpdateScopeResponses, UpdateUserProfileData, UpdateUserProfileResponses, UpdateWebhookEndpointData, UpdateWebhookEndpointResponses, VerifyClassicCompanyMemberIdentityData, VerifyClassicCompanyMemberIdentityResponses, VerifyRecruiterCompanyMemberIdentityData, VerifyRecruiterCompanyMemberIdentityResponses, VisitUserProfileData, VisitUserProfileResponses } from './types.gen';
+import type { AcceptChatRequestData, AcceptChatRequestResponses, AcceptCommunityJoinRequestData, AcceptCommunityJoinRequestResponses, AcceptRelationRequestData, AcceptRelationRequestResponses, AddCommunityChatData, AddCommunityChatResponses, AddCommunityMemberData, AddCommunityMemberResponses, AddEventAttendeeData, AddEventAttendeeResponses, AddGroupMemberData, AddGroupMemberResponses, AddMessageReactionData, AddMessageReactionResponses, AddParticipantData, AddParticipantResponses, AddPostCommentData, AddPostCommentReactionData, AddPostCommentReactionResponses, AddPostCommentResponses, AddPostReactionData, AddPostReactionResponses, BlockUserData, BlockUserResponses, BrowseSalesAccountListData, BrowseSalesAccountListResponses, BrowseSalesLeadListData, BrowseSalesLeadListResponses, CancelCalendarEventData, CancelCalendarEventResponses, CancelCommunityJoinRequestData, CancelCommunityJoinRequestResponses, CancelRelationRequestData, CancelRelationRequestResponses, CloseClassicJobPostingData, CloseClassicJobPostingResponses, CloseRecruiterJobPostingData, CloseRecruiterJobPostingResponses, CreateApiKeyData, CreateApiKeyResponses, CreateAuthLinkData, CreateAuthLinkResponses, CreateCalendarData, CreateCalendarEventData, CreateCalendarEventResponses, CreateCalendarResponses, CreateClassicJobPostingDraftData, CreateClassicJobPostingDraftResponses, CreateCommunityData, CreateCommunityResponses, CreateDraftData, CreateDraftResponses, CreateEmailCategoryData, CreateEmailCategoryResponses, CreateEventData, CreateEventResponses, CreateFolderData, CreateFolderResponses, CreateGroupData, CreateGroupPostData, CreateGroupPostResponses, CreateGroupResponses, CreatePostData, CreatePostResponses, CreateRecruiterHiringProjectData, CreateRecruiterHiringProjectResponses, CreateRecruiterJobPostingDraftInExistingProjectData, CreateRecruiterJobPostingDraftInExistingProjectResponses, CreateRecruiterJobPostingDraftInNewProjectData, CreateRecruiterJobPostingDraftInNewProjectResponses, CreateRelationRequestData, CreateRelationRequestResponses, CreateScopeData, CreateScopeResponses, CreateStoryData, CreateStoryResponses, CreateWebhookEndpointData, CreateWebhookEndpointResponses, DeleteApiKeyData, DeleteApiKeyResponses, DeleteCalendarData, DeleteCalendarEventData, DeleteCalendarEventResponses, DeleteCalendarResponses, DeleteChatData, DeleteChatResponses, DeleteDraftData, DeleteDraftResponses, DeleteEmailCategoryData, DeleteEmailCategoryResponses, DeleteEventData, DeleteEventResponses, DeleteFolderData, DeleteFolderResponses, DeleteMessageData, DeleteMessageResponses, DeletePostCommentData, DeletePostCommentResponses, DeletePostData, DeletePostResponses, DeleteRelationData, DeleteRelationResponses, DeleteScopeData, DeleteScopeResponses, DeleteWebhookEndpointData, DeleteWebhookEndpointResponses, EditClassicJobPostingData, EditClassicJobPostingResponses, EditRecruiterHiringProjectData, EditRecruiterHiringProjectResponses, EditRecruiterJobPostingData, EditRecruiterJobPostingResponses, EndorseClassicMemberSkillData, EndorseClassicMemberSkillResponses, FollowUserData, FollowUserResponses, ForwardMessageData, ForwardMessageResponses, GetAccountData, GetAccountResponses, GetAvailableContractsData, GetAvailableContractsResponses, GetCalendarData, GetCalendarEventData, GetCalendarEventListData, GetCalendarEventListResponses, GetCalendarEventResponses, GetCalendarResponses, GetCalendarsListData, GetCalendarsListResponses, GetCategoryEmailsListData, GetCategoryEmailsListResponses, GetChatData, GetChatInviteLinkData, GetChatInviteLinkResponses, GetChatPictureData, GetChatPictureResponses, GetChatResponses, GetChatsListData, GetChatsListResponses, GetClassicApplicantByIdData, GetClassicApplicantByIdResponses, GetClassicApplicantResumeData, GetClassicApplicantResumeResponses, GetClassicApplicantsData, GetClassicApplicantsResponses, GetClassicCompanyProfileData, GetClassicCompanyProfileResponses, GetClassicJobPostingBudgetData, GetClassicJobPostingBudgetResponses, GetClassicJobPostingData, GetClassicJobPostingResponses, GetClassicSearchParametersData, GetClassicSearchParametersResponses, GetCommunityChatsListData, GetCommunityChatsListResponses, GetCommunityData, GetCommunityInviteLinkData, GetCommunityInviteLinkResponses, GetCommunityJoinRequestsListData, GetCommunityJoinRequestsListResponses, GetCommunityMembersListData, GetCommunityMembersListResponses, GetCommunityResponses, GetCompanyFollowInvitationCreditsData, GetCompanyFollowInvitationCreditsResponses, GetContactsListData, GetContactsListResponses, GetDraftData, GetDraftResponses, GetDraftsListData, GetDraftsListResponses, GetEmailAttachmentData, GetEmailAttachmentResponses, GetEmailCategoriesData, GetEmailCategoriesResponses, GetEmailData, GetEmailResponses, GetEmailSendersData, GetEmailSendersResponses, GetEmailsListData, GetEmailsListResponses, GetEventAttendeesListData, GetEventAttendeesListResponses, GetEventData, GetEventResponses, GetFolderData, GetFolderEmailsListData, GetFolderEmailsListResponses, GetFolderResponses, GetFoldersListData, GetFoldersListResponses, GetGroupData, GetGroupEventsListData, GetGroupEventsListResponses, GetGroupMembersListData, GetGroupMembersListResponses, GetGroupPostsListData, GetGroupPostsListResponses, GetGroupResponses, GetInboxChatsListData, GetInboxChatsListResponses, GetInboxesListData, GetInboxesListResponses, GetInmailCreditsData, GetInmailCreditsResponses, GetManagedCompanyPagesData, GetManagedCompanyPagesResponses, GetMessageAttachmentData, GetMessageAttachmentResponses, GetMessageData, GetMessageReactionsListData, GetMessageReactionsListResponses, GetMessageResponses, GetMessagesListData, GetMessagesListResponses, GetParticipantsListData, GetParticipantsListResponses, GetPostCommentReactionsListData, GetPostCommentReactionsListResponses, GetPostCommentRepliesListData, GetPostCommentRepliesListResponses, GetPostCommentsListData, GetPostCommentsListResponses, GetPostData, GetPostReactionsListData, GetPostReactionsListResponses, GetPostRepostsListData, GetPostRepostsListResponses, GetPostResponses, GetPostsListData, GetPostsListResponses, GetProfileViewsData, GetProfileViewsResponses, GetRecruiterApplicantByIdData, GetRecruiterApplicantByIdResponses, GetRecruiterApplicantResumeData, GetRecruiterApplicantResumeResponses, GetRecruiterHiringProjectData, GetRecruiterHiringProjectListData, GetRecruiterHiringProjectListResponses, GetRecruiterHiringProjectResponses, GetRecruiterJobPostingBudgetData, GetRecruiterJobPostingBudgetResponses, GetRecruiterJobPostingByIdData, GetRecruiterJobPostingByIdResponses, GetRecruiterJobPostingByProjectIdData, GetRecruiterJobPostingByProjectIdResponses, GetRecruiterJobPostingListData, GetRecruiterJobPostingListResponses, GetRecruiterJobSlotsCreditsData, GetRecruiterJobSlotsCreditsResponses, GetRecruiterPipelineCandidatesData, GetRecruiterPipelineCandidatesResponses, GetRecruiterSearchParametersData, GetRecruiterSearchParametersResponses, GetRecruiterTalentPoolApplicantsData, GetRecruiterTalentPoolApplicantsResponses, GetRecruiterTalentPoolApplyStartersData, GetRecruiterTalentPoolApplyStartersResponses, GetRelationRequestsListData, GetRelationRequestsListResponses, GetSalesAccountListsData, GetSalesAccountListsResponses, GetSalesLeadListsData, GetSalesLeadListsResponses, GetSalesSearchParametersData, GetSalesSearchParametersResponses, GetScopeData, GetScopeResponses, GetSearchParametersData, GetSearchParametersResponses, GetThreadData, GetThreadResponses, GetUserChatData, GetUserChatResponses, GetUserCommentsListData, GetUserCommentsListResponses, GetUserPictureData, GetUserPictureResponses, GetUserPresenceData, GetUserPresenceResponses, GetUserProfileData, GetUserProfileResponses, GetUserReactionsListData, GetUserReactionsListResponses, GetUserRelationsData, GetUserRelationsResponses, GetV2Data, GetV2Responses, GetWebhookEndpointData, GetWebhookEndpointResponses, JoinChatData, JoinChatResponses, JoinCommunityData, JoinCommunityResponses, JoinGroupData, JoinGroupResponses, LeaveCommunityData, LeaveCommunityResponses, ListAccountsData, ListAccountsResponses, ListApiKeysData, ListApiKeysResponses, ListClassicUserJobPostingsData, ListClassicUserJobPostingsResponses, ListPollVotesData, ListPollVotesResponses, ListScopesData, ListScopesResponses, ListUserFollowersData, ListUserFollowersResponses, ListUserFollowingData, ListUserFollowingResponses, ListWebhookConversationsData, ListWebhookConversationsResponses, ListWebhookEndpointsData, ListWebhookEndpointsResponses, ModifyEmailData, ModifyEmailResponses, ModifyMessageData, ModifyMessageResponses, PerformClassicCompaniesSearchData, PerformClassicCompaniesSearchResponses, PerformClassicJobsSearchData, PerformClassicJobsSearchResponses, PerformClassicPeopleSearchData, PerformClassicPeopleSearchResponses, PerformClassicPostsSearchData, PerformClassicPostsSearchResponses, PerformClassicSearchFromUrlData, PerformClassicSearchFromUrlResponses, PerformCommunitiesSearchData, PerformCommunitiesSearchResponses, PerformEventsSearchData, PerformEventsSearchResponses, PerformGroupsSearchData, PerformGroupsSearchResponses, PerformInstagramPeopleSearchData, PerformInstagramPeopleSearchResponses, PerformInstagramPostsSearchData, PerformInstagramPostsSearchResponses, PerformPagesSearchData, PerformPagesSearchResponses, PerformPeopleSearchData, PerformPeopleSearchResponses, PerformPostsSearchData, PerformPostsSearchResponses, PerformRecruiterPeopleSearchData, PerformRecruiterPeopleSearchFromTalentPoolData, PerformRecruiterPeopleSearchFromTalentPoolResponses, PerformRecruiterPeopleSearchResponses, PerformRecruiterSearchFromUrlData, PerformRecruiterSearchFromUrlResponses, PerformSalesCompaniesSearchData, PerformSalesCompaniesSearchResponses, PerformSalesPeopleSearchData, PerformSalesPeopleSearchResponses, PerformSalesSearchFromUrlData, PerformSalesSearchFromUrlResponses, PinMessageData, PinMessageResponses, PinPostCommentData, PinPostCommentResponses, ProxyRequestData, ProxyRequestResponses, PublishClassicJobPostingData, PublishClassicJobPostingResponses, PublishRecruiterJobPostingData, PublishRecruiterJobPostingResponses, ReadEmailData, ReadEmailResponses, ReadMessageData, ReadMessageResponses, RemoveAccountData, RemoveAccountResponses, RemoveCommunityChatData, RemoveCommunityChatResponses, RemoveCommunityMemberData, RemoveCommunityMemberResponses, RemoveMessageReactionData, RemoveMessageReactionResponses, RemoveParticipantData, RemoveParticipantResponses, RemovePostCommentReactionData, RemovePostCommentReactionResponses, RemovePostReactionData, RemovePostReactionResponses, ReplayWebhookEventData, ReplayWebhookEventResponses, ReplyToCommentData, ReplyToCommentResponses, RequestCheckpointData, RequestCheckpointResponses, ResendCheckpointData, ResendCheckpointResponses, ResetChatInviteLinkData, ResetChatInviteLinkResponses, ResetCommunityInviteLinkData, ResetCommunityInviteLinkResponses, ResolvePostDraftData, ResolvePostDraftResponses, RestoreCalendarEventData, RestoreCalendarEventResponses, SaveRecruiterCandidateToPipelineData, SaveRecruiterCandidateToPipelineResponses, SaveSalesAccountToListData, SaveSalesAccountToListResponses, SaveSalesLeadToListData, SaveSalesLeadToListResponses, SearchInstagramHashtagsData, SearchInstagramHashtagsResponses, SearchLocationsData, SearchLocationsResponses, SelectContractData, SelectContractResponses, SendCompanyFollowInvitationData, SendCompanyFollowInvitationResponses, SendDraftData, SendDraftResponses, SendEmailData, SendEmailResponses, SendMessageData, SendMessageResponses, SetCalendarEventRsvpData, SetCalendarEventRsvpResponses, SetComposingStatusData, SetComposingStatusResponses, SetEventRsvpData, SetEventRsvpResponses, SetPresenceData, SetPresenceResponses, SignOutOtherRecruiterSessionsData, SignOutOtherRecruiterSessionsResponses, SignOutRecruiterSessionData, SignOutRecruiterSessionResponses, SolveCheckpointData, SolveCheckpointResponses, StarMessageData, StarMessageResponses, StartAuthIntentData, StartAuthIntentResponses, StartChatData, StartChatFromInboxData, StartChatFromInboxResponses, StartChatResponses, SubmitClassicCompanyOtpCodeData, SubmitClassicCompanyOtpCodeResponses, SubmitRecruiterOtpCodeData, SubmitRecruiterOtpCodeResponses, SyncAccountData, SyncAccountResponses, TrashEmailData, TrashEmailResponses, UnblockUserData, UnblockUserResponses, UnfollowUserData, UnfollowUserResponses, UnpinPostCommentData, UnpinPostCommentResponses, UnreadEmailData, UnreadEmailResponses, UpdateAccountData, UpdateAccountResponses, UpdateCalendarData, UpdateCalendarEventData, UpdateCalendarEventResponses, UpdateCalendarResponses, UpdateChatData, UpdateChatResponses, UpdateCommunityData, UpdateCommunityMemberData, UpdateCommunityMemberResponses, UpdateCommunityResponses, UpdateDraftData, UpdateDraftResponses, UpdateFolderData, UpdateFolderResponses, UpdatePostCommentData, UpdatePostCommentResponses, UpdatePostData, UpdatePostResponses, UpdateScopeData, UpdateScopeResponses, UpdateUserProfileData, UpdateUserProfileResponses, UpdateWebhookEndpointData, UpdateWebhookEndpointResponses, VerifyClassicCompanyMemberIdentityData, VerifyClassicCompanyMemberIdentityResponses, VerifyRecruiterCompanyMemberIdentityData, VerifyRecruiterCompanyMemberIdentityResponses, VisitUserProfileData, VisitUserProfileResponses } from './types.gen';
 
 export type Options<TData extends TDataShape = TDataShape, ThrowOnError extends boolean = boolean> = Options2<TData, ThrowOnError> & {
     /**
@@ -232,7 +232,7 @@ class HeyApiRegistry8<T> {
     get(key?: string): T {
         const instance = this.instances.get(key ?? this.defaultKey);
         if (!instance) {
-            throw new Error(`No SDK client found. Create one with "new UnipileSearch()" to fix this error.`);
+            throw new Error(`No SDK client found. Create one with "new UnipileCalendar()" to fix this error.`);
         }
         return instance;
     }
@@ -260,7 +260,7 @@ class HeyApiRegistry9<T> {
     get(key?: string): T {
         const instance = this.instances.get(key ?? this.defaultKey);
         if (!instance) {
-            throw new Error(`No SDK client found. Create one with "new UnipileCalendar()" to fix this error.`);
+            throw new Error(`No SDK client found. Create one with "new UnipileFacebook()" to fix this error.`);
         }
         return instance;
     }
@@ -1747,7 +1747,7 @@ export class UnipilePosts extends HeyApiClient {
     /**
      * Create a Post
      *
-     * Creates a new post.<br/><br/>Multipart supported, refer to <a href="https://developer.unipile.com/v2.0/reference/api-usage#sending-files">Sending Files</a>.
+     * Creates a new post. Returns HTTP 201 with the published post, or HTTP 202 with a draft when publication is not yet confirmed. Use <a href="https://developer.unipile.com/v2.0/reference/resolvepostdraft">Resolve a Post Draft</a> to resolve the draft before submitting the post again.<br/><br/>Multipart supported, refer to <a href="https://developer.unipile.com/v2.0/reference/api-usage#sending-files">Sending Files</a>.
      */
     public createPost<ThrowOnError extends boolean = false>(options: Options<CreatePostData, ThrowOnError>) {
         return (options.client ?? this.client).post<CreatePostResponses, unknown, ThrowOnError>({
@@ -1758,6 +1758,19 @@ export class UnipilePosts extends HeyApiClient {
                 'Content-Type': 'application/json',
                 ...options.headers
             }
+        });
+    }
+    
+    /**
+     * Resolve a Post Draft
+     *
+     * Checks publication once for a draft returned when creating a post. Returns HTTP 200 with a PostDraft containing the published post, HTTP 202 when publication is not yet confirmed, or HTTP 404 if the draft is not found. Currently supported on LinkedIn.
+     */
+    public resolvePostDraft<ThrowOnError extends boolean = false>(options: Options<ResolvePostDraftData, ThrowOnError>) {
+        return (options.client ?? this.client).get<ResolvePostDraftResponses, unknown, ThrowOnError>({
+            security: [{ name: 'X-API-KEY', type: 'apiKey' }],
+            url: '/v2/{account_id}/posts/drafts/{draft_id}',
+            ...options
         });
     }
     
@@ -2002,7 +2015,7 @@ export class UnipilePosts extends HeyApiClient {
     /**
      * Add Reaction to a Comment
      *
-     * Adds a reaction to a post.
+     * Adds a reaction to a comment on a post.
      */
     public addPostCommentReaction<ThrowOnError extends boolean = false>(options: Options<AddPostCommentReactionData, ThrowOnError>) {
         return (options.client ?? this.client).post<AddPostCommentReactionResponses, unknown, ThrowOnError>({
@@ -2065,6 +2078,7 @@ export class UnipilePosts extends HeyApiClient {
      * Create a Post in a Group
      *
      * Publishes a new post in a social group the account owner is a member of. The post is visible to whoever can see the group's posts.
+     * Returns HTTP 201 with the published post, or HTTP 202 with a draft when publication is not yet confirmed. Use <a href="https://developer.unipile.com/v2.0/reference/resolvepostdraft">Resolve a Post Draft</a> to resolve the draft before submitting the post again.
      * LIMITATIONS: The post is published by the account owner: publishing as a company page is not supported. Available for Facebook and LinkedIn.
      * <br/><br/>Multipart supported, refer to <a href="https://developer.unipile.com/v2.0/reference/api-usage#sending-files">Sending Files</a>.
      */
@@ -2072,25 +2086,6 @@ export class UnipilePosts extends HeyApiClient {
         return (options.client ?? this.client).post<CreateGroupPostResponses, unknown, ThrowOnError>({
             security: [{ name: 'X-API-KEY', type: 'apiKey' }],
             url: '/v2/{account_id}/groups/{group_id}/posts',
-            ...options,
-            headers: {
-                'Content-Type': 'application/json',
-                ...options.headers
-            }
-        });
-    }
-    
-    /**
-     * Perform Posts Search
-     *
-     * Returns the posts matching the given keywords and filters that the account owner can see. Send the same body with `cursor` to get the next pages.
-     * LIMITATIONS: Available on Facebook. On Facebook, the page size is set by Facebook whatever the `limit` (usually 10 to 20 results), a list filter takes one ID, and an ID Facebook does not know is ignored. `start_date` and `end_date` are days of the account's time zone, from 2004 on. `posted_by` takes one option at a time (`me`, `my_groups_and_pages`, `public`, or one ID in `member`, `company` or `group`), and `seen` only `true`. LinkedIn post searches have their own route (`/linkedin/search/posts`).
-     *
-     */
-    public performPostsSearch<ThrowOnError extends boolean = false>(options: Options<PerformPostsSearchData, ThrowOnError>) {
-        return (options.client ?? this.client).post<PerformPostsSearchResponses, unknown, ThrowOnError>({
-            security: [{ name: 'X-API-KEY', type: 'apiKey' }],
-            url: '/v2/{account_id}/search/posts',
             ...options,
             headers: {
                 'Content-Type': 'application/json',
@@ -2130,6 +2125,7 @@ export class UnipileGroups extends HeyApiClient {
      * Create a Post in a Group
      *
      * Publishes a new post in a social group the account owner is a member of. The post is visible to whoever can see the group's posts.
+     * Returns HTTP 201 with the published post, or HTTP 202 with a draft when publication is not yet confirmed. Use <a href="https://developer.unipile.com/v2.0/reference/resolvepostdraft">Resolve a Post Draft</a> to resolve the draft before submitting the post again.
      * LIMITATIONS: The post is published by the account owner: publishing as a company page is not supported. Available for Facebook and LinkedIn.
      * <br/><br/>Multipart supported, refer to <a href="https://developer.unipile.com/v2.0/reference/api-usage#sending-files">Sending Files</a>.
      */
@@ -2681,92 +2677,8 @@ export class UnipileSocialEvents extends HeyApiClient {
     }
 }
 
-export class UnipileSearch extends HeyApiClient {
-    public static readonly __registry = new HeyApiRegistry8<UnipileSearch>();
-    
-    constructor(args?: {
-        client?: Client;
-        key?: string;
-    }) {
-        super(args);
-        UnipileSearch.__registry.set(this, args?.key);
-    }
-    
-    /**
-     * Perform People Search
-     *
-     * Returns the people matching the given keywords and filters, as users described by what the search shows about them (where they live, study or work...). Send the same body with `cursor` to get the next pages.
-     * LIMITATIONS: Available on Facebook. On Facebook, the page size is set by Facebook whatever the `limit` (usually 10 to 20 results), a list filter takes one ID, and an ID Facebook does not know is ignored. `network_distance` takes one degree, `[1]` (friends) or `[2]` (friends of friends), and cannot be combined with `connections_of`. LinkedIn people searches have their own routes (`/linkedin/search/people`).
-     *
-     */
-    public performPeopleSearch<ThrowOnError extends boolean = false>(options: Options<PerformPeopleSearchData, ThrowOnError>) {
-        return (options.client ?? this.client).post<PerformPeopleSearchResponses, unknown, ThrowOnError>({
-            security: [{ name: 'X-API-KEY', type: 'apiKey' }],
-            url: '/v2/{account_id}/search/people',
-            ...options,
-            headers: {
-                'Content-Type': 'application/json',
-                ...options.headers
-            }
-        });
-    }
-    
-    /**
-     * Perform Pages Search
-     *
-     * Returns the pages (businesses, brands, public figures...) matching the given keywords and filters, as users of type `organization` described by what the search shows about them (category, address, audience...). Send the same body with `cursor` to get the next pages.
-     * LIMITATIONS: Available on Facebook. On Facebook, the page size is set by Facebook whatever the `limit` (usually 10 to 20 results), a list filter takes one ID, and an ID Facebook does not know is ignored. LinkedIn company searches have their own route (`/linkedin/search/companies`).
-     *
-     */
-    public performPagesSearch<ThrowOnError extends boolean = false>(options: Options<PerformPagesSearchData, ThrowOnError>) {
-        return (options.client ?? this.client).post<PerformPagesSearchResponses, unknown, ThrowOnError>({
-            security: [{ name: 'X-API-KEY', type: 'apiKey' }],
-            url: '/v2/{account_id}/search/pages',
-            ...options,
-            headers: {
-                'Content-Type': 'application/json',
-                ...options.headers
-            }
-        });
-    }
-    
-    /**
-     * Perform Posts Search
-     *
-     * Returns the posts matching the given keywords and filters that the account owner can see. Send the same body with `cursor` to get the next pages.
-     * LIMITATIONS: Available on Facebook. On Facebook, the page size is set by Facebook whatever the `limit` (usually 10 to 20 results), a list filter takes one ID, and an ID Facebook does not know is ignored. `start_date` and `end_date` are days of the account's time zone, from 2004 on. `posted_by` takes one option at a time (`me`, `my_groups_and_pages`, `public`, or one ID in `member`, `company` or `group`), and `seen` only `true`. LinkedIn post searches have their own route (`/linkedin/search/posts`).
-     *
-     */
-    public performPostsSearch<ThrowOnError extends boolean = false>(options: Options<PerformPostsSearchData, ThrowOnError>) {
-        return (options.client ?? this.client).post<PerformPostsSearchResponses, unknown, ThrowOnError>({
-            security: [{ name: 'X-API-KEY', type: 'apiKey' }],
-            url: '/v2/{account_id}/search/posts',
-            ...options,
-            headers: {
-                'Content-Type': 'application/json',
-                ...options.headers
-            }
-        });
-    }
-    
-    /**
-     * List Search Parameters
-     *
-     * Returns the cities, schools, companies or event categories whose name matches the given keywords, with the ID to give to the matching filter of the people, pages, posts and events searches.
-     * LIMITATIONS: Available on Facebook. Cities, schools and companies are Facebook's suggestions, 10 at most: give a full name (`HEC Paris` rather than `HEC`). A school or company can have several pages (campuses, duplicates), and a filter only finds the people who chose that page. Event categories are a fixed list, named in the account's language: all of them without `keywords`, or those whose name contains it.
-     *
-     */
-    public getSearchParameters<ThrowOnError extends boolean = false>(options: Options<GetSearchParametersData, ThrowOnError>) {
-        return (options.client ?? this.client).get<GetSearchParametersResponses, unknown, ThrowOnError>({
-            security: [{ name: 'X-API-KEY', type: 'apiKey' }],
-            url: '/v2/{account_id}/search/parameters',
-            ...options
-        });
-    }
-}
-
 export class UnipileCalendar extends HeyApiClient {
-    public static readonly __registry = new HeyApiRegistry9<UnipileCalendar>();
+    public static readonly __registry = new HeyApiRegistry8<UnipileCalendar>();
     
     constructor(args?: {
         client?: Client;
@@ -2911,7 +2823,7 @@ export class UnipileCalendar extends HeyApiClient {
     /**
      * Update a calendar event
      *
-     * Updates the specified calendar by setting the values of the parameters passed. Any parameters not provided will be left unchanged.
+     * Updates the specified calendar event by setting the values of the parameters passed. Any parameters not provided will be left unchanged.
      */
     public updateCalendarEvent<ThrowOnError extends boolean = false>(options: Options<UpdateCalendarEventData, ThrowOnError>) {
         return (options.client ?? this.client).patch<UpdateCalendarEventResponses, unknown, ThrowOnError>({
@@ -2974,6 +2886,90 @@ export class UnipileCalendar extends HeyApiClient {
         return (options.client ?? this.client).post<RestoreCalendarEventResponses, unknown, ThrowOnError>({
             security: [{ name: 'X-API-KEY', type: 'apiKey' }],
             url: '/v2/{account_id}/calendars/{calendar_id}/events/{event_id}/restore',
+            ...options
+        });
+    }
+}
+
+export class UnipileFacebook extends HeyApiClient {
+    public static readonly __registry = new HeyApiRegistry9<UnipileFacebook>();
+    
+    constructor(args?: {
+        client?: Client;
+        key?: string;
+    }) {
+        super(args);
+        UnipileFacebook.__registry.set(this, args?.key);
+    }
+    
+    /**
+     * Perform People Search
+     *
+     * Returns the people matching the given keywords and filters, as users described by what the search shows about them (where they live, study or work...). Send the same body with `cursor` to get the next pages.
+     * LIMITATIONS: Page size is set automatically regardless of `limit`, usually 10 to 20 results. List filters accept one ID, and unknown IDs are ignored. `network_distance` takes one degree, `[1]` (friends) or `[2]` (friends of friends), and cannot be combined with `connections_of`.
+     *
+     */
+    public performPeopleSearch<ThrowOnError extends boolean = false>(options: Options<PerformPeopleSearchData, ThrowOnError>) {
+        return (options.client ?? this.client).post<PerformPeopleSearchResponses, unknown, ThrowOnError>({
+            security: [{ name: 'X-API-KEY', type: 'apiKey' }],
+            url: '/v2/{account_id}/facebook/search/people',
+            ...options,
+            headers: {
+                'Content-Type': 'application/json',
+                ...options.headers
+            }
+        });
+    }
+    
+    /**
+     * Perform Pages Search
+     *
+     * Returns the pages (businesses, brands, public figures...) matching the given keywords and filters, as users of type `organization` described by what the search shows about them (category, address, audience...). Send the same body with `cursor` to get the next pages.
+     * LIMITATIONS: Page size is set automatically regardless of `limit`, usually 10 to 20 results. List filters accept one ID, and unknown IDs are ignored.
+     *
+     */
+    public performPagesSearch<ThrowOnError extends boolean = false>(options: Options<PerformPagesSearchData, ThrowOnError>) {
+        return (options.client ?? this.client).post<PerformPagesSearchResponses, unknown, ThrowOnError>({
+            security: [{ name: 'X-API-KEY', type: 'apiKey' }],
+            url: '/v2/{account_id}/facebook/search/pages',
+            ...options,
+            headers: {
+                'Content-Type': 'application/json',
+                ...options.headers
+            }
+        });
+    }
+    
+    /**
+     * Perform Posts Search
+     *
+     * Returns the posts matching the given keywords and filters that the account owner can see. Send the same body with `cursor` to get the next pages.
+     * LIMITATIONS: Page size is set automatically regardless of `limit`, usually 10 to 20 results. List filters accept one ID, and unknown IDs are ignored. `start_date` and `end_date` are days of the account's time zone, from 2004 on. `posted_by` takes one option at a time (`me`, `my_groups_and_pages`, `public`, or one ID in `member`, `company` or `group`), and `seen` only `true`.
+     *
+     */
+    public performPostsSearch<ThrowOnError extends boolean = false>(options: Options<PerformPostsSearchData, ThrowOnError>) {
+        return (options.client ?? this.client).post<PerformPostsSearchResponses, unknown, ThrowOnError>({
+            security: [{ name: 'X-API-KEY', type: 'apiKey' }],
+            url: '/v2/{account_id}/facebook/search/posts',
+            ...options,
+            headers: {
+                'Content-Type': 'application/json',
+                ...options.headers
+            }
+        });
+    }
+    
+    /**
+     * List Search Parameters
+     *
+     * Returns the cities, schools, companies or event categories whose name matches the given keywords, with the ID to give to the matching filter of the people, pages, posts and events searches.
+     * LIMITATIONS: City, school and company lookups return up to 10 suggestions. Use the full name for better matches (`HEC Paris` rather than `HEC`). A school or company can have several pages (campuses, duplicates), and a filter only finds the people who chose that page. Event categories are a fixed list, named in the account's language: all of them without `keywords`, or those whose name contains it.
+     *
+     */
+    public getSearchParameters<ThrowOnError extends boolean = false>(options: Options<GetSearchParametersData, ThrowOnError>) {
+        return (options.client ?? this.client).get<GetSearchParametersResponses, unknown, ThrowOnError>({
+            security: [{ name: 'X-API-KEY', type: 'apiKey' }],
+            url: '/v2/{account_id}/facebook/search/parameters',
             ...options
         });
     }
@@ -3121,7 +3117,7 @@ export class UnipileLinkedIn extends HeyApiClient {
     /**
      * Verify Company Member Identity
      *
-     * Verifies member identity by submitting an email address.
+     * Starts Classic company member verification with an email address. Public email domains return provider/invalid_parameters; domain mismatch or an unauthorized domain returns provider/insufficient_permissions. LinkedIn decides which work email domains are accepted for the selected company. Use the same company as the job draft and complete the returned challenge with submit-otp when required.
      */
     public verifyClassicCompanyMemberIdentity<ThrowOnError extends boolean = false>(options: Options<VerifyClassicCompanyMemberIdentityData, ThrowOnError>) {
         return (options.client ?? this.client).post<VerifyClassicCompanyMemberIdentityResponses, unknown, ThrowOnError>({
@@ -3138,7 +3134,7 @@ export class UnipileLinkedIn extends HeyApiClient {
     /**
      * Submit Otp Verification Code
      *
-     * Completes the process of member identity verification.
+     * Submits the Classic company verification code using the email, challenge ID, and company from verify-email. A negative code validation returns provider/invalid_checkpoint_code. A successful verification does not guarantee job publication eligibility or remove other LinkedIn restrictions.
      */
     public submitClassicCompanyOtpCode<ThrowOnError extends boolean = false>(options: Options<SubmitClassicCompanyOtpCodeData, ThrowOnError>) {
         return (options.client ?? this.client).post<SubmitClassicCompanyOtpCodeResponses, unknown, ThrowOnError>({
@@ -3270,7 +3266,7 @@ export class UnipileLinkedIn extends HeyApiClient {
     /**
      * List User Job Postings
      *
-     * Returns a list of job postings created by the current user.
+     * Returns Classic job postings created by the current user. OPEN selects published jobs. Responses bypass the cache to reflect job posting mutations.
      */
     public listClassicUserJobPostings<ThrowOnError extends boolean = false>(options: Options<ListClassicUserJobPostingsData, ThrowOnError>) {
         return (options.client ?? this.client).get<ListClassicUserJobPostingsResponses, unknown, ThrowOnError>({
@@ -3302,7 +3298,7 @@ export class UnipileLinkedIn extends HeyApiClient {
     /**
      * Get a Job Posting
      *
-     * Retrieves a job posting by its ID.
+     * Retrieves a Classic job posting by its ID. Responses bypass the cache so the state can be checked after a publication error.
      */
     public getClassicJobPosting<ThrowOnError extends boolean = false>(options: Options<GetClassicJobPostingData, ThrowOnError>) {
         return (options.client ?? this.client).get<GetClassicJobPostingResponses, unknown, ThrowOnError>({
@@ -3332,7 +3328,7 @@ export class UnipileLinkedIn extends HeyApiClient {
     /**
      * Get the Budget for a Job Posting
      *
-     * Returns available budget ranges, recommended budgets, and estimated impact.
+     * Returns available budget ranges, recommended budgets, estimated impact, and free posting eligibility reported by LinkedIn. Eligibility is decided by LinkedIn. Responses bypass the cache to reflect current budget and eligibility.
      */
     public getClassicJobPostingBudget<ThrowOnError extends boolean = false>(options: Options<GetClassicJobPostingBudgetData, ThrowOnError>) {
         return (options.client ?? this.client).get<GetClassicJobPostingBudgetResponses, unknown, ThrowOnError>({
@@ -3345,7 +3341,7 @@ export class UnipileLinkedIn extends HeyApiClient {
     /**
      * Publish a Job Posting
      *
-     * Publishes a job posting with specific budget options.
+     * Publishes a Classic job posting with the selected budget options. FREE requires eligibility reported by LinkedIn. Company verification must match the company on the draft; verification does not override LinkedIn restrictions. If publication cannot be confirmed, returns provider/internal_error: read the job with Cache-Control: no-cache and check LinkedIn before submitting another publication request.
      */
     public publishClassicJobPosting<ThrowOnError extends boolean = false>(options: Options<PublishClassicJobPostingData, ThrowOnError>) {
         return (options.client ?? this.client).post<PublishClassicJobPostingResponses, unknown, ThrowOnError>({
@@ -3615,7 +3611,7 @@ export class UnipileLinkedIn extends HeyApiClient {
     /**
      * Create a Job Posting Draft in an Existing Project
      *
-     * Creates a new job posting as draft in a new project.
+     * Creates a new job posting as draft in an existing project.
      * Use <a href="https://developer.unipile.com/v2.0/reference/publishrecruiterjobposting">Publish a Job Posting</a> to publish the job once you are ready.
      *
      */
@@ -4039,6 +4035,59 @@ export class UnipileInstagram extends HeyApiClient {
         return (options.client ?? this.client).get<SearchLocationsResponses, unknown, ThrowOnError>({
             security: [{ name: 'X-API-KEY', type: 'apiKey' }],
             url: '/v2/{account_id}/instagram/search/locations',
+            ...options
+        });
+    }
+    
+    /**
+     * Perform Posts Search
+     *
+     * Returns the posts matching a word or a hashtag, as Instagram's top results for the account. Send the same body with `cursor` to get the next pages.
+     * LIMITATIONS: Instagram sets the page size, usually 24 posts. Results are ranked by relevance only. `permissions.can_share` and `permissions.can_react` are always `true`, and `user_reacted` is `false` unless Instagram tells otherwise.
+     *
+     */
+    public performInstagramPostsSearch<ThrowOnError extends boolean = false>(options: Options<PerformInstagramPostsSearchData, ThrowOnError>) {
+        return (options.client ?? this.client).post<PerformInstagramPostsSearchResponses, unknown, ThrowOnError>({
+            security: [{ name: 'X-API-KEY', type: 'apiKey' }],
+            url: '/v2/{account_id}/instagram/search/posts',
+            ...options,
+            headers: {
+                'Content-Type': 'application/json',
+                ...options.headers
+            }
+        });
+    }
+    
+    /**
+     * Perform People Search
+     *
+     * Returns the accounts matching the given keywords, as Instagram suggests them to the account.
+     * LIMITATIONS: Results come on a single page, without `next_cursor`.
+     *
+     */
+    public performInstagramPeopleSearch<ThrowOnError extends boolean = false>(options: Options<PerformInstagramPeopleSearchData, ThrowOnError>) {
+        return (options.client ?? this.client).post<PerformInstagramPeopleSearchResponses, unknown, ThrowOnError>({
+            security: [{ name: 'X-API-KEY', type: 'apiKey' }],
+            url: '/v2/{account_id}/instagram/search/people',
+            ...options,
+            headers: {
+                'Content-Type': 'application/json',
+                ...options.headers
+            }
+        });
+    }
+    
+    /**
+     * Search Hashtags
+     *
+     * Returns the hashtags Instagram suggests for the given keywords. Give a hashtag's `name` as the `keywords` of the posts search.
+     * LIMITATIONS: Up to 10 hashtags, on a single page.
+     *
+     */
+    public searchInstagramHashtags<ThrowOnError extends boolean = false>(options: Options<SearchInstagramHashtagsData, ThrowOnError>) {
+        return (options.client ?? this.client).get<SearchInstagramHashtagsResponses, unknown, ThrowOnError>({
+            security: [{ name: 'X-API-KEY', type: 'apiKey' }],
+            url: '/v2/{account_id}/instagram/search/hashtags',
             ...options
         });
     }

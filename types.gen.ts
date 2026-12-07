@@ -25115,7 +25115,7 @@ export type GetUserProfileResponses = {
                 /**
                  * Employment type of the experience.
                  */
-                employment_type?: 'SELF_EMPLOYED' | 'CONTRACT' | 'CONTRACT_PART_TIME' | 'PERMANENT' | 'PERMANENT_PART_TIME' | 'INTERNSHIP' | 'APPRENTICESHIP' | 'FREELANCE' | 'FREELANCE_ARTS_WORKER' | 'CIVIL_SERVICE_INTERNSHIP' | 'VOLUNTEERING' | 'CIVIL_SERVANT' | 'TEMPORARY';
+                employment_type?: 'FULL_TIME' | 'PART_TIME' | 'SEASONAL' | 'SELF_EMPLOYED' | 'CONTRACT' | 'CONTRACT_PART_TIME' | 'PERMANENT' | 'PERMANENT_PART_TIME' | 'INTERNSHIP' | 'APPRENTICESHIP' | 'FREELANCE' | 'FREELANCE_ARTS_WORKER' | 'CIVIL_SERVICE_INTERNSHIP' | 'VOLUNTEERING' | 'CIVIL_SERVANT' | 'TEMPORARY';
                 /**
                  * Workplace type of the experience.
                  */
@@ -26930,6 +26930,10 @@ export type GetUserProfileResponses = {
          * Whether the user is followed by the current user.
          */
         is_following?: boolean;
+        /**
+         * Whether the user follows the current user.
+         */
+        is_follower?: boolean;
         /**
          * Number of followers of the user.
          */
@@ -28916,6 +28920,15 @@ export type CreateRelationRequestResponses = {
                  */
                 is_verified?: boolean;
             };
+        };
+        /**
+         * LinkedIn-specific data returned when sending a relation request.
+         */
+        specifics?: {
+            /**
+             * Invitation usage threshold reported by LinkedIn, expressed as a percentage of the provider limit (for example, 50, 75, 90 or 95). Only returned when LinkedIn signals a threshold after sending an invitation. This is not a continuously updated usage percentage.
+             */
+            usage_threshold?: number;
         };
     };
 };
@@ -34092,59 +34105,6 @@ export type CreatePostResponses = {
          */
         text: string;
         /**
-         * The author of the post.
-         */
-        author: {
-            /**
-             * Unique identifier of the user for the provider. Usually an internal identifier used by the API only.
-             */
-            id: string;
-            object: 'User';
-            /**
-             * Type of the user
-             * - `individual` is an individual user.
-             * - `organization` is an organization / business entity.
-             * - `other` is an other type of entity.
-             */
-            type: 'individual' | 'organization' | 'other';
-            /**
-             * Public identifier of the user for the provider. Usually a shareable tag visible in urls and profiles.
-             */
-            public_identifier?: string;
-            /**
-             * Display name of the user as exposed by the provider.
-             */
-            display_name: string;
-            /**
-             * First name of the user.
-             */
-            first_name?: string;
-            /**
-             * Last name of the user.
-             */
-            last_name?: string;
-            /**
-             * Public url to the profile of the user.
-             */
-            profile_url?: string;
-            /**
-             * Public url to the profile picture of the user.
-             */
-            public_picture_url?: string;
-            /**
-             * Private url to download the profile picture of the user. This url require authentication.
-             */
-            private_picture_download_url?: string;
-            /**
-             * Description of the user.
-             */
-            description?: string;
-            /**
-             * Provider-specific user data.
-             */
-            specifics?: unknown;
-        };
-        /**
          * If the account owner has reacted to this post, the value of the reaction (emoji unicode or reaction type), `true` if no details on the reaction, else `false`.
          */
         user_reacted: boolean | string;
@@ -34630,13 +34590,126 @@ export type CreatePostResponses = {
             users_reached_counter?: number;
         };
         /**
-         * Object containing provider-specific post data.
-         */
-        specifics?: unknown;
-        /**
          * `true` if this post is reposted by someone without quote. Quoted post does not qualify as a repost.
          */
         is_repost: boolean;
+        /**
+         * The author of the post.
+         */
+        author: {
+            /**
+             * Unique identifier of the user for the provider. Usually an internal identifier used by the API only.
+             */
+            id: string;
+            object: 'User';
+            /**
+             * Type of the user
+             * - `individual` is an individual user.
+             * - `organization` is an organization / business entity.
+             * - `other` is an other type of entity.
+             */
+            type: 'individual' | 'organization' | 'other';
+            /**
+             * Public identifier of the user for the provider. Usually a shareable tag visible in urls and profiles.
+             */
+            public_identifier?: string;
+            /**
+             * Display name of the user as exposed by the provider.
+             */
+            display_name: string;
+            /**
+             * First name of the user.
+             */
+            first_name?: string;
+            /**
+             * Last name of the user.
+             */
+            last_name?: string;
+            /**
+             * Public url to the profile of the user.
+             */
+            profile_url?: string;
+            /**
+             * Public url to the profile picture of the user.
+             */
+            public_picture_url?: string;
+            /**
+             * Private url to download the profile picture of the user. This url require authentication.
+             */
+            private_picture_download_url?: string;
+            /**
+             * Description of the user.
+             */
+            description?: string;
+            /**
+             * Object containing provider-specific user profile data.
+             */
+            specifics?: {
+                /**
+                 * Name saved by the connected account owner in their WhatsApp address book.
+                 */
+                contact_name: string;
+            } | {
+                /**
+                 * Messaging identifier of the user. Messages sent by this user carry it as their sender_id.
+                 */
+                messaging_identifier: string;
+            } | {
+                /**
+                 * The geographical location of the user.
+                 */
+                location?: string;
+                /**
+                 * Network distance to a User.
+                 * `SELF`: Yourself.
+                 * `FIRST_DEGREE`: 1st degree connection.
+                 * `SECOND_DEGREE`: 2nd degree connection (connection of a 1st degree).
+                 * `THIRD_DEGREE`: 3rd degree connection (connection of a 2nd degree).
+                 * `OUT_OF_NETWORK`: Unreachable user.'
+                 */
+                network_distance?: 'SELF' | 'FIRST_DEGREE' | 'SECOND_DEGREE' | 'THIRD_DEGREE' | 'OUT_OF_NETWORK';
+                /**
+                 * The user's industry.
+                 */
+                industry?: string;
+                /**
+                 * Whether the current user follows the user.
+                 */
+                is_following?: boolean;
+                /**
+                 * The number of followers of the user.
+                 */
+                followers_count?: number;
+                /**
+                 * The number of relations of the user.
+                 */
+                relations_count?: number;
+                /**
+                 * The number of relations that you share with the user.
+                 */
+                shared_relations_count?: number;
+                /**
+                 * The URL of the website provided by the user.
+                 */
+                website_url?: string;
+                /**
+                 * The URL of the portfolio provided by the user.
+                 */
+                portfolio_url?: string;
+                /**
+                 * The LinkedIn internal URL of the user's services page.
+                 */
+                services_page_url?: string;
+                /**
+                 * Whether the User has a premium account.
+                 */
+                is_premium?: boolean;
+                /**
+                 * Whether the User has a verified account.
+                 */
+                is_verified?: boolean;
+            };
+        };
         /**
          * The user who reposted the post if `is_repost` is `true`.
          */
@@ -34686,9 +34759,73 @@ export type CreatePostResponses = {
              */
             description?: string;
             /**
-             * Provider-specific user data.
+             * Object containing provider-specific user profile data.
              */
-            specifics?: unknown;
+            specifics?: {
+                /**
+                 * Name saved by the connected account owner in their WhatsApp address book.
+                 */
+                contact_name: string;
+            } | {
+                /**
+                 * Messaging identifier of the user. Messages sent by this user carry it as their sender_id.
+                 */
+                messaging_identifier: string;
+            } | {
+                /**
+                 * The geographical location of the user.
+                 */
+                location?: string;
+                /**
+                 * Network distance to a User.
+                 * `SELF`: Yourself.
+                 * `FIRST_DEGREE`: 1st degree connection.
+                 * `SECOND_DEGREE`: 2nd degree connection (connection of a 1st degree).
+                 * `THIRD_DEGREE`: 3rd degree connection (connection of a 2nd degree).
+                 * `OUT_OF_NETWORK`: Unreachable user.'
+                 */
+                network_distance?: 'SELF' | 'FIRST_DEGREE' | 'SECOND_DEGREE' | 'THIRD_DEGREE' | 'OUT_OF_NETWORK';
+                /**
+                 * The user's industry.
+                 */
+                industry?: string;
+                /**
+                 * Whether the current user follows the user.
+                 */
+                is_following?: boolean;
+                /**
+                 * The number of followers of the user.
+                 */
+                followers_count?: number;
+                /**
+                 * The number of relations of the user.
+                 */
+                relations_count?: number;
+                /**
+                 * The number of relations that you share with the user.
+                 */
+                shared_relations_count?: number;
+                /**
+                 * The URL of the website provided by the user.
+                 */
+                website_url?: string;
+                /**
+                 * The URL of the portfolio provided by the user.
+                 */
+                portfolio_url?: string;
+                /**
+                 * The LinkedIn internal URL of the user's services page.
+                 */
+                services_page_url?: string;
+                /**
+                 * Whether the User has a premium account.
+                 */
+                is_premium?: boolean;
+                /**
+                 * Whether the User has a verified account.
+                 */
+                is_verified?: boolean;
+            };
         };
         /**
          * The post that is quoted in this post.
@@ -34715,59 +34852,6 @@ export type CreatePostResponses = {
              * The text content of the post.
              */
             text: string;
-            /**
-             * The author of the post.
-             */
-            author: {
-                /**
-                 * Unique identifier of the user for the provider. Usually an internal identifier used by the API only.
-                 */
-                id: string;
-                object: 'User';
-                /**
-                 * Type of the user
-                 * - `individual` is an individual user.
-                 * - `organization` is an organization / business entity.
-                 * - `other` is an other type of entity.
-                 */
-                type: 'individual' | 'organization' | 'other';
-                /**
-                 * Public identifier of the user for the provider. Usually a shareable tag visible in urls and profiles.
-                 */
-                public_identifier?: string;
-                /**
-                 * Display name of the user as exposed by the provider.
-                 */
-                display_name: string;
-                /**
-                 * First name of the user.
-                 */
-                first_name?: string;
-                /**
-                 * Last name of the user.
-                 */
-                last_name?: string;
-                /**
-                 * Public url to the profile of the user.
-                 */
-                profile_url?: string;
-                /**
-                 * Public url to the profile picture of the user.
-                 */
-                public_picture_url?: string;
-                /**
-                 * Private url to download the profile picture of the user. This url require authentication.
-                 */
-                private_picture_download_url?: string;
-                /**
-                 * Description of the user.
-                 */
-                description?: string;
-                /**
-                 * Provider-specific user data.
-                 */
-                specifics?: unknown;
-            };
             /**
              * If the account owner has reacted to this post, the value of the reaction (emoji unicode or reaction type), `true` if no details on the reaction, else `false`.
              */
@@ -35254,14 +35338,5009 @@ export type CreatePostResponses = {
                 users_reached_counter?: number;
             };
             /**
+             * The author of the post.
+             */
+            author: {
+                /**
+                 * Unique identifier of the user for the provider. Usually an internal identifier used by the API only.
+                 */
+                id: string;
+                object: 'User';
+                /**
+                 * Type of the user
+                 * - `individual` is an individual user.
+                 * - `organization` is an organization / business entity.
+                 * - `other` is an other type of entity.
+                 */
+                type: 'individual' | 'organization' | 'other';
+                /**
+                 * Public identifier of the user for the provider. Usually a shareable tag visible in urls and profiles.
+                 */
+                public_identifier?: string;
+                /**
+                 * Display name of the user as exposed by the provider.
+                 */
+                display_name: string;
+                /**
+                 * First name of the user.
+                 */
+                first_name?: string;
+                /**
+                 * Last name of the user.
+                 */
+                last_name?: string;
+                /**
+                 * Public url to the profile of the user.
+                 */
+                profile_url?: string;
+                /**
+                 * Public url to the profile picture of the user.
+                 */
+                public_picture_url?: string;
+                /**
+                 * Private url to download the profile picture of the user. This url require authentication.
+                 */
+                private_picture_download_url?: string;
+                /**
+                 * Description of the user.
+                 */
+                description?: string;
+                /**
+                 * Object containing provider-specific user profile data.
+                 */
+                specifics?: {
+                    /**
+                     * Name saved by the connected account owner in their WhatsApp address book.
+                     */
+                    contact_name: string;
+                } | {
+                    /**
+                     * Messaging identifier of the user. Messages sent by this user carry it as their sender_id.
+                     */
+                    messaging_identifier: string;
+                } | {
+                    /**
+                     * The geographical location of the user.
+                     */
+                    location?: string;
+                    /**
+                     * Network distance to a User.
+                     * `SELF`: Yourself.
+                     * `FIRST_DEGREE`: 1st degree connection.
+                     * `SECOND_DEGREE`: 2nd degree connection (connection of a 1st degree).
+                     * `THIRD_DEGREE`: 3rd degree connection (connection of a 2nd degree).
+                     * `OUT_OF_NETWORK`: Unreachable user.'
+                     */
+                    network_distance?: 'SELF' | 'FIRST_DEGREE' | 'SECOND_DEGREE' | 'THIRD_DEGREE' | 'OUT_OF_NETWORK';
+                    /**
+                     * The user's industry.
+                     */
+                    industry?: string;
+                    /**
+                     * Whether the current user follows the user.
+                     */
+                    is_following?: boolean;
+                    /**
+                     * The number of followers of the user.
+                     */
+                    followers_count?: number;
+                    /**
+                     * The number of relations of the user.
+                     */
+                    relations_count?: number;
+                    /**
+                     * The number of relations that you share with the user.
+                     */
+                    shared_relations_count?: number;
+                    /**
+                     * The URL of the website provided by the user.
+                     */
+                    website_url?: string;
+                    /**
+                     * The URL of the portfolio provided by the user.
+                     */
+                    portfolio_url?: string;
+                    /**
+                     * The LinkedIn internal URL of the user's services page.
+                     */
+                    services_page_url?: string;
+                    /**
+                     * Whether the User has a premium account.
+                     */
+                    is_premium?: boolean;
+                    /**
+                     * Whether the User has a verified account.
+                     */
+                    is_verified?: boolean;
+                };
+            };
+            /**
              * Object containing provider-specific post data.
              */
-            specifics?: unknown;
+            specifics?: {
+                mentions?: Array<{
+                    /**
+                     * Public URL targeted by the mention.
+                     */
+                    url: string;
+                    /**
+                     * Start index of the mention in the post text.
+                     */
+                    start: number;
+                    /**
+                     * Length of the mention in the post text.
+                     */
+                    length: number;
+                }>;
+                /**
+                 * A job posting that can be included as an insert in the post.
+                 */
+                job_posting?: {
+                    /**
+                     * Unique identifier of the job posting.
+                     */
+                    id: string | null;
+                    /**
+                     * Title of the job posting.
+                     */
+                    title: string;
+                    /**
+                     * Location of the job posting.
+                     */
+                    location: string;
+                    /**
+                     * The company that published the job posting.
+                     */
+                    company: {
+                        /**
+                         * Unique identifier of the company.
+                         */
+                        id: string | null;
+                        /**
+                         * Name of the company.
+                         */
+                        name: string | null;
+                        /**
+                         * Public url to the profile picture of the company.
+                         */
+                        picture_url?: string;
+                    };
+                };
+                /**
+                 * An article that can be included as an insert in the post.
+                 */
+                article?: {
+                    /**
+                     * Unique identifier of the article.
+                     */
+                    id: string | null;
+                    /**
+                     * Title of the article.
+                     */
+                    title: string;
+                    /**
+                     * Author of the article.
+                     */
+                    author?: string;
+                    /**
+                     * Public url to the article.
+                     */
+                    url?: string;
+                    /**
+                     * The publication date of the article. Uses ISO 8601 UTC datetime (YYYY-MM-DDTHH:MM:SS.sssZ).
+                     */
+                    published_at?: string;
+                    /**
+                     * A short excerpt of the article content.
+                     */
+                    excerpt?: string;
+                    /**
+                     * Public url to the cover picture of the article.
+                     */
+                    picture_url?: string;
+                };
+            };
+        };
+        /**
+         * Object containing provider-specific post data.
+         */
+        specifics?: {
+            mentions?: Array<{
+                /**
+                 * Public URL targeted by the mention.
+                 */
+                url: string;
+                /**
+                 * Start index of the mention in the post text.
+                 */
+                start: number;
+                /**
+                 * Length of the mention in the post text.
+                 */
+                length: number;
+            }>;
+            /**
+             * A job posting that can be included as an insert in the post.
+             */
+            job_posting?: {
+                /**
+                 * Unique identifier of the job posting.
+                 */
+                id: string | null;
+                /**
+                 * Title of the job posting.
+                 */
+                title: string;
+                /**
+                 * Location of the job posting.
+                 */
+                location: string;
+                /**
+                 * The company that published the job posting.
+                 */
+                company: {
+                    /**
+                     * Unique identifier of the company.
+                     */
+                    id: string | null;
+                    /**
+                     * Name of the company.
+                     */
+                    name: string | null;
+                    /**
+                     * Public url to the profile picture of the company.
+                     */
+                    picture_url?: string;
+                };
+            };
+            /**
+             * An article that can be included as an insert in the post.
+             */
+            article?: {
+                /**
+                 * Unique identifier of the article.
+                 */
+                id: string | null;
+                /**
+                 * Title of the article.
+                 */
+                title: string;
+                /**
+                 * Author of the article.
+                 */
+                author?: string;
+                /**
+                 * Public url to the article.
+                 */
+                url?: string;
+                /**
+                 * The publication date of the article. Uses ISO 8601 UTC datetime (YYYY-MM-DDTHH:MM:SS.sssZ).
+                 */
+                published_at?: string;
+                /**
+                 * A short excerpt of the article content.
+                 */
+                excerpt?: string;
+                /**
+                 * Public url to the cover picture of the article.
+                 */
+                picture_url?: string;
+            };
+        };
+    };
+    /**
+     * The resolved draft of a post that is either pending publication or has already been published.
+     */
+    202: {
+        object: 'PostDraft';
+        /**
+         * Opaque draft identifier returned when creating a post.
+         */
+        draft_id: string;
+        /**
+         * The publication status of the draft. PUBLISHED: the post is published and returned in `post`. PROCESSING: the provider is still processing the post media. UNKNOWN: the provider has not confirmed the publication yet. PROCESSING and UNKNOWN do not mean the publication failed: resolve the draft again later instead of creating the post again.
+         */
+        status: 'PUBLISHED' | 'PROCESSING' | 'UNKNOWN';
+        /**
+         * The published post.
+         */
+        post?: {
+            object: 'Post';
+            /**
+             * The ID of the post for the provider.
+             */
+            id: string;
+            /**
+             * The URL to share the post.
+             */
+            share_url: string;
+            /**
+             * The creation date of the post. Uses ISO 8601 UTC datetime (YYYY-MM-DDTHH:MM:SS.sssZ).
+             */
+            created_at: string;
+            /**
+             * The title of the post.
+             */
+            title?: string;
+            /**
+             * The text content of the post.
+             */
+            text: string;
+            /**
+             * If the account owner has reacted to this post, the value of the reaction (emoji unicode or reaction type), `true` if no details on the reaction, else `false`.
+             */
+            user_reacted: boolean | string;
+            /**
+             * The permissions for the account owner on the post.
+             */
+            permissions: {
+                /**
+                 * Whether the account owner can share the post.
+                 */
+                can_share: boolean;
+                /**
+                 * Whether the account owner can react to the post.
+                 */
+                can_react: boolean;
+                /**
+                 * Whether the account owner can comment on the post.
+                 */
+                can_post_comments: boolean;
+            };
+            /**
+             * The counter of reactions to the post. `null` if counter is hidden.
+             */
+            reactions_counter: Array<{
+                /**
+                 * Value of the reaction. Usually an emoji unicode.
+                 */
+                reaction: string;
+                /**
+                 * The total count of this reaction.
+                 */
+                count: number;
+            }> | null;
+            /**
+             * The number of comments to the post. `null` if counter is hidden.
+             */
+            comments_counter: number | null;
+            /**
+             * The number of reposts of the post. `null` if counter is hidden.
+             */
+            reposts_counter: number | null;
+            /**
+             * Data about the poll if the post is a poll.
+             */
+            poll?: {
+                /**
+                 * The ID of the poll.
+                 */
+                id: string;
+                /**
+                 * The total number of votes for the poll.
+                 */
+                total_votes_count: number;
+                /**
+                 * The question of the poll.
+                 */
+                question: string;
+                /**
+                 * Whether the poll is open. If the poll is closed, the user can only see the results.
+                 */
+                is_open: boolean;
+                options: Array<{
+                    /**
+                     * The ID of the option.
+                     */
+                    id: string;
+                    /**
+                     * The displayed text of the option.
+                     */
+                    text: string;
+                    /**
+                     * Whether the option is the winning option.
+                     */
+                    win: boolean;
+                    /**
+                     * The number of votes for this option.
+                     */
+                    votes_count: number;
+                }>;
+            };
+            /**
+             * Data about the event if the post is an event.
+             */
+            event?: {
+                /**
+                 * The ID of the event.
+                 */
+                id: string;
+                /**
+                 * The name of the event.
+                 */
+                name: string;
+                /**
+                 * The link to the event.
+                 */
+                url?: string;
+                /**
+                 * Whether the event is an online event.
+                 */
+                online: boolean;
+                /**
+                 * The location of the event.
+                 */
+                location?: string;
+                /**
+                 * The description of the event.
+                 */
+                description?: string;
+                /**
+                 * Public url to the picture of the event.
+                 */
+                public_picture_url?: string;
+                /**
+                 * The date when the event will start. Uses ISO 8601 UTC datetime (YYYY-MM-DDTHH:MM:SS.sssZ).
+                 */
+                starts_on?: string;
+                /**
+                 * The date when the event will end. Uses ISO 8601 UTC datetime (YYYY-MM-DDTHH:MM:SS.sssZ).
+                 */
+                ends_on?: string;
+            };
+            /**
+             * List of post attachments.
+             */
+            attachments: Array<{
+                object: 'Attachment';
+                /**
+                 * The unique identifier of the attachment.
+                 */
+                id: string;
+                /**
+                 * The size of the attachment in bytes.
+                 */
+                file_size?: number;
+                /**
+                 * Is the attachment inline in the content.
+                 */
+                is_inline: boolean;
+                /**
+                 * Reserved for email attachments. The Content-ID (CID) used to reference the attachment inline in the email HTML body via `cid:`. Provided without the surrounding angle brackets.
+                 */
+                content_id?: string;
+                /**
+                 * The attachment is not available for download because it was removed from provider servers.
+                 */
+                is_unavailable?: boolean;
+                /**
+                 * The MIME type of the attachment.
+                 */
+                mimetype: string;
+                /**
+                 * The URL to download the attachment.
+                 */
+                url: string;
+                /**
+                 * The URL expiration timestamp. Uses ISO 8601 UTC datetime (YYYY-MM-DDTHH:MM:SS.sssZ).
+                 */
+                url_expires_at?: string;
+                /**
+                 * The file content encoded as base64, when available directly without an additional download.
+                 */
+                content?: string;
+                type: 'audio';
+                /**
+                 * The duration of the audio in seconds.
+                 */
+                duration?: number;
+                /**
+                 * The audio is a voice note (should be displayed differently)
+                 */
+                voice_note: boolean;
+                /**
+                 * The waveform of the voice note, as a list of amplitude values between 0 and 100.
+                 */
+                waveform?: Array<number>;
+            } | {
+                object: 'Attachment';
+                /**
+                 * The unique identifier of the attachment.
+                 */
+                id: string;
+                /**
+                 * The size of the attachment in bytes.
+                 */
+                file_size?: number;
+                /**
+                 * Is the attachment inline in the content.
+                 */
+                is_inline: boolean;
+                /**
+                 * Reserved for email attachments. The Content-ID (CID) used to reference the attachment inline in the email HTML body via `cid:`. Provided without the surrounding angle brackets.
+                 */
+                content_id?: string;
+                /**
+                 * The attachment is not available for download because it was removed from provider servers.
+                 */
+                is_unavailable?: boolean;
+                /**
+                 * The MIME type of the attachment.
+                 */
+                mimetype: string;
+                /**
+                 * The URL to download the attachment.
+                 */
+                url: string;
+                /**
+                 * The URL expiration timestamp. Uses ISO 8601 UTC datetime (YYYY-MM-DDTHH:MM:SS.sssZ).
+                 */
+                url_expires_at?: string;
+                /**
+                 * The file content encoded as base64, when available directly without an additional download.
+                 */
+                content?: string;
+                type: 'img';
+                /**
+                 * The size of the image in pixels.
+                 */
+                size?: {
+                    height: number;
+                    width: number;
+                };
+                /**
+                 * The image is a sticker (should be displayed differently)
+                 */
+                sticker: boolean;
+            } | {
+                object: 'Attachment';
+                /**
+                 * The unique identifier of the attachment.
+                 */
+                id: string;
+                /**
+                 * The size of the attachment in bytes.
+                 */
+                file_size?: number;
+                /**
+                 * Is the attachment inline in the content.
+                 */
+                is_inline: boolean;
+                /**
+                 * Reserved for email attachments. The Content-ID (CID) used to reference the attachment inline in the email HTML body via `cid:`. Provided without the surrounding angle brackets.
+                 */
+                content_id?: string;
+                /**
+                 * The attachment is not available for download because it was removed from provider servers.
+                 */
+                is_unavailable?: boolean;
+                /**
+                 * The MIME type of the attachment.
+                 */
+                mimetype: string;
+                /**
+                 * The URL to download the attachment.
+                 */
+                url: string;
+                /**
+                 * The URL expiration timestamp. Uses ISO 8601 UTC datetime (YYYY-MM-DDTHH:MM:SS.sssZ).
+                 */
+                url_expires_at?: string;
+                /**
+                 * The file content encoded as base64, when available directly without an additional download.
+                 */
+                content?: string;
+                type: 'video';
+                /**
+                 * The duration of the video in seconds.
+                 */
+                duration?: number;
+                /**
+                 * The size of the video in pixels.
+                 */
+                size: {
+                    height: number;
+                    width: number;
+                };
+                /**
+                 * The video is a GIF (should be displayed differently)
+                 */
+                gif: boolean;
+            } | {
+                object: 'Attachment';
+                /**
+                 * The unique identifier of the attachment.
+                 */
+                id: string;
+                /**
+                 * The size of the attachment in bytes.
+                 */
+                file_size?: number;
+                /**
+                 * Is the attachment inline in the content.
+                 */
+                is_inline: boolean;
+                /**
+                 * Reserved for email attachments. The Content-ID (CID) used to reference the attachment inline in the email HTML body via `cid:`. Provided without the surrounding angle brackets.
+                 */
+                content_id?: string;
+                /**
+                 * The attachment is not available for download because it was removed from provider servers.
+                 */
+                is_unavailable?: boolean;
+                /**
+                 * The MIME type of the attachment.
+                 */
+                mimetype: string;
+                /**
+                 * The URL to download the attachment.
+                 */
+                url: string;
+                /**
+                 * The URL expiration timestamp. Uses ISO 8601 UTC datetime (YYYY-MM-DDTHH:MM:SS.sssZ).
+                 */
+                url_expires_at?: string;
+                /**
+                 * The file content encoded as base64, when available directly without an additional download.
+                 */
+                content?: string;
+                type: 'file';
+                /**
+                 * The name of the file, including the extension.
+                 */
+                filename: string;
+            } | {
+                object: 'Attachment';
+                /**
+                 * The unique identifier of the attachment.
+                 */
+                id: string;
+                /**
+                 * The size of the attachment in bytes.
+                 */
+                file_size?: number;
+                /**
+                 * Is the attachment inline in the content.
+                 */
+                is_inline: boolean;
+                /**
+                 * Reserved for email attachments. The Content-ID (CID) used to reference the attachment inline in the email HTML body via `cid:`. Provided without the surrounding angle brackets.
+                 */
+                content_id?: string;
+                /**
+                 * The attachment is not available for download because it was removed from provider servers.
+                 */
+                is_unavailable?: boolean;
+                /**
+                 * The MIME type of the attachment.
+                 */
+                mimetype: string;
+                /**
+                 * The URL of the shared content.
+                 */
+                url: string;
+                /**
+                 * The URL expiration timestamp. Uses ISO 8601 UTC datetime (YYYY-MM-DDTHH:MM:SS.sssZ).
+                 */
+                url_expires_at?: string;
+                /**
+                 * The file content encoded as base64, when available directly without an additional download.
+                 */
+                content?: string;
+                type: 'shared_content';
+                /**
+                 * The type of content being shared.
+                 */
+                media_type: 'post' | 'story' | 'url' | 'reel' | 'job_posting';
+                /**
+                 * The author of the shared content, if applicable.
+                 */
+                author?: string;
+                /**
+                 * A brief description of the shared content.
+                 */
+                description?: string;
+            } | {
+                object: 'Attachment';
+                /**
+                 * The unique identifier of the attachment.
+                 */
+                id: string;
+                /**
+                 * The size of the attachment in bytes.
+                 */
+                file_size?: number;
+                /**
+                 * Is the attachment inline in the content.
+                 */
+                is_inline: boolean;
+                /**
+                 * Reserved for email attachments. The Content-ID (CID) used to reference the attachment inline in the email HTML body via `cid:`. Provided without the surrounding angle brackets.
+                 */
+                content_id?: string;
+                /**
+                 * The attachment is not available for download because it was removed from provider servers.
+                 */
+                is_unavailable?: boolean;
+                /**
+                 * The MIME type of the attachment.
+                 */
+                mimetype: string;
+                /**
+                 * The URL to download the attachment.
+                 */
+                url: string;
+                /**
+                 * The URL expiration timestamp. Uses ISO 8601 UTC datetime (YYYY-MM-DDTHH:MM:SS.sssZ).
+                 */
+                url_expires_at?: string;
+                /**
+                 * The file content encoded as base64, when available directly without an additional download.
+                 */
+                content?: string;
+                type: 'contact_card';
+                /**
+                 * The name of the shared contact.
+                 */
+                display_name?: string;
+                /**
+                 * The organization of the shared contact.
+                 */
+                organization?: string;
+                /**
+                 * The phone numbers of the shared contact.
+                 */
+                phones: Array<{
+                    /**
+                     * The phone number of the shared contact.
+                     */
+                    number: string;
+                    /**
+                     * The label of the phone number, as set by the contact owner (CELL, WORK, ...).
+                     */
+                    type?: string;
+                }>;
+                /**
+                 * The email addresses of the shared contact.
+                 */
+                emails: Array<{
+                    /**
+                     * The email address of the shared contact.
+                     */
+                    address: string;
+                    /**
+                     * The label of the email address, as set by the contact owner (HOME, WORK, ...).
+                     */
+                    type?: string;
+                }>;
+            }>;
+            /**
+             * Analytics data of the post. Metrics not provided by the provider are omitted.
+             */
+            analytics?: {
+                /**
+                 * The number of impressions of the post.
+                 */
+                impressions_counter?: number;
+                /**
+                 * The number of engagements of the post.
+                 */
+                engagements_counter?: number;
+                /**
+                 * The engagement rate of the post.
+                 */
+                engagement_rate?: number;
+                /**
+                 * The number of clicks of the post.
+                 */
+                clicks_counter?: number;
+                /**
+                 * The clickthrough rate of the post.
+                 */
+                clickthrough_rate?: number;
+                /**
+                 * The number of page viewers from this post.
+                 */
+                page_viewers_from_this_post_counter?: number;
+                /**
+                 * The number of followers gained from this post.
+                 */
+                followers_gained_from_this_post_counter?: number;
+                /**
+                 * The number of users reached from this post.
+                 */
+                users_reached_counter?: number;
+            };
+            /**
+             * `true` if this post is reposted by someone without quote. Quoted post does not qualify as a repost.
+             */
+            is_repost: boolean;
+            /**
+             * The author of the post.
+             */
+            author: {
+                /**
+                 * Unique identifier of the user for the provider. Usually an internal identifier used by the API only.
+                 */
+                id: string;
+                object: 'User';
+                /**
+                 * Type of the user
+                 * - `individual` is an individual user.
+                 * - `organization` is an organization / business entity.
+                 * - `other` is an other type of entity.
+                 */
+                type: 'individual' | 'organization' | 'other';
+                /**
+                 * Public identifier of the user for the provider. Usually a shareable tag visible in urls and profiles.
+                 */
+                public_identifier?: string;
+                /**
+                 * Display name of the user as exposed by the provider.
+                 */
+                display_name: string;
+                /**
+                 * First name of the user.
+                 */
+                first_name?: string;
+                /**
+                 * Last name of the user.
+                 */
+                last_name?: string;
+                /**
+                 * Public url to the profile of the user.
+                 */
+                profile_url?: string;
+                /**
+                 * Public url to the profile picture of the user.
+                 */
+                public_picture_url?: string;
+                /**
+                 * Private url to download the profile picture of the user. This url require authentication.
+                 */
+                private_picture_download_url?: string;
+                /**
+                 * Description of the user.
+                 */
+                description?: string;
+                /**
+                 * Object containing provider-specific user profile data.
+                 */
+                specifics?: {
+                    /**
+                     * Name saved by the connected account owner in their WhatsApp address book.
+                     */
+                    contact_name: string;
+                } | {
+                    /**
+                     * Messaging identifier of the user. Messages sent by this user carry it as their sender_id.
+                     */
+                    messaging_identifier: string;
+                } | {
+                    /**
+                     * The geographical location of the user.
+                     */
+                    location?: string;
+                    /**
+                     * Network distance to a User.
+                     * `SELF`: Yourself.
+                     * `FIRST_DEGREE`: 1st degree connection.
+                     * `SECOND_DEGREE`: 2nd degree connection (connection of a 1st degree).
+                     * `THIRD_DEGREE`: 3rd degree connection (connection of a 2nd degree).
+                     * `OUT_OF_NETWORK`: Unreachable user.'
+                     */
+                    network_distance?: 'SELF' | 'FIRST_DEGREE' | 'SECOND_DEGREE' | 'THIRD_DEGREE' | 'OUT_OF_NETWORK';
+                    /**
+                     * The user's industry.
+                     */
+                    industry?: string;
+                    /**
+                     * Whether the current user follows the user.
+                     */
+                    is_following?: boolean;
+                    /**
+                     * The number of followers of the user.
+                     */
+                    followers_count?: number;
+                    /**
+                     * The number of relations of the user.
+                     */
+                    relations_count?: number;
+                    /**
+                     * The number of relations that you share with the user.
+                     */
+                    shared_relations_count?: number;
+                    /**
+                     * The URL of the website provided by the user.
+                     */
+                    website_url?: string;
+                    /**
+                     * The URL of the portfolio provided by the user.
+                     */
+                    portfolio_url?: string;
+                    /**
+                     * The LinkedIn internal URL of the user's services page.
+                     */
+                    services_page_url?: string;
+                    /**
+                     * Whether the User has a premium account.
+                     */
+                    is_premium?: boolean;
+                    /**
+                     * Whether the User has a verified account.
+                     */
+                    is_verified?: boolean;
+                };
+            };
+            /**
+             * The user who reposted the post if `is_repost` is `true`.
+             */
+            reposted_by?: {
+                /**
+                 * Unique identifier of the user for the provider. Usually an internal identifier used by the API only.
+                 */
+                id: string;
+                object: 'User';
+                /**
+                 * Type of the user
+                 * - `individual` is an individual user.
+                 * - `organization` is an organization / business entity.
+                 * - `other` is an other type of entity.
+                 */
+                type: 'individual' | 'organization' | 'other';
+                /**
+                 * Public identifier of the user for the provider. Usually a shareable tag visible in urls and profiles.
+                 */
+                public_identifier?: string;
+                /**
+                 * Display name of the user as exposed by the provider.
+                 */
+                display_name: string;
+                /**
+                 * First name of the user.
+                 */
+                first_name?: string;
+                /**
+                 * Last name of the user.
+                 */
+                last_name?: string;
+                /**
+                 * Public url to the profile of the user.
+                 */
+                profile_url?: string;
+                /**
+                 * Public url to the profile picture of the user.
+                 */
+                public_picture_url?: string;
+                /**
+                 * Private url to download the profile picture of the user. This url require authentication.
+                 */
+                private_picture_download_url?: string;
+                /**
+                 * Description of the user.
+                 */
+                description?: string;
+                /**
+                 * Object containing provider-specific user profile data.
+                 */
+                specifics?: {
+                    /**
+                     * Name saved by the connected account owner in their WhatsApp address book.
+                     */
+                    contact_name: string;
+                } | {
+                    /**
+                     * Messaging identifier of the user. Messages sent by this user carry it as their sender_id.
+                     */
+                    messaging_identifier: string;
+                } | {
+                    /**
+                     * The geographical location of the user.
+                     */
+                    location?: string;
+                    /**
+                     * Network distance to a User.
+                     * `SELF`: Yourself.
+                     * `FIRST_DEGREE`: 1st degree connection.
+                     * `SECOND_DEGREE`: 2nd degree connection (connection of a 1st degree).
+                     * `THIRD_DEGREE`: 3rd degree connection (connection of a 2nd degree).
+                     * `OUT_OF_NETWORK`: Unreachable user.'
+                     */
+                    network_distance?: 'SELF' | 'FIRST_DEGREE' | 'SECOND_DEGREE' | 'THIRD_DEGREE' | 'OUT_OF_NETWORK';
+                    /**
+                     * The user's industry.
+                     */
+                    industry?: string;
+                    /**
+                     * Whether the current user follows the user.
+                     */
+                    is_following?: boolean;
+                    /**
+                     * The number of followers of the user.
+                     */
+                    followers_count?: number;
+                    /**
+                     * The number of relations of the user.
+                     */
+                    relations_count?: number;
+                    /**
+                     * The number of relations that you share with the user.
+                     */
+                    shared_relations_count?: number;
+                    /**
+                     * The URL of the website provided by the user.
+                     */
+                    website_url?: string;
+                    /**
+                     * The URL of the portfolio provided by the user.
+                     */
+                    portfolio_url?: string;
+                    /**
+                     * The LinkedIn internal URL of the user's services page.
+                     */
+                    services_page_url?: string;
+                    /**
+                     * Whether the User has a premium account.
+                     */
+                    is_premium?: boolean;
+                    /**
+                     * Whether the User has a verified account.
+                     */
+                    is_verified?: boolean;
+                };
+            };
+            /**
+             * The post that is quoted in this post.
+             */
+            quoted_post?: {
+                object: 'Post';
+                /**
+                 * The ID of the post for the provider.
+                 */
+                id: string;
+                /**
+                 * The URL to share the post.
+                 */
+                share_url: string;
+                /**
+                 * The creation date of the post. Uses ISO 8601 UTC datetime (YYYY-MM-DDTHH:MM:SS.sssZ).
+                 */
+                created_at: string;
+                /**
+                 * The title of the post.
+                 */
+                title?: string;
+                /**
+                 * The text content of the post.
+                 */
+                text: string;
+                /**
+                 * If the account owner has reacted to this post, the value of the reaction (emoji unicode or reaction type), `true` if no details on the reaction, else `false`.
+                 */
+                user_reacted: boolean | string;
+                /**
+                 * The permissions for the account owner on the post.
+                 */
+                permissions: {
+                    /**
+                     * Whether the account owner can share the post.
+                     */
+                    can_share: boolean;
+                    /**
+                     * Whether the account owner can react to the post.
+                     */
+                    can_react: boolean;
+                    /**
+                     * Whether the account owner can comment on the post.
+                     */
+                    can_post_comments: boolean;
+                };
+                /**
+                 * The counter of reactions to the post. `null` if counter is hidden.
+                 */
+                reactions_counter: Array<{
+                    /**
+                     * Value of the reaction. Usually an emoji unicode.
+                     */
+                    reaction: string;
+                    /**
+                     * The total count of this reaction.
+                     */
+                    count: number;
+                }> | null;
+                /**
+                 * The number of comments to the post. `null` if counter is hidden.
+                 */
+                comments_counter: number | null;
+                /**
+                 * The number of reposts of the post. `null` if counter is hidden.
+                 */
+                reposts_counter: number | null;
+                /**
+                 * Data about the poll if the post is a poll.
+                 */
+                poll?: {
+                    /**
+                     * The ID of the poll.
+                     */
+                    id: string;
+                    /**
+                     * The total number of votes for the poll.
+                     */
+                    total_votes_count: number;
+                    /**
+                     * The question of the poll.
+                     */
+                    question: string;
+                    /**
+                     * Whether the poll is open. If the poll is closed, the user can only see the results.
+                     */
+                    is_open: boolean;
+                    options: Array<{
+                        /**
+                         * The ID of the option.
+                         */
+                        id: string;
+                        /**
+                         * The displayed text of the option.
+                         */
+                        text: string;
+                        /**
+                         * Whether the option is the winning option.
+                         */
+                        win: boolean;
+                        /**
+                         * The number of votes for this option.
+                         */
+                        votes_count: number;
+                    }>;
+                };
+                /**
+                 * Data about the event if the post is an event.
+                 */
+                event?: {
+                    /**
+                     * The ID of the event.
+                     */
+                    id: string;
+                    /**
+                     * The name of the event.
+                     */
+                    name: string;
+                    /**
+                     * The link to the event.
+                     */
+                    url?: string;
+                    /**
+                     * Whether the event is an online event.
+                     */
+                    online: boolean;
+                    /**
+                     * The location of the event.
+                     */
+                    location?: string;
+                    /**
+                     * The description of the event.
+                     */
+                    description?: string;
+                    /**
+                     * Public url to the picture of the event.
+                     */
+                    public_picture_url?: string;
+                    /**
+                     * The date when the event will start. Uses ISO 8601 UTC datetime (YYYY-MM-DDTHH:MM:SS.sssZ).
+                     */
+                    starts_on?: string;
+                    /**
+                     * The date when the event will end. Uses ISO 8601 UTC datetime (YYYY-MM-DDTHH:MM:SS.sssZ).
+                     */
+                    ends_on?: string;
+                };
+                /**
+                 * List of post attachments.
+                 */
+                attachments: Array<{
+                    object: 'Attachment';
+                    /**
+                     * The unique identifier of the attachment.
+                     */
+                    id: string;
+                    /**
+                     * The size of the attachment in bytes.
+                     */
+                    file_size?: number;
+                    /**
+                     * Is the attachment inline in the content.
+                     */
+                    is_inline: boolean;
+                    /**
+                     * Reserved for email attachments. The Content-ID (CID) used to reference the attachment inline in the email HTML body via `cid:`. Provided without the surrounding angle brackets.
+                     */
+                    content_id?: string;
+                    /**
+                     * The attachment is not available for download because it was removed from provider servers.
+                     */
+                    is_unavailable?: boolean;
+                    /**
+                     * The MIME type of the attachment.
+                     */
+                    mimetype: string;
+                    /**
+                     * The URL to download the attachment.
+                     */
+                    url: string;
+                    /**
+                     * The URL expiration timestamp. Uses ISO 8601 UTC datetime (YYYY-MM-DDTHH:MM:SS.sssZ).
+                     */
+                    url_expires_at?: string;
+                    /**
+                     * The file content encoded as base64, when available directly without an additional download.
+                     */
+                    content?: string;
+                    type: 'audio';
+                    /**
+                     * The duration of the audio in seconds.
+                     */
+                    duration?: number;
+                    /**
+                     * The audio is a voice note (should be displayed differently)
+                     */
+                    voice_note: boolean;
+                    /**
+                     * The waveform of the voice note, as a list of amplitude values between 0 and 100.
+                     */
+                    waveform?: Array<number>;
+                } | {
+                    object: 'Attachment';
+                    /**
+                     * The unique identifier of the attachment.
+                     */
+                    id: string;
+                    /**
+                     * The size of the attachment in bytes.
+                     */
+                    file_size?: number;
+                    /**
+                     * Is the attachment inline in the content.
+                     */
+                    is_inline: boolean;
+                    /**
+                     * Reserved for email attachments. The Content-ID (CID) used to reference the attachment inline in the email HTML body via `cid:`. Provided without the surrounding angle brackets.
+                     */
+                    content_id?: string;
+                    /**
+                     * The attachment is not available for download because it was removed from provider servers.
+                     */
+                    is_unavailable?: boolean;
+                    /**
+                     * The MIME type of the attachment.
+                     */
+                    mimetype: string;
+                    /**
+                     * The URL to download the attachment.
+                     */
+                    url: string;
+                    /**
+                     * The URL expiration timestamp. Uses ISO 8601 UTC datetime (YYYY-MM-DDTHH:MM:SS.sssZ).
+                     */
+                    url_expires_at?: string;
+                    /**
+                     * The file content encoded as base64, when available directly without an additional download.
+                     */
+                    content?: string;
+                    type: 'img';
+                    /**
+                     * The size of the image in pixels.
+                     */
+                    size?: {
+                        height: number;
+                        width: number;
+                    };
+                    /**
+                     * The image is a sticker (should be displayed differently)
+                     */
+                    sticker: boolean;
+                } | {
+                    object: 'Attachment';
+                    /**
+                     * The unique identifier of the attachment.
+                     */
+                    id: string;
+                    /**
+                     * The size of the attachment in bytes.
+                     */
+                    file_size?: number;
+                    /**
+                     * Is the attachment inline in the content.
+                     */
+                    is_inline: boolean;
+                    /**
+                     * Reserved for email attachments. The Content-ID (CID) used to reference the attachment inline in the email HTML body via `cid:`. Provided without the surrounding angle brackets.
+                     */
+                    content_id?: string;
+                    /**
+                     * The attachment is not available for download because it was removed from provider servers.
+                     */
+                    is_unavailable?: boolean;
+                    /**
+                     * The MIME type of the attachment.
+                     */
+                    mimetype: string;
+                    /**
+                     * The URL to download the attachment.
+                     */
+                    url: string;
+                    /**
+                     * The URL expiration timestamp. Uses ISO 8601 UTC datetime (YYYY-MM-DDTHH:MM:SS.sssZ).
+                     */
+                    url_expires_at?: string;
+                    /**
+                     * The file content encoded as base64, when available directly without an additional download.
+                     */
+                    content?: string;
+                    type: 'video';
+                    /**
+                     * The duration of the video in seconds.
+                     */
+                    duration?: number;
+                    /**
+                     * The size of the video in pixels.
+                     */
+                    size: {
+                        height: number;
+                        width: number;
+                    };
+                    /**
+                     * The video is a GIF (should be displayed differently)
+                     */
+                    gif: boolean;
+                } | {
+                    object: 'Attachment';
+                    /**
+                     * The unique identifier of the attachment.
+                     */
+                    id: string;
+                    /**
+                     * The size of the attachment in bytes.
+                     */
+                    file_size?: number;
+                    /**
+                     * Is the attachment inline in the content.
+                     */
+                    is_inline: boolean;
+                    /**
+                     * Reserved for email attachments. The Content-ID (CID) used to reference the attachment inline in the email HTML body via `cid:`. Provided without the surrounding angle brackets.
+                     */
+                    content_id?: string;
+                    /**
+                     * The attachment is not available for download because it was removed from provider servers.
+                     */
+                    is_unavailable?: boolean;
+                    /**
+                     * The MIME type of the attachment.
+                     */
+                    mimetype: string;
+                    /**
+                     * The URL to download the attachment.
+                     */
+                    url: string;
+                    /**
+                     * The URL expiration timestamp. Uses ISO 8601 UTC datetime (YYYY-MM-DDTHH:MM:SS.sssZ).
+                     */
+                    url_expires_at?: string;
+                    /**
+                     * The file content encoded as base64, when available directly without an additional download.
+                     */
+                    content?: string;
+                    type: 'file';
+                    /**
+                     * The name of the file, including the extension.
+                     */
+                    filename: string;
+                } | {
+                    object: 'Attachment';
+                    /**
+                     * The unique identifier of the attachment.
+                     */
+                    id: string;
+                    /**
+                     * The size of the attachment in bytes.
+                     */
+                    file_size?: number;
+                    /**
+                     * Is the attachment inline in the content.
+                     */
+                    is_inline: boolean;
+                    /**
+                     * Reserved for email attachments. The Content-ID (CID) used to reference the attachment inline in the email HTML body via `cid:`. Provided without the surrounding angle brackets.
+                     */
+                    content_id?: string;
+                    /**
+                     * The attachment is not available for download because it was removed from provider servers.
+                     */
+                    is_unavailable?: boolean;
+                    /**
+                     * The MIME type of the attachment.
+                     */
+                    mimetype: string;
+                    /**
+                     * The URL of the shared content.
+                     */
+                    url: string;
+                    /**
+                     * The URL expiration timestamp. Uses ISO 8601 UTC datetime (YYYY-MM-DDTHH:MM:SS.sssZ).
+                     */
+                    url_expires_at?: string;
+                    /**
+                     * The file content encoded as base64, when available directly without an additional download.
+                     */
+                    content?: string;
+                    type: 'shared_content';
+                    /**
+                     * The type of content being shared.
+                     */
+                    media_type: 'post' | 'story' | 'url' | 'reel' | 'job_posting';
+                    /**
+                     * The author of the shared content, if applicable.
+                     */
+                    author?: string;
+                    /**
+                     * A brief description of the shared content.
+                     */
+                    description?: string;
+                } | {
+                    object: 'Attachment';
+                    /**
+                     * The unique identifier of the attachment.
+                     */
+                    id: string;
+                    /**
+                     * The size of the attachment in bytes.
+                     */
+                    file_size?: number;
+                    /**
+                     * Is the attachment inline in the content.
+                     */
+                    is_inline: boolean;
+                    /**
+                     * Reserved for email attachments. The Content-ID (CID) used to reference the attachment inline in the email HTML body via `cid:`. Provided without the surrounding angle brackets.
+                     */
+                    content_id?: string;
+                    /**
+                     * The attachment is not available for download because it was removed from provider servers.
+                     */
+                    is_unavailable?: boolean;
+                    /**
+                     * The MIME type of the attachment.
+                     */
+                    mimetype: string;
+                    /**
+                     * The URL to download the attachment.
+                     */
+                    url: string;
+                    /**
+                     * The URL expiration timestamp. Uses ISO 8601 UTC datetime (YYYY-MM-DDTHH:MM:SS.sssZ).
+                     */
+                    url_expires_at?: string;
+                    /**
+                     * The file content encoded as base64, when available directly without an additional download.
+                     */
+                    content?: string;
+                    type: 'contact_card';
+                    /**
+                     * The name of the shared contact.
+                     */
+                    display_name?: string;
+                    /**
+                     * The organization of the shared contact.
+                     */
+                    organization?: string;
+                    /**
+                     * The phone numbers of the shared contact.
+                     */
+                    phones: Array<{
+                        /**
+                         * The phone number of the shared contact.
+                         */
+                        number: string;
+                        /**
+                         * The label of the phone number, as set by the contact owner (CELL, WORK, ...).
+                         */
+                        type?: string;
+                    }>;
+                    /**
+                     * The email addresses of the shared contact.
+                     */
+                    emails: Array<{
+                        /**
+                         * The email address of the shared contact.
+                         */
+                        address: string;
+                        /**
+                         * The label of the email address, as set by the contact owner (HOME, WORK, ...).
+                         */
+                        type?: string;
+                    }>;
+                }>;
+                /**
+                 * Analytics data of the post. Metrics not provided by the provider are omitted.
+                 */
+                analytics?: {
+                    /**
+                     * The number of impressions of the post.
+                     */
+                    impressions_counter?: number;
+                    /**
+                     * The number of engagements of the post.
+                     */
+                    engagements_counter?: number;
+                    /**
+                     * The engagement rate of the post.
+                     */
+                    engagement_rate?: number;
+                    /**
+                     * The number of clicks of the post.
+                     */
+                    clicks_counter?: number;
+                    /**
+                     * The clickthrough rate of the post.
+                     */
+                    clickthrough_rate?: number;
+                    /**
+                     * The number of page viewers from this post.
+                     */
+                    page_viewers_from_this_post_counter?: number;
+                    /**
+                     * The number of followers gained from this post.
+                     */
+                    followers_gained_from_this_post_counter?: number;
+                    /**
+                     * The number of users reached from this post.
+                     */
+                    users_reached_counter?: number;
+                };
+                /**
+                 * The author of the post.
+                 */
+                author: {
+                    /**
+                     * Unique identifier of the user for the provider. Usually an internal identifier used by the API only.
+                     */
+                    id: string;
+                    object: 'User';
+                    /**
+                     * Type of the user
+                     * - `individual` is an individual user.
+                     * - `organization` is an organization / business entity.
+                     * - `other` is an other type of entity.
+                     */
+                    type: 'individual' | 'organization' | 'other';
+                    /**
+                     * Public identifier of the user for the provider. Usually a shareable tag visible in urls and profiles.
+                     */
+                    public_identifier?: string;
+                    /**
+                     * Display name of the user as exposed by the provider.
+                     */
+                    display_name: string;
+                    /**
+                     * First name of the user.
+                     */
+                    first_name?: string;
+                    /**
+                     * Last name of the user.
+                     */
+                    last_name?: string;
+                    /**
+                     * Public url to the profile of the user.
+                     */
+                    profile_url?: string;
+                    /**
+                     * Public url to the profile picture of the user.
+                     */
+                    public_picture_url?: string;
+                    /**
+                     * Private url to download the profile picture of the user. This url require authentication.
+                     */
+                    private_picture_download_url?: string;
+                    /**
+                     * Description of the user.
+                     */
+                    description?: string;
+                    /**
+                     * Object containing provider-specific user profile data.
+                     */
+                    specifics?: {
+                        /**
+                         * Name saved by the connected account owner in their WhatsApp address book.
+                         */
+                        contact_name: string;
+                    } | {
+                        /**
+                         * Messaging identifier of the user. Messages sent by this user carry it as their sender_id.
+                         */
+                        messaging_identifier: string;
+                    } | {
+                        /**
+                         * The geographical location of the user.
+                         */
+                        location?: string;
+                        /**
+                         * Network distance to a User.
+                         * `SELF`: Yourself.
+                         * `FIRST_DEGREE`: 1st degree connection.
+                         * `SECOND_DEGREE`: 2nd degree connection (connection of a 1st degree).
+                         * `THIRD_DEGREE`: 3rd degree connection (connection of a 2nd degree).
+                         * `OUT_OF_NETWORK`: Unreachable user.'
+                         */
+                        network_distance?: 'SELF' | 'FIRST_DEGREE' | 'SECOND_DEGREE' | 'THIRD_DEGREE' | 'OUT_OF_NETWORK';
+                        /**
+                         * The user's industry.
+                         */
+                        industry?: string;
+                        /**
+                         * Whether the current user follows the user.
+                         */
+                        is_following?: boolean;
+                        /**
+                         * The number of followers of the user.
+                         */
+                        followers_count?: number;
+                        /**
+                         * The number of relations of the user.
+                         */
+                        relations_count?: number;
+                        /**
+                         * The number of relations that you share with the user.
+                         */
+                        shared_relations_count?: number;
+                        /**
+                         * The URL of the website provided by the user.
+                         */
+                        website_url?: string;
+                        /**
+                         * The URL of the portfolio provided by the user.
+                         */
+                        portfolio_url?: string;
+                        /**
+                         * The LinkedIn internal URL of the user's services page.
+                         */
+                        services_page_url?: string;
+                        /**
+                         * Whether the User has a premium account.
+                         */
+                        is_premium?: boolean;
+                        /**
+                         * Whether the User has a verified account.
+                         */
+                        is_verified?: boolean;
+                    };
+                };
+                /**
+                 * Object containing provider-specific post data.
+                 */
+                specifics?: {
+                    mentions?: Array<{
+                        /**
+                         * Public URL targeted by the mention.
+                         */
+                        url: string;
+                        /**
+                         * Start index of the mention in the post text.
+                         */
+                        start: number;
+                        /**
+                         * Length of the mention in the post text.
+                         */
+                        length: number;
+                    }>;
+                    /**
+                     * A job posting that can be included as an insert in the post.
+                     */
+                    job_posting?: {
+                        /**
+                         * Unique identifier of the job posting.
+                         */
+                        id: string | null;
+                        /**
+                         * Title of the job posting.
+                         */
+                        title: string;
+                        /**
+                         * Location of the job posting.
+                         */
+                        location: string;
+                        /**
+                         * The company that published the job posting.
+                         */
+                        company: {
+                            /**
+                             * Unique identifier of the company.
+                             */
+                            id: string | null;
+                            /**
+                             * Name of the company.
+                             */
+                            name: string | null;
+                            /**
+                             * Public url to the profile picture of the company.
+                             */
+                            picture_url?: string;
+                        };
+                    };
+                    /**
+                     * An article that can be included as an insert in the post.
+                     */
+                    article?: {
+                        /**
+                         * Unique identifier of the article.
+                         */
+                        id: string | null;
+                        /**
+                         * Title of the article.
+                         */
+                        title: string;
+                        /**
+                         * Author of the article.
+                         */
+                        author?: string;
+                        /**
+                         * Public url to the article.
+                         */
+                        url?: string;
+                        /**
+                         * The publication date of the article. Uses ISO 8601 UTC datetime (YYYY-MM-DDTHH:MM:SS.sssZ).
+                         */
+                        published_at?: string;
+                        /**
+                         * A short excerpt of the article content.
+                         */
+                        excerpt?: string;
+                        /**
+                         * Public url to the cover picture of the article.
+                         */
+                        picture_url?: string;
+                    };
+                };
+            };
+            /**
+             * Object containing provider-specific post data.
+             */
+            specifics?: {
+                mentions?: Array<{
+                    /**
+                     * Public URL targeted by the mention.
+                     */
+                    url: string;
+                    /**
+                     * Start index of the mention in the post text.
+                     */
+                    start: number;
+                    /**
+                     * Length of the mention in the post text.
+                     */
+                    length: number;
+                }>;
+                /**
+                 * A job posting that can be included as an insert in the post.
+                 */
+                job_posting?: {
+                    /**
+                     * Unique identifier of the job posting.
+                     */
+                    id: string | null;
+                    /**
+                     * Title of the job posting.
+                     */
+                    title: string;
+                    /**
+                     * Location of the job posting.
+                     */
+                    location: string;
+                    /**
+                     * The company that published the job posting.
+                     */
+                    company: {
+                        /**
+                         * Unique identifier of the company.
+                         */
+                        id: string | null;
+                        /**
+                         * Name of the company.
+                         */
+                        name: string | null;
+                        /**
+                         * Public url to the profile picture of the company.
+                         */
+                        picture_url?: string;
+                    };
+                };
+                /**
+                 * An article that can be included as an insert in the post.
+                 */
+                article?: {
+                    /**
+                     * Unique identifier of the article.
+                     */
+                    id: string | null;
+                    /**
+                     * Title of the article.
+                     */
+                    title: string;
+                    /**
+                     * Author of the article.
+                     */
+                    author?: string;
+                    /**
+                     * Public url to the article.
+                     */
+                    url?: string;
+                    /**
+                     * The publication date of the article. Uses ISO 8601 UTC datetime (YYYY-MM-DDTHH:MM:SS.sssZ).
+                     */
+                    published_at?: string;
+                    /**
+                     * A short excerpt of the article content.
+                     */
+                    excerpt?: string;
+                    /**
+                     * Public url to the cover picture of the article.
+                     */
+                    picture_url?: string;
+                };
+            };
         };
     };
 };
 
 export type CreatePostResponse = CreatePostResponses[keyof CreatePostResponses];
+
+export type ResolvePostDraftData = {
+    body?: never;
+    path: {
+        /**
+         * The draft_id returned when creating a post.
+         */
+        draft_id: string;
+        /**
+         * ID of the Account (acc_xxx) to call the method on behalf of.
+         */
+        account_id: string;
+    };
+    query?: never;
+    url: '/v2/{account_id}/posts/drafts/{draft_id}';
+};
+
+export type ResolvePostDraftResponses = {
+    /**
+     * The resolved draft of a post that is either pending publication or has already been published.
+     */
+    200: {
+        object: 'PostDraft';
+        /**
+         * Opaque draft identifier returned when creating a post.
+         */
+        draft_id: string;
+        /**
+         * The publication status of the draft. PUBLISHED: the post is published and returned in `post`. PROCESSING: the provider is still processing the post media. UNKNOWN: the provider has not confirmed the publication yet. PROCESSING and UNKNOWN do not mean the publication failed: resolve the draft again later instead of creating the post again.
+         */
+        status: 'PUBLISHED' | 'PROCESSING' | 'UNKNOWN';
+        /**
+         * The published post.
+         */
+        post?: {
+            object: 'Post';
+            /**
+             * The ID of the post for the provider.
+             */
+            id: string;
+            /**
+             * The URL to share the post.
+             */
+            share_url: string;
+            /**
+             * The creation date of the post. Uses ISO 8601 UTC datetime (YYYY-MM-DDTHH:MM:SS.sssZ).
+             */
+            created_at: string;
+            /**
+             * The title of the post.
+             */
+            title?: string;
+            /**
+             * The text content of the post.
+             */
+            text: string;
+            /**
+             * If the account owner has reacted to this post, the value of the reaction (emoji unicode or reaction type), `true` if no details on the reaction, else `false`.
+             */
+            user_reacted: boolean | string;
+            /**
+             * The permissions for the account owner on the post.
+             */
+            permissions: {
+                /**
+                 * Whether the account owner can share the post.
+                 */
+                can_share: boolean;
+                /**
+                 * Whether the account owner can react to the post.
+                 */
+                can_react: boolean;
+                /**
+                 * Whether the account owner can comment on the post.
+                 */
+                can_post_comments: boolean;
+            };
+            /**
+             * The counter of reactions to the post. `null` if counter is hidden.
+             */
+            reactions_counter: Array<{
+                /**
+                 * Value of the reaction. Usually an emoji unicode.
+                 */
+                reaction: string;
+                /**
+                 * The total count of this reaction.
+                 */
+                count: number;
+            }> | null;
+            /**
+             * The number of comments to the post. `null` if counter is hidden.
+             */
+            comments_counter: number | null;
+            /**
+             * The number of reposts of the post. `null` if counter is hidden.
+             */
+            reposts_counter: number | null;
+            /**
+             * Data about the poll if the post is a poll.
+             */
+            poll?: {
+                /**
+                 * The ID of the poll.
+                 */
+                id: string;
+                /**
+                 * The total number of votes for the poll.
+                 */
+                total_votes_count: number;
+                /**
+                 * The question of the poll.
+                 */
+                question: string;
+                /**
+                 * Whether the poll is open. If the poll is closed, the user can only see the results.
+                 */
+                is_open: boolean;
+                options: Array<{
+                    /**
+                     * The ID of the option.
+                     */
+                    id: string;
+                    /**
+                     * The displayed text of the option.
+                     */
+                    text: string;
+                    /**
+                     * Whether the option is the winning option.
+                     */
+                    win: boolean;
+                    /**
+                     * The number of votes for this option.
+                     */
+                    votes_count: number;
+                }>;
+            };
+            /**
+             * Data about the event if the post is an event.
+             */
+            event?: {
+                /**
+                 * The ID of the event.
+                 */
+                id: string;
+                /**
+                 * The name of the event.
+                 */
+                name: string;
+                /**
+                 * The link to the event.
+                 */
+                url?: string;
+                /**
+                 * Whether the event is an online event.
+                 */
+                online: boolean;
+                /**
+                 * The location of the event.
+                 */
+                location?: string;
+                /**
+                 * The description of the event.
+                 */
+                description?: string;
+                /**
+                 * Public url to the picture of the event.
+                 */
+                public_picture_url?: string;
+                /**
+                 * The date when the event will start. Uses ISO 8601 UTC datetime (YYYY-MM-DDTHH:MM:SS.sssZ).
+                 */
+                starts_on?: string;
+                /**
+                 * The date when the event will end. Uses ISO 8601 UTC datetime (YYYY-MM-DDTHH:MM:SS.sssZ).
+                 */
+                ends_on?: string;
+            };
+            /**
+             * List of post attachments.
+             */
+            attachments: Array<{
+                object: 'Attachment';
+                /**
+                 * The unique identifier of the attachment.
+                 */
+                id: string;
+                /**
+                 * The size of the attachment in bytes.
+                 */
+                file_size?: number;
+                /**
+                 * Is the attachment inline in the content.
+                 */
+                is_inline: boolean;
+                /**
+                 * Reserved for email attachments. The Content-ID (CID) used to reference the attachment inline in the email HTML body via `cid:`. Provided without the surrounding angle brackets.
+                 */
+                content_id?: string;
+                /**
+                 * The attachment is not available for download because it was removed from provider servers.
+                 */
+                is_unavailable?: boolean;
+                /**
+                 * The MIME type of the attachment.
+                 */
+                mimetype: string;
+                /**
+                 * The URL to download the attachment.
+                 */
+                url: string;
+                /**
+                 * The URL expiration timestamp. Uses ISO 8601 UTC datetime (YYYY-MM-DDTHH:MM:SS.sssZ).
+                 */
+                url_expires_at?: string;
+                /**
+                 * The file content encoded as base64, when available directly without an additional download.
+                 */
+                content?: string;
+                type: 'audio';
+                /**
+                 * The duration of the audio in seconds.
+                 */
+                duration?: number;
+                /**
+                 * The audio is a voice note (should be displayed differently)
+                 */
+                voice_note: boolean;
+                /**
+                 * The waveform of the voice note, as a list of amplitude values between 0 and 100.
+                 */
+                waveform?: Array<number>;
+            } | {
+                object: 'Attachment';
+                /**
+                 * The unique identifier of the attachment.
+                 */
+                id: string;
+                /**
+                 * The size of the attachment in bytes.
+                 */
+                file_size?: number;
+                /**
+                 * Is the attachment inline in the content.
+                 */
+                is_inline: boolean;
+                /**
+                 * Reserved for email attachments. The Content-ID (CID) used to reference the attachment inline in the email HTML body via `cid:`. Provided without the surrounding angle brackets.
+                 */
+                content_id?: string;
+                /**
+                 * The attachment is not available for download because it was removed from provider servers.
+                 */
+                is_unavailable?: boolean;
+                /**
+                 * The MIME type of the attachment.
+                 */
+                mimetype: string;
+                /**
+                 * The URL to download the attachment.
+                 */
+                url: string;
+                /**
+                 * The URL expiration timestamp. Uses ISO 8601 UTC datetime (YYYY-MM-DDTHH:MM:SS.sssZ).
+                 */
+                url_expires_at?: string;
+                /**
+                 * The file content encoded as base64, when available directly without an additional download.
+                 */
+                content?: string;
+                type: 'img';
+                /**
+                 * The size of the image in pixels.
+                 */
+                size?: {
+                    height: number;
+                    width: number;
+                };
+                /**
+                 * The image is a sticker (should be displayed differently)
+                 */
+                sticker: boolean;
+            } | {
+                object: 'Attachment';
+                /**
+                 * The unique identifier of the attachment.
+                 */
+                id: string;
+                /**
+                 * The size of the attachment in bytes.
+                 */
+                file_size?: number;
+                /**
+                 * Is the attachment inline in the content.
+                 */
+                is_inline: boolean;
+                /**
+                 * Reserved for email attachments. The Content-ID (CID) used to reference the attachment inline in the email HTML body via `cid:`. Provided without the surrounding angle brackets.
+                 */
+                content_id?: string;
+                /**
+                 * The attachment is not available for download because it was removed from provider servers.
+                 */
+                is_unavailable?: boolean;
+                /**
+                 * The MIME type of the attachment.
+                 */
+                mimetype: string;
+                /**
+                 * The URL to download the attachment.
+                 */
+                url: string;
+                /**
+                 * The URL expiration timestamp. Uses ISO 8601 UTC datetime (YYYY-MM-DDTHH:MM:SS.sssZ).
+                 */
+                url_expires_at?: string;
+                /**
+                 * The file content encoded as base64, when available directly without an additional download.
+                 */
+                content?: string;
+                type: 'video';
+                /**
+                 * The duration of the video in seconds.
+                 */
+                duration?: number;
+                /**
+                 * The size of the video in pixels.
+                 */
+                size: {
+                    height: number;
+                    width: number;
+                };
+                /**
+                 * The video is a GIF (should be displayed differently)
+                 */
+                gif: boolean;
+            } | {
+                object: 'Attachment';
+                /**
+                 * The unique identifier of the attachment.
+                 */
+                id: string;
+                /**
+                 * The size of the attachment in bytes.
+                 */
+                file_size?: number;
+                /**
+                 * Is the attachment inline in the content.
+                 */
+                is_inline: boolean;
+                /**
+                 * Reserved for email attachments. The Content-ID (CID) used to reference the attachment inline in the email HTML body via `cid:`. Provided without the surrounding angle brackets.
+                 */
+                content_id?: string;
+                /**
+                 * The attachment is not available for download because it was removed from provider servers.
+                 */
+                is_unavailable?: boolean;
+                /**
+                 * The MIME type of the attachment.
+                 */
+                mimetype: string;
+                /**
+                 * The URL to download the attachment.
+                 */
+                url: string;
+                /**
+                 * The URL expiration timestamp. Uses ISO 8601 UTC datetime (YYYY-MM-DDTHH:MM:SS.sssZ).
+                 */
+                url_expires_at?: string;
+                /**
+                 * The file content encoded as base64, when available directly without an additional download.
+                 */
+                content?: string;
+                type: 'file';
+                /**
+                 * The name of the file, including the extension.
+                 */
+                filename: string;
+            } | {
+                object: 'Attachment';
+                /**
+                 * The unique identifier of the attachment.
+                 */
+                id: string;
+                /**
+                 * The size of the attachment in bytes.
+                 */
+                file_size?: number;
+                /**
+                 * Is the attachment inline in the content.
+                 */
+                is_inline: boolean;
+                /**
+                 * Reserved for email attachments. The Content-ID (CID) used to reference the attachment inline in the email HTML body via `cid:`. Provided without the surrounding angle brackets.
+                 */
+                content_id?: string;
+                /**
+                 * The attachment is not available for download because it was removed from provider servers.
+                 */
+                is_unavailable?: boolean;
+                /**
+                 * The MIME type of the attachment.
+                 */
+                mimetype: string;
+                /**
+                 * The URL of the shared content.
+                 */
+                url: string;
+                /**
+                 * The URL expiration timestamp. Uses ISO 8601 UTC datetime (YYYY-MM-DDTHH:MM:SS.sssZ).
+                 */
+                url_expires_at?: string;
+                /**
+                 * The file content encoded as base64, when available directly without an additional download.
+                 */
+                content?: string;
+                type: 'shared_content';
+                /**
+                 * The type of content being shared.
+                 */
+                media_type: 'post' | 'story' | 'url' | 'reel' | 'job_posting';
+                /**
+                 * The author of the shared content, if applicable.
+                 */
+                author?: string;
+                /**
+                 * A brief description of the shared content.
+                 */
+                description?: string;
+            } | {
+                object: 'Attachment';
+                /**
+                 * The unique identifier of the attachment.
+                 */
+                id: string;
+                /**
+                 * The size of the attachment in bytes.
+                 */
+                file_size?: number;
+                /**
+                 * Is the attachment inline in the content.
+                 */
+                is_inline: boolean;
+                /**
+                 * Reserved for email attachments. The Content-ID (CID) used to reference the attachment inline in the email HTML body via `cid:`. Provided without the surrounding angle brackets.
+                 */
+                content_id?: string;
+                /**
+                 * The attachment is not available for download because it was removed from provider servers.
+                 */
+                is_unavailable?: boolean;
+                /**
+                 * The MIME type of the attachment.
+                 */
+                mimetype: string;
+                /**
+                 * The URL to download the attachment.
+                 */
+                url: string;
+                /**
+                 * The URL expiration timestamp. Uses ISO 8601 UTC datetime (YYYY-MM-DDTHH:MM:SS.sssZ).
+                 */
+                url_expires_at?: string;
+                /**
+                 * The file content encoded as base64, when available directly without an additional download.
+                 */
+                content?: string;
+                type: 'contact_card';
+                /**
+                 * The name of the shared contact.
+                 */
+                display_name?: string;
+                /**
+                 * The organization of the shared contact.
+                 */
+                organization?: string;
+                /**
+                 * The phone numbers of the shared contact.
+                 */
+                phones: Array<{
+                    /**
+                     * The phone number of the shared contact.
+                     */
+                    number: string;
+                    /**
+                     * The label of the phone number, as set by the contact owner (CELL, WORK, ...).
+                     */
+                    type?: string;
+                }>;
+                /**
+                 * The email addresses of the shared contact.
+                 */
+                emails: Array<{
+                    /**
+                     * The email address of the shared contact.
+                     */
+                    address: string;
+                    /**
+                     * The label of the email address, as set by the contact owner (HOME, WORK, ...).
+                     */
+                    type?: string;
+                }>;
+            }>;
+            /**
+             * Analytics data of the post. Metrics not provided by the provider are omitted.
+             */
+            analytics?: {
+                /**
+                 * The number of impressions of the post.
+                 */
+                impressions_counter?: number;
+                /**
+                 * The number of engagements of the post.
+                 */
+                engagements_counter?: number;
+                /**
+                 * The engagement rate of the post.
+                 */
+                engagement_rate?: number;
+                /**
+                 * The number of clicks of the post.
+                 */
+                clicks_counter?: number;
+                /**
+                 * The clickthrough rate of the post.
+                 */
+                clickthrough_rate?: number;
+                /**
+                 * The number of page viewers from this post.
+                 */
+                page_viewers_from_this_post_counter?: number;
+                /**
+                 * The number of followers gained from this post.
+                 */
+                followers_gained_from_this_post_counter?: number;
+                /**
+                 * The number of users reached from this post.
+                 */
+                users_reached_counter?: number;
+            };
+            /**
+             * `true` if this post is reposted by someone without quote. Quoted post does not qualify as a repost.
+             */
+            is_repost: boolean;
+            /**
+             * The author of the post.
+             */
+            author: {
+                /**
+                 * Unique identifier of the user for the provider. Usually an internal identifier used by the API only.
+                 */
+                id: string;
+                object: 'User';
+                /**
+                 * Type of the user
+                 * - `individual` is an individual user.
+                 * - `organization` is an organization / business entity.
+                 * - `other` is an other type of entity.
+                 */
+                type: 'individual' | 'organization' | 'other';
+                /**
+                 * Public identifier of the user for the provider. Usually a shareable tag visible in urls and profiles.
+                 */
+                public_identifier?: string;
+                /**
+                 * Display name of the user as exposed by the provider.
+                 */
+                display_name: string;
+                /**
+                 * First name of the user.
+                 */
+                first_name?: string;
+                /**
+                 * Last name of the user.
+                 */
+                last_name?: string;
+                /**
+                 * Public url to the profile of the user.
+                 */
+                profile_url?: string;
+                /**
+                 * Public url to the profile picture of the user.
+                 */
+                public_picture_url?: string;
+                /**
+                 * Private url to download the profile picture of the user. This url require authentication.
+                 */
+                private_picture_download_url?: string;
+                /**
+                 * Description of the user.
+                 */
+                description?: string;
+                /**
+                 * Object containing provider-specific user profile data.
+                 */
+                specifics?: {
+                    /**
+                     * Name saved by the connected account owner in their WhatsApp address book.
+                     */
+                    contact_name: string;
+                } | {
+                    /**
+                     * Messaging identifier of the user. Messages sent by this user carry it as their sender_id.
+                     */
+                    messaging_identifier: string;
+                } | {
+                    /**
+                     * The geographical location of the user.
+                     */
+                    location?: string;
+                    /**
+                     * Network distance to a User.
+                     * `SELF`: Yourself.
+                     * `FIRST_DEGREE`: 1st degree connection.
+                     * `SECOND_DEGREE`: 2nd degree connection (connection of a 1st degree).
+                     * `THIRD_DEGREE`: 3rd degree connection (connection of a 2nd degree).
+                     * `OUT_OF_NETWORK`: Unreachable user.'
+                     */
+                    network_distance?: 'SELF' | 'FIRST_DEGREE' | 'SECOND_DEGREE' | 'THIRD_DEGREE' | 'OUT_OF_NETWORK';
+                    /**
+                     * The user's industry.
+                     */
+                    industry?: string;
+                    /**
+                     * Whether the current user follows the user.
+                     */
+                    is_following?: boolean;
+                    /**
+                     * The number of followers of the user.
+                     */
+                    followers_count?: number;
+                    /**
+                     * The number of relations of the user.
+                     */
+                    relations_count?: number;
+                    /**
+                     * The number of relations that you share with the user.
+                     */
+                    shared_relations_count?: number;
+                    /**
+                     * The URL of the website provided by the user.
+                     */
+                    website_url?: string;
+                    /**
+                     * The URL of the portfolio provided by the user.
+                     */
+                    portfolio_url?: string;
+                    /**
+                     * The LinkedIn internal URL of the user's services page.
+                     */
+                    services_page_url?: string;
+                    /**
+                     * Whether the User has a premium account.
+                     */
+                    is_premium?: boolean;
+                    /**
+                     * Whether the User has a verified account.
+                     */
+                    is_verified?: boolean;
+                };
+            };
+            /**
+             * The user who reposted the post if `is_repost` is `true`.
+             */
+            reposted_by?: {
+                /**
+                 * Unique identifier of the user for the provider. Usually an internal identifier used by the API only.
+                 */
+                id: string;
+                object: 'User';
+                /**
+                 * Type of the user
+                 * - `individual` is an individual user.
+                 * - `organization` is an organization / business entity.
+                 * - `other` is an other type of entity.
+                 */
+                type: 'individual' | 'organization' | 'other';
+                /**
+                 * Public identifier of the user for the provider. Usually a shareable tag visible in urls and profiles.
+                 */
+                public_identifier?: string;
+                /**
+                 * Display name of the user as exposed by the provider.
+                 */
+                display_name: string;
+                /**
+                 * First name of the user.
+                 */
+                first_name?: string;
+                /**
+                 * Last name of the user.
+                 */
+                last_name?: string;
+                /**
+                 * Public url to the profile of the user.
+                 */
+                profile_url?: string;
+                /**
+                 * Public url to the profile picture of the user.
+                 */
+                public_picture_url?: string;
+                /**
+                 * Private url to download the profile picture of the user. This url require authentication.
+                 */
+                private_picture_download_url?: string;
+                /**
+                 * Description of the user.
+                 */
+                description?: string;
+                /**
+                 * Object containing provider-specific user profile data.
+                 */
+                specifics?: {
+                    /**
+                     * Name saved by the connected account owner in their WhatsApp address book.
+                     */
+                    contact_name: string;
+                } | {
+                    /**
+                     * Messaging identifier of the user. Messages sent by this user carry it as their sender_id.
+                     */
+                    messaging_identifier: string;
+                } | {
+                    /**
+                     * The geographical location of the user.
+                     */
+                    location?: string;
+                    /**
+                     * Network distance to a User.
+                     * `SELF`: Yourself.
+                     * `FIRST_DEGREE`: 1st degree connection.
+                     * `SECOND_DEGREE`: 2nd degree connection (connection of a 1st degree).
+                     * `THIRD_DEGREE`: 3rd degree connection (connection of a 2nd degree).
+                     * `OUT_OF_NETWORK`: Unreachable user.'
+                     */
+                    network_distance?: 'SELF' | 'FIRST_DEGREE' | 'SECOND_DEGREE' | 'THIRD_DEGREE' | 'OUT_OF_NETWORK';
+                    /**
+                     * The user's industry.
+                     */
+                    industry?: string;
+                    /**
+                     * Whether the current user follows the user.
+                     */
+                    is_following?: boolean;
+                    /**
+                     * The number of followers of the user.
+                     */
+                    followers_count?: number;
+                    /**
+                     * The number of relations of the user.
+                     */
+                    relations_count?: number;
+                    /**
+                     * The number of relations that you share with the user.
+                     */
+                    shared_relations_count?: number;
+                    /**
+                     * The URL of the website provided by the user.
+                     */
+                    website_url?: string;
+                    /**
+                     * The URL of the portfolio provided by the user.
+                     */
+                    portfolio_url?: string;
+                    /**
+                     * The LinkedIn internal URL of the user's services page.
+                     */
+                    services_page_url?: string;
+                    /**
+                     * Whether the User has a premium account.
+                     */
+                    is_premium?: boolean;
+                    /**
+                     * Whether the User has a verified account.
+                     */
+                    is_verified?: boolean;
+                };
+            };
+            /**
+             * The post that is quoted in this post.
+             */
+            quoted_post?: {
+                object: 'Post';
+                /**
+                 * The ID of the post for the provider.
+                 */
+                id: string;
+                /**
+                 * The URL to share the post.
+                 */
+                share_url: string;
+                /**
+                 * The creation date of the post. Uses ISO 8601 UTC datetime (YYYY-MM-DDTHH:MM:SS.sssZ).
+                 */
+                created_at: string;
+                /**
+                 * The title of the post.
+                 */
+                title?: string;
+                /**
+                 * The text content of the post.
+                 */
+                text: string;
+                /**
+                 * If the account owner has reacted to this post, the value of the reaction (emoji unicode or reaction type), `true` if no details on the reaction, else `false`.
+                 */
+                user_reacted: boolean | string;
+                /**
+                 * The permissions for the account owner on the post.
+                 */
+                permissions: {
+                    /**
+                     * Whether the account owner can share the post.
+                     */
+                    can_share: boolean;
+                    /**
+                     * Whether the account owner can react to the post.
+                     */
+                    can_react: boolean;
+                    /**
+                     * Whether the account owner can comment on the post.
+                     */
+                    can_post_comments: boolean;
+                };
+                /**
+                 * The counter of reactions to the post. `null` if counter is hidden.
+                 */
+                reactions_counter: Array<{
+                    /**
+                     * Value of the reaction. Usually an emoji unicode.
+                     */
+                    reaction: string;
+                    /**
+                     * The total count of this reaction.
+                     */
+                    count: number;
+                }> | null;
+                /**
+                 * The number of comments to the post. `null` if counter is hidden.
+                 */
+                comments_counter: number | null;
+                /**
+                 * The number of reposts of the post. `null` if counter is hidden.
+                 */
+                reposts_counter: number | null;
+                /**
+                 * Data about the poll if the post is a poll.
+                 */
+                poll?: {
+                    /**
+                     * The ID of the poll.
+                     */
+                    id: string;
+                    /**
+                     * The total number of votes for the poll.
+                     */
+                    total_votes_count: number;
+                    /**
+                     * The question of the poll.
+                     */
+                    question: string;
+                    /**
+                     * Whether the poll is open. If the poll is closed, the user can only see the results.
+                     */
+                    is_open: boolean;
+                    options: Array<{
+                        /**
+                         * The ID of the option.
+                         */
+                        id: string;
+                        /**
+                         * The displayed text of the option.
+                         */
+                        text: string;
+                        /**
+                         * Whether the option is the winning option.
+                         */
+                        win: boolean;
+                        /**
+                         * The number of votes for this option.
+                         */
+                        votes_count: number;
+                    }>;
+                };
+                /**
+                 * Data about the event if the post is an event.
+                 */
+                event?: {
+                    /**
+                     * The ID of the event.
+                     */
+                    id: string;
+                    /**
+                     * The name of the event.
+                     */
+                    name: string;
+                    /**
+                     * The link to the event.
+                     */
+                    url?: string;
+                    /**
+                     * Whether the event is an online event.
+                     */
+                    online: boolean;
+                    /**
+                     * The location of the event.
+                     */
+                    location?: string;
+                    /**
+                     * The description of the event.
+                     */
+                    description?: string;
+                    /**
+                     * Public url to the picture of the event.
+                     */
+                    public_picture_url?: string;
+                    /**
+                     * The date when the event will start. Uses ISO 8601 UTC datetime (YYYY-MM-DDTHH:MM:SS.sssZ).
+                     */
+                    starts_on?: string;
+                    /**
+                     * The date when the event will end. Uses ISO 8601 UTC datetime (YYYY-MM-DDTHH:MM:SS.sssZ).
+                     */
+                    ends_on?: string;
+                };
+                /**
+                 * List of post attachments.
+                 */
+                attachments: Array<{
+                    object: 'Attachment';
+                    /**
+                     * The unique identifier of the attachment.
+                     */
+                    id: string;
+                    /**
+                     * The size of the attachment in bytes.
+                     */
+                    file_size?: number;
+                    /**
+                     * Is the attachment inline in the content.
+                     */
+                    is_inline: boolean;
+                    /**
+                     * Reserved for email attachments. The Content-ID (CID) used to reference the attachment inline in the email HTML body via `cid:`. Provided without the surrounding angle brackets.
+                     */
+                    content_id?: string;
+                    /**
+                     * The attachment is not available for download because it was removed from provider servers.
+                     */
+                    is_unavailable?: boolean;
+                    /**
+                     * The MIME type of the attachment.
+                     */
+                    mimetype: string;
+                    /**
+                     * The URL to download the attachment.
+                     */
+                    url: string;
+                    /**
+                     * The URL expiration timestamp. Uses ISO 8601 UTC datetime (YYYY-MM-DDTHH:MM:SS.sssZ).
+                     */
+                    url_expires_at?: string;
+                    /**
+                     * The file content encoded as base64, when available directly without an additional download.
+                     */
+                    content?: string;
+                    type: 'audio';
+                    /**
+                     * The duration of the audio in seconds.
+                     */
+                    duration?: number;
+                    /**
+                     * The audio is a voice note (should be displayed differently)
+                     */
+                    voice_note: boolean;
+                    /**
+                     * The waveform of the voice note, as a list of amplitude values between 0 and 100.
+                     */
+                    waveform?: Array<number>;
+                } | {
+                    object: 'Attachment';
+                    /**
+                     * The unique identifier of the attachment.
+                     */
+                    id: string;
+                    /**
+                     * The size of the attachment in bytes.
+                     */
+                    file_size?: number;
+                    /**
+                     * Is the attachment inline in the content.
+                     */
+                    is_inline: boolean;
+                    /**
+                     * Reserved for email attachments. The Content-ID (CID) used to reference the attachment inline in the email HTML body via `cid:`. Provided without the surrounding angle brackets.
+                     */
+                    content_id?: string;
+                    /**
+                     * The attachment is not available for download because it was removed from provider servers.
+                     */
+                    is_unavailable?: boolean;
+                    /**
+                     * The MIME type of the attachment.
+                     */
+                    mimetype: string;
+                    /**
+                     * The URL to download the attachment.
+                     */
+                    url: string;
+                    /**
+                     * The URL expiration timestamp. Uses ISO 8601 UTC datetime (YYYY-MM-DDTHH:MM:SS.sssZ).
+                     */
+                    url_expires_at?: string;
+                    /**
+                     * The file content encoded as base64, when available directly without an additional download.
+                     */
+                    content?: string;
+                    type: 'img';
+                    /**
+                     * The size of the image in pixels.
+                     */
+                    size?: {
+                        height: number;
+                        width: number;
+                    };
+                    /**
+                     * The image is a sticker (should be displayed differently)
+                     */
+                    sticker: boolean;
+                } | {
+                    object: 'Attachment';
+                    /**
+                     * The unique identifier of the attachment.
+                     */
+                    id: string;
+                    /**
+                     * The size of the attachment in bytes.
+                     */
+                    file_size?: number;
+                    /**
+                     * Is the attachment inline in the content.
+                     */
+                    is_inline: boolean;
+                    /**
+                     * Reserved for email attachments. The Content-ID (CID) used to reference the attachment inline in the email HTML body via `cid:`. Provided without the surrounding angle brackets.
+                     */
+                    content_id?: string;
+                    /**
+                     * The attachment is not available for download because it was removed from provider servers.
+                     */
+                    is_unavailable?: boolean;
+                    /**
+                     * The MIME type of the attachment.
+                     */
+                    mimetype: string;
+                    /**
+                     * The URL to download the attachment.
+                     */
+                    url: string;
+                    /**
+                     * The URL expiration timestamp. Uses ISO 8601 UTC datetime (YYYY-MM-DDTHH:MM:SS.sssZ).
+                     */
+                    url_expires_at?: string;
+                    /**
+                     * The file content encoded as base64, when available directly without an additional download.
+                     */
+                    content?: string;
+                    type: 'video';
+                    /**
+                     * The duration of the video in seconds.
+                     */
+                    duration?: number;
+                    /**
+                     * The size of the video in pixels.
+                     */
+                    size: {
+                        height: number;
+                        width: number;
+                    };
+                    /**
+                     * The video is a GIF (should be displayed differently)
+                     */
+                    gif: boolean;
+                } | {
+                    object: 'Attachment';
+                    /**
+                     * The unique identifier of the attachment.
+                     */
+                    id: string;
+                    /**
+                     * The size of the attachment in bytes.
+                     */
+                    file_size?: number;
+                    /**
+                     * Is the attachment inline in the content.
+                     */
+                    is_inline: boolean;
+                    /**
+                     * Reserved for email attachments. The Content-ID (CID) used to reference the attachment inline in the email HTML body via `cid:`. Provided without the surrounding angle brackets.
+                     */
+                    content_id?: string;
+                    /**
+                     * The attachment is not available for download because it was removed from provider servers.
+                     */
+                    is_unavailable?: boolean;
+                    /**
+                     * The MIME type of the attachment.
+                     */
+                    mimetype: string;
+                    /**
+                     * The URL to download the attachment.
+                     */
+                    url: string;
+                    /**
+                     * The URL expiration timestamp. Uses ISO 8601 UTC datetime (YYYY-MM-DDTHH:MM:SS.sssZ).
+                     */
+                    url_expires_at?: string;
+                    /**
+                     * The file content encoded as base64, when available directly without an additional download.
+                     */
+                    content?: string;
+                    type: 'file';
+                    /**
+                     * The name of the file, including the extension.
+                     */
+                    filename: string;
+                } | {
+                    object: 'Attachment';
+                    /**
+                     * The unique identifier of the attachment.
+                     */
+                    id: string;
+                    /**
+                     * The size of the attachment in bytes.
+                     */
+                    file_size?: number;
+                    /**
+                     * Is the attachment inline in the content.
+                     */
+                    is_inline: boolean;
+                    /**
+                     * Reserved for email attachments. The Content-ID (CID) used to reference the attachment inline in the email HTML body via `cid:`. Provided without the surrounding angle brackets.
+                     */
+                    content_id?: string;
+                    /**
+                     * The attachment is not available for download because it was removed from provider servers.
+                     */
+                    is_unavailable?: boolean;
+                    /**
+                     * The MIME type of the attachment.
+                     */
+                    mimetype: string;
+                    /**
+                     * The URL of the shared content.
+                     */
+                    url: string;
+                    /**
+                     * The URL expiration timestamp. Uses ISO 8601 UTC datetime (YYYY-MM-DDTHH:MM:SS.sssZ).
+                     */
+                    url_expires_at?: string;
+                    /**
+                     * The file content encoded as base64, when available directly without an additional download.
+                     */
+                    content?: string;
+                    type: 'shared_content';
+                    /**
+                     * The type of content being shared.
+                     */
+                    media_type: 'post' | 'story' | 'url' | 'reel' | 'job_posting';
+                    /**
+                     * The author of the shared content, if applicable.
+                     */
+                    author?: string;
+                    /**
+                     * A brief description of the shared content.
+                     */
+                    description?: string;
+                } | {
+                    object: 'Attachment';
+                    /**
+                     * The unique identifier of the attachment.
+                     */
+                    id: string;
+                    /**
+                     * The size of the attachment in bytes.
+                     */
+                    file_size?: number;
+                    /**
+                     * Is the attachment inline in the content.
+                     */
+                    is_inline: boolean;
+                    /**
+                     * Reserved for email attachments. The Content-ID (CID) used to reference the attachment inline in the email HTML body via `cid:`. Provided without the surrounding angle brackets.
+                     */
+                    content_id?: string;
+                    /**
+                     * The attachment is not available for download because it was removed from provider servers.
+                     */
+                    is_unavailable?: boolean;
+                    /**
+                     * The MIME type of the attachment.
+                     */
+                    mimetype: string;
+                    /**
+                     * The URL to download the attachment.
+                     */
+                    url: string;
+                    /**
+                     * The URL expiration timestamp. Uses ISO 8601 UTC datetime (YYYY-MM-DDTHH:MM:SS.sssZ).
+                     */
+                    url_expires_at?: string;
+                    /**
+                     * The file content encoded as base64, when available directly without an additional download.
+                     */
+                    content?: string;
+                    type: 'contact_card';
+                    /**
+                     * The name of the shared contact.
+                     */
+                    display_name?: string;
+                    /**
+                     * The organization of the shared contact.
+                     */
+                    organization?: string;
+                    /**
+                     * The phone numbers of the shared contact.
+                     */
+                    phones: Array<{
+                        /**
+                         * The phone number of the shared contact.
+                         */
+                        number: string;
+                        /**
+                         * The label of the phone number, as set by the contact owner (CELL, WORK, ...).
+                         */
+                        type?: string;
+                    }>;
+                    /**
+                     * The email addresses of the shared contact.
+                     */
+                    emails: Array<{
+                        /**
+                         * The email address of the shared contact.
+                         */
+                        address: string;
+                        /**
+                         * The label of the email address, as set by the contact owner (HOME, WORK, ...).
+                         */
+                        type?: string;
+                    }>;
+                }>;
+                /**
+                 * Analytics data of the post. Metrics not provided by the provider are omitted.
+                 */
+                analytics?: {
+                    /**
+                     * The number of impressions of the post.
+                     */
+                    impressions_counter?: number;
+                    /**
+                     * The number of engagements of the post.
+                     */
+                    engagements_counter?: number;
+                    /**
+                     * The engagement rate of the post.
+                     */
+                    engagement_rate?: number;
+                    /**
+                     * The number of clicks of the post.
+                     */
+                    clicks_counter?: number;
+                    /**
+                     * The clickthrough rate of the post.
+                     */
+                    clickthrough_rate?: number;
+                    /**
+                     * The number of page viewers from this post.
+                     */
+                    page_viewers_from_this_post_counter?: number;
+                    /**
+                     * The number of followers gained from this post.
+                     */
+                    followers_gained_from_this_post_counter?: number;
+                    /**
+                     * The number of users reached from this post.
+                     */
+                    users_reached_counter?: number;
+                };
+                /**
+                 * The author of the post.
+                 */
+                author: {
+                    /**
+                     * Unique identifier of the user for the provider. Usually an internal identifier used by the API only.
+                     */
+                    id: string;
+                    object: 'User';
+                    /**
+                     * Type of the user
+                     * - `individual` is an individual user.
+                     * - `organization` is an organization / business entity.
+                     * - `other` is an other type of entity.
+                     */
+                    type: 'individual' | 'organization' | 'other';
+                    /**
+                     * Public identifier of the user for the provider. Usually a shareable tag visible in urls and profiles.
+                     */
+                    public_identifier?: string;
+                    /**
+                     * Display name of the user as exposed by the provider.
+                     */
+                    display_name: string;
+                    /**
+                     * First name of the user.
+                     */
+                    first_name?: string;
+                    /**
+                     * Last name of the user.
+                     */
+                    last_name?: string;
+                    /**
+                     * Public url to the profile of the user.
+                     */
+                    profile_url?: string;
+                    /**
+                     * Public url to the profile picture of the user.
+                     */
+                    public_picture_url?: string;
+                    /**
+                     * Private url to download the profile picture of the user. This url require authentication.
+                     */
+                    private_picture_download_url?: string;
+                    /**
+                     * Description of the user.
+                     */
+                    description?: string;
+                    /**
+                     * Object containing provider-specific user profile data.
+                     */
+                    specifics?: {
+                        /**
+                         * Name saved by the connected account owner in their WhatsApp address book.
+                         */
+                        contact_name: string;
+                    } | {
+                        /**
+                         * Messaging identifier of the user. Messages sent by this user carry it as their sender_id.
+                         */
+                        messaging_identifier: string;
+                    } | {
+                        /**
+                         * The geographical location of the user.
+                         */
+                        location?: string;
+                        /**
+                         * Network distance to a User.
+                         * `SELF`: Yourself.
+                         * `FIRST_DEGREE`: 1st degree connection.
+                         * `SECOND_DEGREE`: 2nd degree connection (connection of a 1st degree).
+                         * `THIRD_DEGREE`: 3rd degree connection (connection of a 2nd degree).
+                         * `OUT_OF_NETWORK`: Unreachable user.'
+                         */
+                        network_distance?: 'SELF' | 'FIRST_DEGREE' | 'SECOND_DEGREE' | 'THIRD_DEGREE' | 'OUT_OF_NETWORK';
+                        /**
+                         * The user's industry.
+                         */
+                        industry?: string;
+                        /**
+                         * Whether the current user follows the user.
+                         */
+                        is_following?: boolean;
+                        /**
+                         * The number of followers of the user.
+                         */
+                        followers_count?: number;
+                        /**
+                         * The number of relations of the user.
+                         */
+                        relations_count?: number;
+                        /**
+                         * The number of relations that you share with the user.
+                         */
+                        shared_relations_count?: number;
+                        /**
+                         * The URL of the website provided by the user.
+                         */
+                        website_url?: string;
+                        /**
+                         * The URL of the portfolio provided by the user.
+                         */
+                        portfolio_url?: string;
+                        /**
+                         * The LinkedIn internal URL of the user's services page.
+                         */
+                        services_page_url?: string;
+                        /**
+                         * Whether the User has a premium account.
+                         */
+                        is_premium?: boolean;
+                        /**
+                         * Whether the User has a verified account.
+                         */
+                        is_verified?: boolean;
+                    };
+                };
+                /**
+                 * Object containing provider-specific post data.
+                 */
+                specifics?: {
+                    mentions?: Array<{
+                        /**
+                         * Public URL targeted by the mention.
+                         */
+                        url: string;
+                        /**
+                         * Start index of the mention in the post text.
+                         */
+                        start: number;
+                        /**
+                         * Length of the mention in the post text.
+                         */
+                        length: number;
+                    }>;
+                    /**
+                     * A job posting that can be included as an insert in the post.
+                     */
+                    job_posting?: {
+                        /**
+                         * Unique identifier of the job posting.
+                         */
+                        id: string | null;
+                        /**
+                         * Title of the job posting.
+                         */
+                        title: string;
+                        /**
+                         * Location of the job posting.
+                         */
+                        location: string;
+                        /**
+                         * The company that published the job posting.
+                         */
+                        company: {
+                            /**
+                             * Unique identifier of the company.
+                             */
+                            id: string | null;
+                            /**
+                             * Name of the company.
+                             */
+                            name: string | null;
+                            /**
+                             * Public url to the profile picture of the company.
+                             */
+                            picture_url?: string;
+                        };
+                    };
+                    /**
+                     * An article that can be included as an insert in the post.
+                     */
+                    article?: {
+                        /**
+                         * Unique identifier of the article.
+                         */
+                        id: string | null;
+                        /**
+                         * Title of the article.
+                         */
+                        title: string;
+                        /**
+                         * Author of the article.
+                         */
+                        author?: string;
+                        /**
+                         * Public url to the article.
+                         */
+                        url?: string;
+                        /**
+                         * The publication date of the article. Uses ISO 8601 UTC datetime (YYYY-MM-DDTHH:MM:SS.sssZ).
+                         */
+                        published_at?: string;
+                        /**
+                         * A short excerpt of the article content.
+                         */
+                        excerpt?: string;
+                        /**
+                         * Public url to the cover picture of the article.
+                         */
+                        picture_url?: string;
+                    };
+                };
+            };
+            /**
+             * Object containing provider-specific post data.
+             */
+            specifics?: {
+                mentions?: Array<{
+                    /**
+                     * Public URL targeted by the mention.
+                     */
+                    url: string;
+                    /**
+                     * Start index of the mention in the post text.
+                     */
+                    start: number;
+                    /**
+                     * Length of the mention in the post text.
+                     */
+                    length: number;
+                }>;
+                /**
+                 * A job posting that can be included as an insert in the post.
+                 */
+                job_posting?: {
+                    /**
+                     * Unique identifier of the job posting.
+                     */
+                    id: string | null;
+                    /**
+                     * Title of the job posting.
+                     */
+                    title: string;
+                    /**
+                     * Location of the job posting.
+                     */
+                    location: string;
+                    /**
+                     * The company that published the job posting.
+                     */
+                    company: {
+                        /**
+                         * Unique identifier of the company.
+                         */
+                        id: string | null;
+                        /**
+                         * Name of the company.
+                         */
+                        name: string | null;
+                        /**
+                         * Public url to the profile picture of the company.
+                         */
+                        picture_url?: string;
+                    };
+                };
+                /**
+                 * An article that can be included as an insert in the post.
+                 */
+                article?: {
+                    /**
+                     * Unique identifier of the article.
+                     */
+                    id: string | null;
+                    /**
+                     * Title of the article.
+                     */
+                    title: string;
+                    /**
+                     * Author of the article.
+                     */
+                    author?: string;
+                    /**
+                     * Public url to the article.
+                     */
+                    url?: string;
+                    /**
+                     * The publication date of the article. Uses ISO 8601 UTC datetime (YYYY-MM-DDTHH:MM:SS.sssZ).
+                     */
+                    published_at?: string;
+                    /**
+                     * A short excerpt of the article content.
+                     */
+                    excerpt?: string;
+                    /**
+                     * Public url to the cover picture of the article.
+                     */
+                    picture_url?: string;
+                };
+            };
+        };
+    };
+    /**
+     * The resolved draft of a post that is either pending publication or has already been published.
+     */
+    202: {
+        object: 'PostDraft';
+        /**
+         * Opaque draft identifier returned when creating a post.
+         */
+        draft_id: string;
+        /**
+         * The publication status of the draft. PUBLISHED: the post is published and returned in `post`. PROCESSING: the provider is still processing the post media. UNKNOWN: the provider has not confirmed the publication yet. PROCESSING and UNKNOWN do not mean the publication failed: resolve the draft again later instead of creating the post again.
+         */
+        status: 'PUBLISHED' | 'PROCESSING' | 'UNKNOWN';
+        /**
+         * The published post.
+         */
+        post?: {
+            object: 'Post';
+            /**
+             * The ID of the post for the provider.
+             */
+            id: string;
+            /**
+             * The URL to share the post.
+             */
+            share_url: string;
+            /**
+             * The creation date of the post. Uses ISO 8601 UTC datetime (YYYY-MM-DDTHH:MM:SS.sssZ).
+             */
+            created_at: string;
+            /**
+             * The title of the post.
+             */
+            title?: string;
+            /**
+             * The text content of the post.
+             */
+            text: string;
+            /**
+             * If the account owner has reacted to this post, the value of the reaction (emoji unicode or reaction type), `true` if no details on the reaction, else `false`.
+             */
+            user_reacted: boolean | string;
+            /**
+             * The permissions for the account owner on the post.
+             */
+            permissions: {
+                /**
+                 * Whether the account owner can share the post.
+                 */
+                can_share: boolean;
+                /**
+                 * Whether the account owner can react to the post.
+                 */
+                can_react: boolean;
+                /**
+                 * Whether the account owner can comment on the post.
+                 */
+                can_post_comments: boolean;
+            };
+            /**
+             * The counter of reactions to the post. `null` if counter is hidden.
+             */
+            reactions_counter: Array<{
+                /**
+                 * Value of the reaction. Usually an emoji unicode.
+                 */
+                reaction: string;
+                /**
+                 * The total count of this reaction.
+                 */
+                count: number;
+            }> | null;
+            /**
+             * The number of comments to the post. `null` if counter is hidden.
+             */
+            comments_counter: number | null;
+            /**
+             * The number of reposts of the post. `null` if counter is hidden.
+             */
+            reposts_counter: number | null;
+            /**
+             * Data about the poll if the post is a poll.
+             */
+            poll?: {
+                /**
+                 * The ID of the poll.
+                 */
+                id: string;
+                /**
+                 * The total number of votes for the poll.
+                 */
+                total_votes_count: number;
+                /**
+                 * The question of the poll.
+                 */
+                question: string;
+                /**
+                 * Whether the poll is open. If the poll is closed, the user can only see the results.
+                 */
+                is_open: boolean;
+                options: Array<{
+                    /**
+                     * The ID of the option.
+                     */
+                    id: string;
+                    /**
+                     * The displayed text of the option.
+                     */
+                    text: string;
+                    /**
+                     * Whether the option is the winning option.
+                     */
+                    win: boolean;
+                    /**
+                     * The number of votes for this option.
+                     */
+                    votes_count: number;
+                }>;
+            };
+            /**
+             * Data about the event if the post is an event.
+             */
+            event?: {
+                /**
+                 * The ID of the event.
+                 */
+                id: string;
+                /**
+                 * The name of the event.
+                 */
+                name: string;
+                /**
+                 * The link to the event.
+                 */
+                url?: string;
+                /**
+                 * Whether the event is an online event.
+                 */
+                online: boolean;
+                /**
+                 * The location of the event.
+                 */
+                location?: string;
+                /**
+                 * The description of the event.
+                 */
+                description?: string;
+                /**
+                 * Public url to the picture of the event.
+                 */
+                public_picture_url?: string;
+                /**
+                 * The date when the event will start. Uses ISO 8601 UTC datetime (YYYY-MM-DDTHH:MM:SS.sssZ).
+                 */
+                starts_on?: string;
+                /**
+                 * The date when the event will end. Uses ISO 8601 UTC datetime (YYYY-MM-DDTHH:MM:SS.sssZ).
+                 */
+                ends_on?: string;
+            };
+            /**
+             * List of post attachments.
+             */
+            attachments: Array<{
+                object: 'Attachment';
+                /**
+                 * The unique identifier of the attachment.
+                 */
+                id: string;
+                /**
+                 * The size of the attachment in bytes.
+                 */
+                file_size?: number;
+                /**
+                 * Is the attachment inline in the content.
+                 */
+                is_inline: boolean;
+                /**
+                 * Reserved for email attachments. The Content-ID (CID) used to reference the attachment inline in the email HTML body via `cid:`. Provided without the surrounding angle brackets.
+                 */
+                content_id?: string;
+                /**
+                 * The attachment is not available for download because it was removed from provider servers.
+                 */
+                is_unavailable?: boolean;
+                /**
+                 * The MIME type of the attachment.
+                 */
+                mimetype: string;
+                /**
+                 * The URL to download the attachment.
+                 */
+                url: string;
+                /**
+                 * The URL expiration timestamp. Uses ISO 8601 UTC datetime (YYYY-MM-DDTHH:MM:SS.sssZ).
+                 */
+                url_expires_at?: string;
+                /**
+                 * The file content encoded as base64, when available directly without an additional download.
+                 */
+                content?: string;
+                type: 'audio';
+                /**
+                 * The duration of the audio in seconds.
+                 */
+                duration?: number;
+                /**
+                 * The audio is a voice note (should be displayed differently)
+                 */
+                voice_note: boolean;
+                /**
+                 * The waveform of the voice note, as a list of amplitude values between 0 and 100.
+                 */
+                waveform?: Array<number>;
+            } | {
+                object: 'Attachment';
+                /**
+                 * The unique identifier of the attachment.
+                 */
+                id: string;
+                /**
+                 * The size of the attachment in bytes.
+                 */
+                file_size?: number;
+                /**
+                 * Is the attachment inline in the content.
+                 */
+                is_inline: boolean;
+                /**
+                 * Reserved for email attachments. The Content-ID (CID) used to reference the attachment inline in the email HTML body via `cid:`. Provided without the surrounding angle brackets.
+                 */
+                content_id?: string;
+                /**
+                 * The attachment is not available for download because it was removed from provider servers.
+                 */
+                is_unavailable?: boolean;
+                /**
+                 * The MIME type of the attachment.
+                 */
+                mimetype: string;
+                /**
+                 * The URL to download the attachment.
+                 */
+                url: string;
+                /**
+                 * The URL expiration timestamp. Uses ISO 8601 UTC datetime (YYYY-MM-DDTHH:MM:SS.sssZ).
+                 */
+                url_expires_at?: string;
+                /**
+                 * The file content encoded as base64, when available directly without an additional download.
+                 */
+                content?: string;
+                type: 'img';
+                /**
+                 * The size of the image in pixels.
+                 */
+                size?: {
+                    height: number;
+                    width: number;
+                };
+                /**
+                 * The image is a sticker (should be displayed differently)
+                 */
+                sticker: boolean;
+            } | {
+                object: 'Attachment';
+                /**
+                 * The unique identifier of the attachment.
+                 */
+                id: string;
+                /**
+                 * The size of the attachment in bytes.
+                 */
+                file_size?: number;
+                /**
+                 * Is the attachment inline in the content.
+                 */
+                is_inline: boolean;
+                /**
+                 * Reserved for email attachments. The Content-ID (CID) used to reference the attachment inline in the email HTML body via `cid:`. Provided without the surrounding angle brackets.
+                 */
+                content_id?: string;
+                /**
+                 * The attachment is not available for download because it was removed from provider servers.
+                 */
+                is_unavailable?: boolean;
+                /**
+                 * The MIME type of the attachment.
+                 */
+                mimetype: string;
+                /**
+                 * The URL to download the attachment.
+                 */
+                url: string;
+                /**
+                 * The URL expiration timestamp. Uses ISO 8601 UTC datetime (YYYY-MM-DDTHH:MM:SS.sssZ).
+                 */
+                url_expires_at?: string;
+                /**
+                 * The file content encoded as base64, when available directly without an additional download.
+                 */
+                content?: string;
+                type: 'video';
+                /**
+                 * The duration of the video in seconds.
+                 */
+                duration?: number;
+                /**
+                 * The size of the video in pixels.
+                 */
+                size: {
+                    height: number;
+                    width: number;
+                };
+                /**
+                 * The video is a GIF (should be displayed differently)
+                 */
+                gif: boolean;
+            } | {
+                object: 'Attachment';
+                /**
+                 * The unique identifier of the attachment.
+                 */
+                id: string;
+                /**
+                 * The size of the attachment in bytes.
+                 */
+                file_size?: number;
+                /**
+                 * Is the attachment inline in the content.
+                 */
+                is_inline: boolean;
+                /**
+                 * Reserved for email attachments. The Content-ID (CID) used to reference the attachment inline in the email HTML body via `cid:`. Provided without the surrounding angle brackets.
+                 */
+                content_id?: string;
+                /**
+                 * The attachment is not available for download because it was removed from provider servers.
+                 */
+                is_unavailable?: boolean;
+                /**
+                 * The MIME type of the attachment.
+                 */
+                mimetype: string;
+                /**
+                 * The URL to download the attachment.
+                 */
+                url: string;
+                /**
+                 * The URL expiration timestamp. Uses ISO 8601 UTC datetime (YYYY-MM-DDTHH:MM:SS.sssZ).
+                 */
+                url_expires_at?: string;
+                /**
+                 * The file content encoded as base64, when available directly without an additional download.
+                 */
+                content?: string;
+                type: 'file';
+                /**
+                 * The name of the file, including the extension.
+                 */
+                filename: string;
+            } | {
+                object: 'Attachment';
+                /**
+                 * The unique identifier of the attachment.
+                 */
+                id: string;
+                /**
+                 * The size of the attachment in bytes.
+                 */
+                file_size?: number;
+                /**
+                 * Is the attachment inline in the content.
+                 */
+                is_inline: boolean;
+                /**
+                 * Reserved for email attachments. The Content-ID (CID) used to reference the attachment inline in the email HTML body via `cid:`. Provided without the surrounding angle brackets.
+                 */
+                content_id?: string;
+                /**
+                 * The attachment is not available for download because it was removed from provider servers.
+                 */
+                is_unavailable?: boolean;
+                /**
+                 * The MIME type of the attachment.
+                 */
+                mimetype: string;
+                /**
+                 * The URL of the shared content.
+                 */
+                url: string;
+                /**
+                 * The URL expiration timestamp. Uses ISO 8601 UTC datetime (YYYY-MM-DDTHH:MM:SS.sssZ).
+                 */
+                url_expires_at?: string;
+                /**
+                 * The file content encoded as base64, when available directly without an additional download.
+                 */
+                content?: string;
+                type: 'shared_content';
+                /**
+                 * The type of content being shared.
+                 */
+                media_type: 'post' | 'story' | 'url' | 'reel' | 'job_posting';
+                /**
+                 * The author of the shared content, if applicable.
+                 */
+                author?: string;
+                /**
+                 * A brief description of the shared content.
+                 */
+                description?: string;
+            } | {
+                object: 'Attachment';
+                /**
+                 * The unique identifier of the attachment.
+                 */
+                id: string;
+                /**
+                 * The size of the attachment in bytes.
+                 */
+                file_size?: number;
+                /**
+                 * Is the attachment inline in the content.
+                 */
+                is_inline: boolean;
+                /**
+                 * Reserved for email attachments. The Content-ID (CID) used to reference the attachment inline in the email HTML body via `cid:`. Provided without the surrounding angle brackets.
+                 */
+                content_id?: string;
+                /**
+                 * The attachment is not available for download because it was removed from provider servers.
+                 */
+                is_unavailable?: boolean;
+                /**
+                 * The MIME type of the attachment.
+                 */
+                mimetype: string;
+                /**
+                 * The URL to download the attachment.
+                 */
+                url: string;
+                /**
+                 * The URL expiration timestamp. Uses ISO 8601 UTC datetime (YYYY-MM-DDTHH:MM:SS.sssZ).
+                 */
+                url_expires_at?: string;
+                /**
+                 * The file content encoded as base64, when available directly without an additional download.
+                 */
+                content?: string;
+                type: 'contact_card';
+                /**
+                 * The name of the shared contact.
+                 */
+                display_name?: string;
+                /**
+                 * The organization of the shared contact.
+                 */
+                organization?: string;
+                /**
+                 * The phone numbers of the shared contact.
+                 */
+                phones: Array<{
+                    /**
+                     * The phone number of the shared contact.
+                     */
+                    number: string;
+                    /**
+                     * The label of the phone number, as set by the contact owner (CELL, WORK, ...).
+                     */
+                    type?: string;
+                }>;
+                /**
+                 * The email addresses of the shared contact.
+                 */
+                emails: Array<{
+                    /**
+                     * The email address of the shared contact.
+                     */
+                    address: string;
+                    /**
+                     * The label of the email address, as set by the contact owner (HOME, WORK, ...).
+                     */
+                    type?: string;
+                }>;
+            }>;
+            /**
+             * Analytics data of the post. Metrics not provided by the provider are omitted.
+             */
+            analytics?: {
+                /**
+                 * The number of impressions of the post.
+                 */
+                impressions_counter?: number;
+                /**
+                 * The number of engagements of the post.
+                 */
+                engagements_counter?: number;
+                /**
+                 * The engagement rate of the post.
+                 */
+                engagement_rate?: number;
+                /**
+                 * The number of clicks of the post.
+                 */
+                clicks_counter?: number;
+                /**
+                 * The clickthrough rate of the post.
+                 */
+                clickthrough_rate?: number;
+                /**
+                 * The number of page viewers from this post.
+                 */
+                page_viewers_from_this_post_counter?: number;
+                /**
+                 * The number of followers gained from this post.
+                 */
+                followers_gained_from_this_post_counter?: number;
+                /**
+                 * The number of users reached from this post.
+                 */
+                users_reached_counter?: number;
+            };
+            /**
+             * `true` if this post is reposted by someone without quote. Quoted post does not qualify as a repost.
+             */
+            is_repost: boolean;
+            /**
+             * The author of the post.
+             */
+            author: {
+                /**
+                 * Unique identifier of the user for the provider. Usually an internal identifier used by the API only.
+                 */
+                id: string;
+                object: 'User';
+                /**
+                 * Type of the user
+                 * - `individual` is an individual user.
+                 * - `organization` is an organization / business entity.
+                 * - `other` is an other type of entity.
+                 */
+                type: 'individual' | 'organization' | 'other';
+                /**
+                 * Public identifier of the user for the provider. Usually a shareable tag visible in urls and profiles.
+                 */
+                public_identifier?: string;
+                /**
+                 * Display name of the user as exposed by the provider.
+                 */
+                display_name: string;
+                /**
+                 * First name of the user.
+                 */
+                first_name?: string;
+                /**
+                 * Last name of the user.
+                 */
+                last_name?: string;
+                /**
+                 * Public url to the profile of the user.
+                 */
+                profile_url?: string;
+                /**
+                 * Public url to the profile picture of the user.
+                 */
+                public_picture_url?: string;
+                /**
+                 * Private url to download the profile picture of the user. This url require authentication.
+                 */
+                private_picture_download_url?: string;
+                /**
+                 * Description of the user.
+                 */
+                description?: string;
+                /**
+                 * Object containing provider-specific user profile data.
+                 */
+                specifics?: {
+                    /**
+                     * Name saved by the connected account owner in their WhatsApp address book.
+                     */
+                    contact_name: string;
+                } | {
+                    /**
+                     * Messaging identifier of the user. Messages sent by this user carry it as their sender_id.
+                     */
+                    messaging_identifier: string;
+                } | {
+                    /**
+                     * The geographical location of the user.
+                     */
+                    location?: string;
+                    /**
+                     * Network distance to a User.
+                     * `SELF`: Yourself.
+                     * `FIRST_DEGREE`: 1st degree connection.
+                     * `SECOND_DEGREE`: 2nd degree connection (connection of a 1st degree).
+                     * `THIRD_DEGREE`: 3rd degree connection (connection of a 2nd degree).
+                     * `OUT_OF_NETWORK`: Unreachable user.'
+                     */
+                    network_distance?: 'SELF' | 'FIRST_DEGREE' | 'SECOND_DEGREE' | 'THIRD_DEGREE' | 'OUT_OF_NETWORK';
+                    /**
+                     * The user's industry.
+                     */
+                    industry?: string;
+                    /**
+                     * Whether the current user follows the user.
+                     */
+                    is_following?: boolean;
+                    /**
+                     * The number of followers of the user.
+                     */
+                    followers_count?: number;
+                    /**
+                     * The number of relations of the user.
+                     */
+                    relations_count?: number;
+                    /**
+                     * The number of relations that you share with the user.
+                     */
+                    shared_relations_count?: number;
+                    /**
+                     * The URL of the website provided by the user.
+                     */
+                    website_url?: string;
+                    /**
+                     * The URL of the portfolio provided by the user.
+                     */
+                    portfolio_url?: string;
+                    /**
+                     * The LinkedIn internal URL of the user's services page.
+                     */
+                    services_page_url?: string;
+                    /**
+                     * Whether the User has a premium account.
+                     */
+                    is_premium?: boolean;
+                    /**
+                     * Whether the User has a verified account.
+                     */
+                    is_verified?: boolean;
+                };
+            };
+            /**
+             * The user who reposted the post if `is_repost` is `true`.
+             */
+            reposted_by?: {
+                /**
+                 * Unique identifier of the user for the provider. Usually an internal identifier used by the API only.
+                 */
+                id: string;
+                object: 'User';
+                /**
+                 * Type of the user
+                 * - `individual` is an individual user.
+                 * - `organization` is an organization / business entity.
+                 * - `other` is an other type of entity.
+                 */
+                type: 'individual' | 'organization' | 'other';
+                /**
+                 * Public identifier of the user for the provider. Usually a shareable tag visible in urls and profiles.
+                 */
+                public_identifier?: string;
+                /**
+                 * Display name of the user as exposed by the provider.
+                 */
+                display_name: string;
+                /**
+                 * First name of the user.
+                 */
+                first_name?: string;
+                /**
+                 * Last name of the user.
+                 */
+                last_name?: string;
+                /**
+                 * Public url to the profile of the user.
+                 */
+                profile_url?: string;
+                /**
+                 * Public url to the profile picture of the user.
+                 */
+                public_picture_url?: string;
+                /**
+                 * Private url to download the profile picture of the user. This url require authentication.
+                 */
+                private_picture_download_url?: string;
+                /**
+                 * Description of the user.
+                 */
+                description?: string;
+                /**
+                 * Object containing provider-specific user profile data.
+                 */
+                specifics?: {
+                    /**
+                     * Name saved by the connected account owner in their WhatsApp address book.
+                     */
+                    contact_name: string;
+                } | {
+                    /**
+                     * Messaging identifier of the user. Messages sent by this user carry it as their sender_id.
+                     */
+                    messaging_identifier: string;
+                } | {
+                    /**
+                     * The geographical location of the user.
+                     */
+                    location?: string;
+                    /**
+                     * Network distance to a User.
+                     * `SELF`: Yourself.
+                     * `FIRST_DEGREE`: 1st degree connection.
+                     * `SECOND_DEGREE`: 2nd degree connection (connection of a 1st degree).
+                     * `THIRD_DEGREE`: 3rd degree connection (connection of a 2nd degree).
+                     * `OUT_OF_NETWORK`: Unreachable user.'
+                     */
+                    network_distance?: 'SELF' | 'FIRST_DEGREE' | 'SECOND_DEGREE' | 'THIRD_DEGREE' | 'OUT_OF_NETWORK';
+                    /**
+                     * The user's industry.
+                     */
+                    industry?: string;
+                    /**
+                     * Whether the current user follows the user.
+                     */
+                    is_following?: boolean;
+                    /**
+                     * The number of followers of the user.
+                     */
+                    followers_count?: number;
+                    /**
+                     * The number of relations of the user.
+                     */
+                    relations_count?: number;
+                    /**
+                     * The number of relations that you share with the user.
+                     */
+                    shared_relations_count?: number;
+                    /**
+                     * The URL of the website provided by the user.
+                     */
+                    website_url?: string;
+                    /**
+                     * The URL of the portfolio provided by the user.
+                     */
+                    portfolio_url?: string;
+                    /**
+                     * The LinkedIn internal URL of the user's services page.
+                     */
+                    services_page_url?: string;
+                    /**
+                     * Whether the User has a premium account.
+                     */
+                    is_premium?: boolean;
+                    /**
+                     * Whether the User has a verified account.
+                     */
+                    is_verified?: boolean;
+                };
+            };
+            /**
+             * The post that is quoted in this post.
+             */
+            quoted_post?: {
+                object: 'Post';
+                /**
+                 * The ID of the post for the provider.
+                 */
+                id: string;
+                /**
+                 * The URL to share the post.
+                 */
+                share_url: string;
+                /**
+                 * The creation date of the post. Uses ISO 8601 UTC datetime (YYYY-MM-DDTHH:MM:SS.sssZ).
+                 */
+                created_at: string;
+                /**
+                 * The title of the post.
+                 */
+                title?: string;
+                /**
+                 * The text content of the post.
+                 */
+                text: string;
+                /**
+                 * If the account owner has reacted to this post, the value of the reaction (emoji unicode or reaction type), `true` if no details on the reaction, else `false`.
+                 */
+                user_reacted: boolean | string;
+                /**
+                 * The permissions for the account owner on the post.
+                 */
+                permissions: {
+                    /**
+                     * Whether the account owner can share the post.
+                     */
+                    can_share: boolean;
+                    /**
+                     * Whether the account owner can react to the post.
+                     */
+                    can_react: boolean;
+                    /**
+                     * Whether the account owner can comment on the post.
+                     */
+                    can_post_comments: boolean;
+                };
+                /**
+                 * The counter of reactions to the post. `null` if counter is hidden.
+                 */
+                reactions_counter: Array<{
+                    /**
+                     * Value of the reaction. Usually an emoji unicode.
+                     */
+                    reaction: string;
+                    /**
+                     * The total count of this reaction.
+                     */
+                    count: number;
+                }> | null;
+                /**
+                 * The number of comments to the post. `null` if counter is hidden.
+                 */
+                comments_counter: number | null;
+                /**
+                 * The number of reposts of the post. `null` if counter is hidden.
+                 */
+                reposts_counter: number | null;
+                /**
+                 * Data about the poll if the post is a poll.
+                 */
+                poll?: {
+                    /**
+                     * The ID of the poll.
+                     */
+                    id: string;
+                    /**
+                     * The total number of votes for the poll.
+                     */
+                    total_votes_count: number;
+                    /**
+                     * The question of the poll.
+                     */
+                    question: string;
+                    /**
+                     * Whether the poll is open. If the poll is closed, the user can only see the results.
+                     */
+                    is_open: boolean;
+                    options: Array<{
+                        /**
+                         * The ID of the option.
+                         */
+                        id: string;
+                        /**
+                         * The displayed text of the option.
+                         */
+                        text: string;
+                        /**
+                         * Whether the option is the winning option.
+                         */
+                        win: boolean;
+                        /**
+                         * The number of votes for this option.
+                         */
+                        votes_count: number;
+                    }>;
+                };
+                /**
+                 * Data about the event if the post is an event.
+                 */
+                event?: {
+                    /**
+                     * The ID of the event.
+                     */
+                    id: string;
+                    /**
+                     * The name of the event.
+                     */
+                    name: string;
+                    /**
+                     * The link to the event.
+                     */
+                    url?: string;
+                    /**
+                     * Whether the event is an online event.
+                     */
+                    online: boolean;
+                    /**
+                     * The location of the event.
+                     */
+                    location?: string;
+                    /**
+                     * The description of the event.
+                     */
+                    description?: string;
+                    /**
+                     * Public url to the picture of the event.
+                     */
+                    public_picture_url?: string;
+                    /**
+                     * The date when the event will start. Uses ISO 8601 UTC datetime (YYYY-MM-DDTHH:MM:SS.sssZ).
+                     */
+                    starts_on?: string;
+                    /**
+                     * The date when the event will end. Uses ISO 8601 UTC datetime (YYYY-MM-DDTHH:MM:SS.sssZ).
+                     */
+                    ends_on?: string;
+                };
+                /**
+                 * List of post attachments.
+                 */
+                attachments: Array<{
+                    object: 'Attachment';
+                    /**
+                     * The unique identifier of the attachment.
+                     */
+                    id: string;
+                    /**
+                     * The size of the attachment in bytes.
+                     */
+                    file_size?: number;
+                    /**
+                     * Is the attachment inline in the content.
+                     */
+                    is_inline: boolean;
+                    /**
+                     * Reserved for email attachments. The Content-ID (CID) used to reference the attachment inline in the email HTML body via `cid:`. Provided without the surrounding angle brackets.
+                     */
+                    content_id?: string;
+                    /**
+                     * The attachment is not available for download because it was removed from provider servers.
+                     */
+                    is_unavailable?: boolean;
+                    /**
+                     * The MIME type of the attachment.
+                     */
+                    mimetype: string;
+                    /**
+                     * The URL to download the attachment.
+                     */
+                    url: string;
+                    /**
+                     * The URL expiration timestamp. Uses ISO 8601 UTC datetime (YYYY-MM-DDTHH:MM:SS.sssZ).
+                     */
+                    url_expires_at?: string;
+                    /**
+                     * The file content encoded as base64, when available directly without an additional download.
+                     */
+                    content?: string;
+                    type: 'audio';
+                    /**
+                     * The duration of the audio in seconds.
+                     */
+                    duration?: number;
+                    /**
+                     * The audio is a voice note (should be displayed differently)
+                     */
+                    voice_note: boolean;
+                    /**
+                     * The waveform of the voice note, as a list of amplitude values between 0 and 100.
+                     */
+                    waveform?: Array<number>;
+                } | {
+                    object: 'Attachment';
+                    /**
+                     * The unique identifier of the attachment.
+                     */
+                    id: string;
+                    /**
+                     * The size of the attachment in bytes.
+                     */
+                    file_size?: number;
+                    /**
+                     * Is the attachment inline in the content.
+                     */
+                    is_inline: boolean;
+                    /**
+                     * Reserved for email attachments. The Content-ID (CID) used to reference the attachment inline in the email HTML body via `cid:`. Provided without the surrounding angle brackets.
+                     */
+                    content_id?: string;
+                    /**
+                     * The attachment is not available for download because it was removed from provider servers.
+                     */
+                    is_unavailable?: boolean;
+                    /**
+                     * The MIME type of the attachment.
+                     */
+                    mimetype: string;
+                    /**
+                     * The URL to download the attachment.
+                     */
+                    url: string;
+                    /**
+                     * The URL expiration timestamp. Uses ISO 8601 UTC datetime (YYYY-MM-DDTHH:MM:SS.sssZ).
+                     */
+                    url_expires_at?: string;
+                    /**
+                     * The file content encoded as base64, when available directly without an additional download.
+                     */
+                    content?: string;
+                    type: 'img';
+                    /**
+                     * The size of the image in pixels.
+                     */
+                    size?: {
+                        height: number;
+                        width: number;
+                    };
+                    /**
+                     * The image is a sticker (should be displayed differently)
+                     */
+                    sticker: boolean;
+                } | {
+                    object: 'Attachment';
+                    /**
+                     * The unique identifier of the attachment.
+                     */
+                    id: string;
+                    /**
+                     * The size of the attachment in bytes.
+                     */
+                    file_size?: number;
+                    /**
+                     * Is the attachment inline in the content.
+                     */
+                    is_inline: boolean;
+                    /**
+                     * Reserved for email attachments. The Content-ID (CID) used to reference the attachment inline in the email HTML body via `cid:`. Provided without the surrounding angle brackets.
+                     */
+                    content_id?: string;
+                    /**
+                     * The attachment is not available for download because it was removed from provider servers.
+                     */
+                    is_unavailable?: boolean;
+                    /**
+                     * The MIME type of the attachment.
+                     */
+                    mimetype: string;
+                    /**
+                     * The URL to download the attachment.
+                     */
+                    url: string;
+                    /**
+                     * The URL expiration timestamp. Uses ISO 8601 UTC datetime (YYYY-MM-DDTHH:MM:SS.sssZ).
+                     */
+                    url_expires_at?: string;
+                    /**
+                     * The file content encoded as base64, when available directly without an additional download.
+                     */
+                    content?: string;
+                    type: 'video';
+                    /**
+                     * The duration of the video in seconds.
+                     */
+                    duration?: number;
+                    /**
+                     * The size of the video in pixels.
+                     */
+                    size: {
+                        height: number;
+                        width: number;
+                    };
+                    /**
+                     * The video is a GIF (should be displayed differently)
+                     */
+                    gif: boolean;
+                } | {
+                    object: 'Attachment';
+                    /**
+                     * The unique identifier of the attachment.
+                     */
+                    id: string;
+                    /**
+                     * The size of the attachment in bytes.
+                     */
+                    file_size?: number;
+                    /**
+                     * Is the attachment inline in the content.
+                     */
+                    is_inline: boolean;
+                    /**
+                     * Reserved for email attachments. The Content-ID (CID) used to reference the attachment inline in the email HTML body via `cid:`. Provided without the surrounding angle brackets.
+                     */
+                    content_id?: string;
+                    /**
+                     * The attachment is not available for download because it was removed from provider servers.
+                     */
+                    is_unavailable?: boolean;
+                    /**
+                     * The MIME type of the attachment.
+                     */
+                    mimetype: string;
+                    /**
+                     * The URL to download the attachment.
+                     */
+                    url: string;
+                    /**
+                     * The URL expiration timestamp. Uses ISO 8601 UTC datetime (YYYY-MM-DDTHH:MM:SS.sssZ).
+                     */
+                    url_expires_at?: string;
+                    /**
+                     * The file content encoded as base64, when available directly without an additional download.
+                     */
+                    content?: string;
+                    type: 'file';
+                    /**
+                     * The name of the file, including the extension.
+                     */
+                    filename: string;
+                } | {
+                    object: 'Attachment';
+                    /**
+                     * The unique identifier of the attachment.
+                     */
+                    id: string;
+                    /**
+                     * The size of the attachment in bytes.
+                     */
+                    file_size?: number;
+                    /**
+                     * Is the attachment inline in the content.
+                     */
+                    is_inline: boolean;
+                    /**
+                     * Reserved for email attachments. The Content-ID (CID) used to reference the attachment inline in the email HTML body via `cid:`. Provided without the surrounding angle brackets.
+                     */
+                    content_id?: string;
+                    /**
+                     * The attachment is not available for download because it was removed from provider servers.
+                     */
+                    is_unavailable?: boolean;
+                    /**
+                     * The MIME type of the attachment.
+                     */
+                    mimetype: string;
+                    /**
+                     * The URL of the shared content.
+                     */
+                    url: string;
+                    /**
+                     * The URL expiration timestamp. Uses ISO 8601 UTC datetime (YYYY-MM-DDTHH:MM:SS.sssZ).
+                     */
+                    url_expires_at?: string;
+                    /**
+                     * The file content encoded as base64, when available directly without an additional download.
+                     */
+                    content?: string;
+                    type: 'shared_content';
+                    /**
+                     * The type of content being shared.
+                     */
+                    media_type: 'post' | 'story' | 'url' | 'reel' | 'job_posting';
+                    /**
+                     * The author of the shared content, if applicable.
+                     */
+                    author?: string;
+                    /**
+                     * A brief description of the shared content.
+                     */
+                    description?: string;
+                } | {
+                    object: 'Attachment';
+                    /**
+                     * The unique identifier of the attachment.
+                     */
+                    id: string;
+                    /**
+                     * The size of the attachment in bytes.
+                     */
+                    file_size?: number;
+                    /**
+                     * Is the attachment inline in the content.
+                     */
+                    is_inline: boolean;
+                    /**
+                     * Reserved for email attachments. The Content-ID (CID) used to reference the attachment inline in the email HTML body via `cid:`. Provided without the surrounding angle brackets.
+                     */
+                    content_id?: string;
+                    /**
+                     * The attachment is not available for download because it was removed from provider servers.
+                     */
+                    is_unavailable?: boolean;
+                    /**
+                     * The MIME type of the attachment.
+                     */
+                    mimetype: string;
+                    /**
+                     * The URL to download the attachment.
+                     */
+                    url: string;
+                    /**
+                     * The URL expiration timestamp. Uses ISO 8601 UTC datetime (YYYY-MM-DDTHH:MM:SS.sssZ).
+                     */
+                    url_expires_at?: string;
+                    /**
+                     * The file content encoded as base64, when available directly without an additional download.
+                     */
+                    content?: string;
+                    type: 'contact_card';
+                    /**
+                     * The name of the shared contact.
+                     */
+                    display_name?: string;
+                    /**
+                     * The organization of the shared contact.
+                     */
+                    organization?: string;
+                    /**
+                     * The phone numbers of the shared contact.
+                     */
+                    phones: Array<{
+                        /**
+                         * The phone number of the shared contact.
+                         */
+                        number: string;
+                        /**
+                         * The label of the phone number, as set by the contact owner (CELL, WORK, ...).
+                         */
+                        type?: string;
+                    }>;
+                    /**
+                     * The email addresses of the shared contact.
+                     */
+                    emails: Array<{
+                        /**
+                         * The email address of the shared contact.
+                         */
+                        address: string;
+                        /**
+                         * The label of the email address, as set by the contact owner (HOME, WORK, ...).
+                         */
+                        type?: string;
+                    }>;
+                }>;
+                /**
+                 * Analytics data of the post. Metrics not provided by the provider are omitted.
+                 */
+                analytics?: {
+                    /**
+                     * The number of impressions of the post.
+                     */
+                    impressions_counter?: number;
+                    /**
+                     * The number of engagements of the post.
+                     */
+                    engagements_counter?: number;
+                    /**
+                     * The engagement rate of the post.
+                     */
+                    engagement_rate?: number;
+                    /**
+                     * The number of clicks of the post.
+                     */
+                    clicks_counter?: number;
+                    /**
+                     * The clickthrough rate of the post.
+                     */
+                    clickthrough_rate?: number;
+                    /**
+                     * The number of page viewers from this post.
+                     */
+                    page_viewers_from_this_post_counter?: number;
+                    /**
+                     * The number of followers gained from this post.
+                     */
+                    followers_gained_from_this_post_counter?: number;
+                    /**
+                     * The number of users reached from this post.
+                     */
+                    users_reached_counter?: number;
+                };
+                /**
+                 * The author of the post.
+                 */
+                author: {
+                    /**
+                     * Unique identifier of the user for the provider. Usually an internal identifier used by the API only.
+                     */
+                    id: string;
+                    object: 'User';
+                    /**
+                     * Type of the user
+                     * - `individual` is an individual user.
+                     * - `organization` is an organization / business entity.
+                     * - `other` is an other type of entity.
+                     */
+                    type: 'individual' | 'organization' | 'other';
+                    /**
+                     * Public identifier of the user for the provider. Usually a shareable tag visible in urls and profiles.
+                     */
+                    public_identifier?: string;
+                    /**
+                     * Display name of the user as exposed by the provider.
+                     */
+                    display_name: string;
+                    /**
+                     * First name of the user.
+                     */
+                    first_name?: string;
+                    /**
+                     * Last name of the user.
+                     */
+                    last_name?: string;
+                    /**
+                     * Public url to the profile of the user.
+                     */
+                    profile_url?: string;
+                    /**
+                     * Public url to the profile picture of the user.
+                     */
+                    public_picture_url?: string;
+                    /**
+                     * Private url to download the profile picture of the user. This url require authentication.
+                     */
+                    private_picture_download_url?: string;
+                    /**
+                     * Description of the user.
+                     */
+                    description?: string;
+                    /**
+                     * Object containing provider-specific user profile data.
+                     */
+                    specifics?: {
+                        /**
+                         * Name saved by the connected account owner in their WhatsApp address book.
+                         */
+                        contact_name: string;
+                    } | {
+                        /**
+                         * Messaging identifier of the user. Messages sent by this user carry it as their sender_id.
+                         */
+                        messaging_identifier: string;
+                    } | {
+                        /**
+                         * The geographical location of the user.
+                         */
+                        location?: string;
+                        /**
+                         * Network distance to a User.
+                         * `SELF`: Yourself.
+                         * `FIRST_DEGREE`: 1st degree connection.
+                         * `SECOND_DEGREE`: 2nd degree connection (connection of a 1st degree).
+                         * `THIRD_DEGREE`: 3rd degree connection (connection of a 2nd degree).
+                         * `OUT_OF_NETWORK`: Unreachable user.'
+                         */
+                        network_distance?: 'SELF' | 'FIRST_DEGREE' | 'SECOND_DEGREE' | 'THIRD_DEGREE' | 'OUT_OF_NETWORK';
+                        /**
+                         * The user's industry.
+                         */
+                        industry?: string;
+                        /**
+                         * Whether the current user follows the user.
+                         */
+                        is_following?: boolean;
+                        /**
+                         * The number of followers of the user.
+                         */
+                        followers_count?: number;
+                        /**
+                         * The number of relations of the user.
+                         */
+                        relations_count?: number;
+                        /**
+                         * The number of relations that you share with the user.
+                         */
+                        shared_relations_count?: number;
+                        /**
+                         * The URL of the website provided by the user.
+                         */
+                        website_url?: string;
+                        /**
+                         * The URL of the portfolio provided by the user.
+                         */
+                        portfolio_url?: string;
+                        /**
+                         * The LinkedIn internal URL of the user's services page.
+                         */
+                        services_page_url?: string;
+                        /**
+                         * Whether the User has a premium account.
+                         */
+                        is_premium?: boolean;
+                        /**
+                         * Whether the User has a verified account.
+                         */
+                        is_verified?: boolean;
+                    };
+                };
+                /**
+                 * Object containing provider-specific post data.
+                 */
+                specifics?: {
+                    mentions?: Array<{
+                        /**
+                         * Public URL targeted by the mention.
+                         */
+                        url: string;
+                        /**
+                         * Start index of the mention in the post text.
+                         */
+                        start: number;
+                        /**
+                         * Length of the mention in the post text.
+                         */
+                        length: number;
+                    }>;
+                    /**
+                     * A job posting that can be included as an insert in the post.
+                     */
+                    job_posting?: {
+                        /**
+                         * Unique identifier of the job posting.
+                         */
+                        id: string | null;
+                        /**
+                         * Title of the job posting.
+                         */
+                        title: string;
+                        /**
+                         * Location of the job posting.
+                         */
+                        location: string;
+                        /**
+                         * The company that published the job posting.
+                         */
+                        company: {
+                            /**
+                             * Unique identifier of the company.
+                             */
+                            id: string | null;
+                            /**
+                             * Name of the company.
+                             */
+                            name: string | null;
+                            /**
+                             * Public url to the profile picture of the company.
+                             */
+                            picture_url?: string;
+                        };
+                    };
+                    /**
+                     * An article that can be included as an insert in the post.
+                     */
+                    article?: {
+                        /**
+                         * Unique identifier of the article.
+                         */
+                        id: string | null;
+                        /**
+                         * Title of the article.
+                         */
+                        title: string;
+                        /**
+                         * Author of the article.
+                         */
+                        author?: string;
+                        /**
+                         * Public url to the article.
+                         */
+                        url?: string;
+                        /**
+                         * The publication date of the article. Uses ISO 8601 UTC datetime (YYYY-MM-DDTHH:MM:SS.sssZ).
+                         */
+                        published_at?: string;
+                        /**
+                         * A short excerpt of the article content.
+                         */
+                        excerpt?: string;
+                        /**
+                         * Public url to the cover picture of the article.
+                         */
+                        picture_url?: string;
+                    };
+                };
+            };
+            /**
+             * Object containing provider-specific post data.
+             */
+            specifics?: {
+                mentions?: Array<{
+                    /**
+                     * Public URL targeted by the mention.
+                     */
+                    url: string;
+                    /**
+                     * Start index of the mention in the post text.
+                     */
+                    start: number;
+                    /**
+                     * Length of the mention in the post text.
+                     */
+                    length: number;
+                }>;
+                /**
+                 * A job posting that can be included as an insert in the post.
+                 */
+                job_posting?: {
+                    /**
+                     * Unique identifier of the job posting.
+                     */
+                    id: string | null;
+                    /**
+                     * Title of the job posting.
+                     */
+                    title: string;
+                    /**
+                     * Location of the job posting.
+                     */
+                    location: string;
+                    /**
+                     * The company that published the job posting.
+                     */
+                    company: {
+                        /**
+                         * Unique identifier of the company.
+                         */
+                        id: string | null;
+                        /**
+                         * Name of the company.
+                         */
+                        name: string | null;
+                        /**
+                         * Public url to the profile picture of the company.
+                         */
+                        picture_url?: string;
+                    };
+                };
+                /**
+                 * An article that can be included as an insert in the post.
+                 */
+                article?: {
+                    /**
+                     * Unique identifier of the article.
+                     */
+                    id: string | null;
+                    /**
+                     * Title of the article.
+                     */
+                    title: string;
+                    /**
+                     * Author of the article.
+                     */
+                    author?: string;
+                    /**
+                     * Public url to the article.
+                     */
+                    url?: string;
+                    /**
+                     * The publication date of the article. Uses ISO 8601 UTC datetime (YYYY-MM-DDTHH:MM:SS.sssZ).
+                     */
+                    published_at?: string;
+                    /**
+                     * A short excerpt of the article content.
+                     */
+                    excerpt?: string;
+                    /**
+                     * Public url to the cover picture of the article.
+                     */
+                    picture_url?: string;
+                };
+            };
+        };
+    };
+};
+
+export type ResolvePostDraftResponse = ResolvePostDraftResponses[keyof ResolvePostDraftResponses];
 
 export type CreateStoryData = {
     body: {
@@ -35317,6 +40396,15 @@ export type CreateStoryData = {
                      */
                     name: string;
                 };
+            };
+            /**
+             * Specific options to apply if the provider of the targeted account is WhatsApp
+             */
+            whatsapp?: {
+                /**
+                 * Phone numbers (international format, digits with an optional leading +) or user IDs of the people who can see the story. Must include at least one user other than the account itself. Defaults to the contacts saved in the address book of the account.
+                 */
+                recipients?: Array<string>;
             };
         };
     };
@@ -47020,6 +52108,1569 @@ export type CreateGroupPostResponses = {
             specifics?: unknown;
         };
     };
+    /**
+     * The resolved draft of a post that is either pending publication or has already been published.
+     */
+    202: {
+        object: 'PostDraft';
+        /**
+         * Opaque draft identifier returned when creating a post.
+         */
+        draft_id: string;
+        /**
+         * The publication status of the draft. PUBLISHED: the post is published and returned in `post`. PROCESSING: the provider is still processing the post media. UNKNOWN: the provider has not confirmed the publication yet. PROCESSING and UNKNOWN do not mean the publication failed: resolve the draft again later instead of creating the post again.
+         */
+        status: 'PUBLISHED' | 'PROCESSING' | 'UNKNOWN';
+        /**
+         * The published post.
+         */
+        post?: {
+            object: 'Post';
+            /**
+             * The ID of the post for the provider.
+             */
+            id: string;
+            /**
+             * The URL to share the post.
+             */
+            share_url: string;
+            /**
+             * The creation date of the post. Uses ISO 8601 UTC datetime (YYYY-MM-DDTHH:MM:SS.sssZ).
+             */
+            created_at: string;
+            /**
+             * The title of the post.
+             */
+            title?: string;
+            /**
+             * The text content of the post.
+             */
+            text: string;
+            /**
+             * If the account owner has reacted to this post, the value of the reaction (emoji unicode or reaction type), `true` if no details on the reaction, else `false`.
+             */
+            user_reacted: boolean | string;
+            /**
+             * The permissions for the account owner on the post.
+             */
+            permissions: {
+                /**
+                 * Whether the account owner can share the post.
+                 */
+                can_share: boolean;
+                /**
+                 * Whether the account owner can react to the post.
+                 */
+                can_react: boolean;
+                /**
+                 * Whether the account owner can comment on the post.
+                 */
+                can_post_comments: boolean;
+            };
+            /**
+             * The counter of reactions to the post. `null` if counter is hidden.
+             */
+            reactions_counter: Array<{
+                /**
+                 * Value of the reaction. Usually an emoji unicode.
+                 */
+                reaction: string;
+                /**
+                 * The total count of this reaction.
+                 */
+                count: number;
+            }> | null;
+            /**
+             * The number of comments to the post. `null` if counter is hidden.
+             */
+            comments_counter: number | null;
+            /**
+             * The number of reposts of the post. `null` if counter is hidden.
+             */
+            reposts_counter: number | null;
+            /**
+             * Data about the poll if the post is a poll.
+             */
+            poll?: {
+                /**
+                 * The ID of the poll.
+                 */
+                id: string;
+                /**
+                 * The total number of votes for the poll.
+                 */
+                total_votes_count: number;
+                /**
+                 * The question of the poll.
+                 */
+                question: string;
+                /**
+                 * Whether the poll is open. If the poll is closed, the user can only see the results.
+                 */
+                is_open: boolean;
+                options: Array<{
+                    /**
+                     * The ID of the option.
+                     */
+                    id: string;
+                    /**
+                     * The displayed text of the option.
+                     */
+                    text: string;
+                    /**
+                     * Whether the option is the winning option.
+                     */
+                    win: boolean;
+                    /**
+                     * The number of votes for this option.
+                     */
+                    votes_count: number;
+                }>;
+            };
+            /**
+             * Data about the event if the post is an event.
+             */
+            event?: {
+                /**
+                 * The ID of the event.
+                 */
+                id: string;
+                /**
+                 * The name of the event.
+                 */
+                name: string;
+                /**
+                 * The link to the event.
+                 */
+                url?: string;
+                /**
+                 * Whether the event is an online event.
+                 */
+                online: boolean;
+                /**
+                 * The location of the event.
+                 */
+                location?: string;
+                /**
+                 * The description of the event.
+                 */
+                description?: string;
+                /**
+                 * Public url to the picture of the event.
+                 */
+                public_picture_url?: string;
+                /**
+                 * The date when the event will start. Uses ISO 8601 UTC datetime (YYYY-MM-DDTHH:MM:SS.sssZ).
+                 */
+                starts_on?: string;
+                /**
+                 * The date when the event will end. Uses ISO 8601 UTC datetime (YYYY-MM-DDTHH:MM:SS.sssZ).
+                 */
+                ends_on?: string;
+            };
+            /**
+             * List of post attachments.
+             */
+            attachments: Array<{
+                object: 'Attachment';
+                /**
+                 * The unique identifier of the attachment.
+                 */
+                id: string;
+                /**
+                 * The size of the attachment in bytes.
+                 */
+                file_size?: number;
+                /**
+                 * Is the attachment inline in the content.
+                 */
+                is_inline: boolean;
+                /**
+                 * Reserved for email attachments. The Content-ID (CID) used to reference the attachment inline in the email HTML body via `cid:`. Provided without the surrounding angle brackets.
+                 */
+                content_id?: string;
+                /**
+                 * The attachment is not available for download because it was removed from provider servers.
+                 */
+                is_unavailable?: boolean;
+                /**
+                 * The MIME type of the attachment.
+                 */
+                mimetype: string;
+                /**
+                 * The URL to download the attachment.
+                 */
+                url: string;
+                /**
+                 * The URL expiration timestamp. Uses ISO 8601 UTC datetime (YYYY-MM-DDTHH:MM:SS.sssZ).
+                 */
+                url_expires_at?: string;
+                /**
+                 * The file content encoded as base64, when available directly without an additional download.
+                 */
+                content?: string;
+                type: 'audio';
+                /**
+                 * The duration of the audio in seconds.
+                 */
+                duration?: number;
+                /**
+                 * The audio is a voice note (should be displayed differently)
+                 */
+                voice_note: boolean;
+                /**
+                 * The waveform of the voice note, as a list of amplitude values between 0 and 100.
+                 */
+                waveform?: Array<number>;
+            } | {
+                object: 'Attachment';
+                /**
+                 * The unique identifier of the attachment.
+                 */
+                id: string;
+                /**
+                 * The size of the attachment in bytes.
+                 */
+                file_size?: number;
+                /**
+                 * Is the attachment inline in the content.
+                 */
+                is_inline: boolean;
+                /**
+                 * Reserved for email attachments. The Content-ID (CID) used to reference the attachment inline in the email HTML body via `cid:`. Provided without the surrounding angle brackets.
+                 */
+                content_id?: string;
+                /**
+                 * The attachment is not available for download because it was removed from provider servers.
+                 */
+                is_unavailable?: boolean;
+                /**
+                 * The MIME type of the attachment.
+                 */
+                mimetype: string;
+                /**
+                 * The URL to download the attachment.
+                 */
+                url: string;
+                /**
+                 * The URL expiration timestamp. Uses ISO 8601 UTC datetime (YYYY-MM-DDTHH:MM:SS.sssZ).
+                 */
+                url_expires_at?: string;
+                /**
+                 * The file content encoded as base64, when available directly without an additional download.
+                 */
+                content?: string;
+                type: 'img';
+                /**
+                 * The size of the image in pixels.
+                 */
+                size?: {
+                    height: number;
+                    width: number;
+                };
+                /**
+                 * The image is a sticker (should be displayed differently)
+                 */
+                sticker: boolean;
+            } | {
+                object: 'Attachment';
+                /**
+                 * The unique identifier of the attachment.
+                 */
+                id: string;
+                /**
+                 * The size of the attachment in bytes.
+                 */
+                file_size?: number;
+                /**
+                 * Is the attachment inline in the content.
+                 */
+                is_inline: boolean;
+                /**
+                 * Reserved for email attachments. The Content-ID (CID) used to reference the attachment inline in the email HTML body via `cid:`. Provided without the surrounding angle brackets.
+                 */
+                content_id?: string;
+                /**
+                 * The attachment is not available for download because it was removed from provider servers.
+                 */
+                is_unavailable?: boolean;
+                /**
+                 * The MIME type of the attachment.
+                 */
+                mimetype: string;
+                /**
+                 * The URL to download the attachment.
+                 */
+                url: string;
+                /**
+                 * The URL expiration timestamp. Uses ISO 8601 UTC datetime (YYYY-MM-DDTHH:MM:SS.sssZ).
+                 */
+                url_expires_at?: string;
+                /**
+                 * The file content encoded as base64, when available directly without an additional download.
+                 */
+                content?: string;
+                type: 'video';
+                /**
+                 * The duration of the video in seconds.
+                 */
+                duration?: number;
+                /**
+                 * The size of the video in pixels.
+                 */
+                size: {
+                    height: number;
+                    width: number;
+                };
+                /**
+                 * The video is a GIF (should be displayed differently)
+                 */
+                gif: boolean;
+            } | {
+                object: 'Attachment';
+                /**
+                 * The unique identifier of the attachment.
+                 */
+                id: string;
+                /**
+                 * The size of the attachment in bytes.
+                 */
+                file_size?: number;
+                /**
+                 * Is the attachment inline in the content.
+                 */
+                is_inline: boolean;
+                /**
+                 * Reserved for email attachments. The Content-ID (CID) used to reference the attachment inline in the email HTML body via `cid:`. Provided without the surrounding angle brackets.
+                 */
+                content_id?: string;
+                /**
+                 * The attachment is not available for download because it was removed from provider servers.
+                 */
+                is_unavailable?: boolean;
+                /**
+                 * The MIME type of the attachment.
+                 */
+                mimetype: string;
+                /**
+                 * The URL to download the attachment.
+                 */
+                url: string;
+                /**
+                 * The URL expiration timestamp. Uses ISO 8601 UTC datetime (YYYY-MM-DDTHH:MM:SS.sssZ).
+                 */
+                url_expires_at?: string;
+                /**
+                 * The file content encoded as base64, when available directly without an additional download.
+                 */
+                content?: string;
+                type: 'file';
+                /**
+                 * The name of the file, including the extension.
+                 */
+                filename: string;
+            } | {
+                object: 'Attachment';
+                /**
+                 * The unique identifier of the attachment.
+                 */
+                id: string;
+                /**
+                 * The size of the attachment in bytes.
+                 */
+                file_size?: number;
+                /**
+                 * Is the attachment inline in the content.
+                 */
+                is_inline: boolean;
+                /**
+                 * Reserved for email attachments. The Content-ID (CID) used to reference the attachment inline in the email HTML body via `cid:`. Provided without the surrounding angle brackets.
+                 */
+                content_id?: string;
+                /**
+                 * The attachment is not available for download because it was removed from provider servers.
+                 */
+                is_unavailable?: boolean;
+                /**
+                 * The MIME type of the attachment.
+                 */
+                mimetype: string;
+                /**
+                 * The URL of the shared content.
+                 */
+                url: string;
+                /**
+                 * The URL expiration timestamp. Uses ISO 8601 UTC datetime (YYYY-MM-DDTHH:MM:SS.sssZ).
+                 */
+                url_expires_at?: string;
+                /**
+                 * The file content encoded as base64, when available directly without an additional download.
+                 */
+                content?: string;
+                type: 'shared_content';
+                /**
+                 * The type of content being shared.
+                 */
+                media_type: 'post' | 'story' | 'url' | 'reel' | 'job_posting';
+                /**
+                 * The author of the shared content, if applicable.
+                 */
+                author?: string;
+                /**
+                 * A brief description of the shared content.
+                 */
+                description?: string;
+            } | {
+                object: 'Attachment';
+                /**
+                 * The unique identifier of the attachment.
+                 */
+                id: string;
+                /**
+                 * The size of the attachment in bytes.
+                 */
+                file_size?: number;
+                /**
+                 * Is the attachment inline in the content.
+                 */
+                is_inline: boolean;
+                /**
+                 * Reserved for email attachments. The Content-ID (CID) used to reference the attachment inline in the email HTML body via `cid:`. Provided without the surrounding angle brackets.
+                 */
+                content_id?: string;
+                /**
+                 * The attachment is not available for download because it was removed from provider servers.
+                 */
+                is_unavailable?: boolean;
+                /**
+                 * The MIME type of the attachment.
+                 */
+                mimetype: string;
+                /**
+                 * The URL to download the attachment.
+                 */
+                url: string;
+                /**
+                 * The URL expiration timestamp. Uses ISO 8601 UTC datetime (YYYY-MM-DDTHH:MM:SS.sssZ).
+                 */
+                url_expires_at?: string;
+                /**
+                 * The file content encoded as base64, when available directly without an additional download.
+                 */
+                content?: string;
+                type: 'contact_card';
+                /**
+                 * The name of the shared contact.
+                 */
+                display_name?: string;
+                /**
+                 * The organization of the shared contact.
+                 */
+                organization?: string;
+                /**
+                 * The phone numbers of the shared contact.
+                 */
+                phones: Array<{
+                    /**
+                     * The phone number of the shared contact.
+                     */
+                    number: string;
+                    /**
+                     * The label of the phone number, as set by the contact owner (CELL, WORK, ...).
+                     */
+                    type?: string;
+                }>;
+                /**
+                 * The email addresses of the shared contact.
+                 */
+                emails: Array<{
+                    /**
+                     * The email address of the shared contact.
+                     */
+                    address: string;
+                    /**
+                     * The label of the email address, as set by the contact owner (HOME, WORK, ...).
+                     */
+                    type?: string;
+                }>;
+            }>;
+            /**
+             * Analytics data of the post. Metrics not provided by the provider are omitted.
+             */
+            analytics?: {
+                /**
+                 * The number of impressions of the post.
+                 */
+                impressions_counter?: number;
+                /**
+                 * The number of engagements of the post.
+                 */
+                engagements_counter?: number;
+                /**
+                 * The engagement rate of the post.
+                 */
+                engagement_rate?: number;
+                /**
+                 * The number of clicks of the post.
+                 */
+                clicks_counter?: number;
+                /**
+                 * The clickthrough rate of the post.
+                 */
+                clickthrough_rate?: number;
+                /**
+                 * The number of page viewers from this post.
+                 */
+                page_viewers_from_this_post_counter?: number;
+                /**
+                 * The number of followers gained from this post.
+                 */
+                followers_gained_from_this_post_counter?: number;
+                /**
+                 * The number of users reached from this post.
+                 */
+                users_reached_counter?: number;
+            };
+            /**
+             * `true` if this post is reposted by someone without quote. Quoted post does not qualify as a repost.
+             */
+            is_repost: boolean;
+            /**
+             * The author of the post.
+             */
+            author: {
+                /**
+                 * Unique identifier of the user for the provider. Usually an internal identifier used by the API only.
+                 */
+                id: string;
+                object: 'User';
+                /**
+                 * Type of the user
+                 * - `individual` is an individual user.
+                 * - `organization` is an organization / business entity.
+                 * - `other` is an other type of entity.
+                 */
+                type: 'individual' | 'organization' | 'other';
+                /**
+                 * Public identifier of the user for the provider. Usually a shareable tag visible in urls and profiles.
+                 */
+                public_identifier?: string;
+                /**
+                 * Display name of the user as exposed by the provider.
+                 */
+                display_name: string;
+                /**
+                 * First name of the user.
+                 */
+                first_name?: string;
+                /**
+                 * Last name of the user.
+                 */
+                last_name?: string;
+                /**
+                 * Public url to the profile of the user.
+                 */
+                profile_url?: string;
+                /**
+                 * Public url to the profile picture of the user.
+                 */
+                public_picture_url?: string;
+                /**
+                 * Private url to download the profile picture of the user. This url require authentication.
+                 */
+                private_picture_download_url?: string;
+                /**
+                 * Description of the user.
+                 */
+                description?: string;
+                /**
+                 * Object containing provider-specific user profile data.
+                 */
+                specifics?: {
+                    /**
+                     * Name saved by the connected account owner in their WhatsApp address book.
+                     */
+                    contact_name: string;
+                } | {
+                    /**
+                     * Messaging identifier of the user. Messages sent by this user carry it as their sender_id.
+                     */
+                    messaging_identifier: string;
+                } | {
+                    /**
+                     * The geographical location of the user.
+                     */
+                    location?: string;
+                    /**
+                     * Network distance to a User.
+                     * `SELF`: Yourself.
+                     * `FIRST_DEGREE`: 1st degree connection.
+                     * `SECOND_DEGREE`: 2nd degree connection (connection of a 1st degree).
+                     * `THIRD_DEGREE`: 3rd degree connection (connection of a 2nd degree).
+                     * `OUT_OF_NETWORK`: Unreachable user.'
+                     */
+                    network_distance?: 'SELF' | 'FIRST_DEGREE' | 'SECOND_DEGREE' | 'THIRD_DEGREE' | 'OUT_OF_NETWORK';
+                    /**
+                     * The user's industry.
+                     */
+                    industry?: string;
+                    /**
+                     * Whether the current user follows the user.
+                     */
+                    is_following?: boolean;
+                    /**
+                     * The number of followers of the user.
+                     */
+                    followers_count?: number;
+                    /**
+                     * The number of relations of the user.
+                     */
+                    relations_count?: number;
+                    /**
+                     * The number of relations that you share with the user.
+                     */
+                    shared_relations_count?: number;
+                    /**
+                     * The URL of the website provided by the user.
+                     */
+                    website_url?: string;
+                    /**
+                     * The URL of the portfolio provided by the user.
+                     */
+                    portfolio_url?: string;
+                    /**
+                     * The LinkedIn internal URL of the user's services page.
+                     */
+                    services_page_url?: string;
+                    /**
+                     * Whether the User has a premium account.
+                     */
+                    is_premium?: boolean;
+                    /**
+                     * Whether the User has a verified account.
+                     */
+                    is_verified?: boolean;
+                };
+            };
+            /**
+             * The user who reposted the post if `is_repost` is `true`.
+             */
+            reposted_by?: {
+                /**
+                 * Unique identifier of the user for the provider. Usually an internal identifier used by the API only.
+                 */
+                id: string;
+                object: 'User';
+                /**
+                 * Type of the user
+                 * - `individual` is an individual user.
+                 * - `organization` is an organization / business entity.
+                 * - `other` is an other type of entity.
+                 */
+                type: 'individual' | 'organization' | 'other';
+                /**
+                 * Public identifier of the user for the provider. Usually a shareable tag visible in urls and profiles.
+                 */
+                public_identifier?: string;
+                /**
+                 * Display name of the user as exposed by the provider.
+                 */
+                display_name: string;
+                /**
+                 * First name of the user.
+                 */
+                first_name?: string;
+                /**
+                 * Last name of the user.
+                 */
+                last_name?: string;
+                /**
+                 * Public url to the profile of the user.
+                 */
+                profile_url?: string;
+                /**
+                 * Public url to the profile picture of the user.
+                 */
+                public_picture_url?: string;
+                /**
+                 * Private url to download the profile picture of the user. This url require authentication.
+                 */
+                private_picture_download_url?: string;
+                /**
+                 * Description of the user.
+                 */
+                description?: string;
+                /**
+                 * Object containing provider-specific user profile data.
+                 */
+                specifics?: {
+                    /**
+                     * Name saved by the connected account owner in their WhatsApp address book.
+                     */
+                    contact_name: string;
+                } | {
+                    /**
+                     * Messaging identifier of the user. Messages sent by this user carry it as their sender_id.
+                     */
+                    messaging_identifier: string;
+                } | {
+                    /**
+                     * The geographical location of the user.
+                     */
+                    location?: string;
+                    /**
+                     * Network distance to a User.
+                     * `SELF`: Yourself.
+                     * `FIRST_DEGREE`: 1st degree connection.
+                     * `SECOND_DEGREE`: 2nd degree connection (connection of a 1st degree).
+                     * `THIRD_DEGREE`: 3rd degree connection (connection of a 2nd degree).
+                     * `OUT_OF_NETWORK`: Unreachable user.'
+                     */
+                    network_distance?: 'SELF' | 'FIRST_DEGREE' | 'SECOND_DEGREE' | 'THIRD_DEGREE' | 'OUT_OF_NETWORK';
+                    /**
+                     * The user's industry.
+                     */
+                    industry?: string;
+                    /**
+                     * Whether the current user follows the user.
+                     */
+                    is_following?: boolean;
+                    /**
+                     * The number of followers of the user.
+                     */
+                    followers_count?: number;
+                    /**
+                     * The number of relations of the user.
+                     */
+                    relations_count?: number;
+                    /**
+                     * The number of relations that you share with the user.
+                     */
+                    shared_relations_count?: number;
+                    /**
+                     * The URL of the website provided by the user.
+                     */
+                    website_url?: string;
+                    /**
+                     * The URL of the portfolio provided by the user.
+                     */
+                    portfolio_url?: string;
+                    /**
+                     * The LinkedIn internal URL of the user's services page.
+                     */
+                    services_page_url?: string;
+                    /**
+                     * Whether the User has a premium account.
+                     */
+                    is_premium?: boolean;
+                    /**
+                     * Whether the User has a verified account.
+                     */
+                    is_verified?: boolean;
+                };
+            };
+            /**
+             * The post that is quoted in this post.
+             */
+            quoted_post?: {
+                object: 'Post';
+                /**
+                 * The ID of the post for the provider.
+                 */
+                id: string;
+                /**
+                 * The URL to share the post.
+                 */
+                share_url: string;
+                /**
+                 * The creation date of the post. Uses ISO 8601 UTC datetime (YYYY-MM-DDTHH:MM:SS.sssZ).
+                 */
+                created_at: string;
+                /**
+                 * The title of the post.
+                 */
+                title?: string;
+                /**
+                 * The text content of the post.
+                 */
+                text: string;
+                /**
+                 * If the account owner has reacted to this post, the value of the reaction (emoji unicode or reaction type), `true` if no details on the reaction, else `false`.
+                 */
+                user_reacted: boolean | string;
+                /**
+                 * The permissions for the account owner on the post.
+                 */
+                permissions: {
+                    /**
+                     * Whether the account owner can share the post.
+                     */
+                    can_share: boolean;
+                    /**
+                     * Whether the account owner can react to the post.
+                     */
+                    can_react: boolean;
+                    /**
+                     * Whether the account owner can comment on the post.
+                     */
+                    can_post_comments: boolean;
+                };
+                /**
+                 * The counter of reactions to the post. `null` if counter is hidden.
+                 */
+                reactions_counter: Array<{
+                    /**
+                     * Value of the reaction. Usually an emoji unicode.
+                     */
+                    reaction: string;
+                    /**
+                     * The total count of this reaction.
+                     */
+                    count: number;
+                }> | null;
+                /**
+                 * The number of comments to the post. `null` if counter is hidden.
+                 */
+                comments_counter: number | null;
+                /**
+                 * The number of reposts of the post. `null` if counter is hidden.
+                 */
+                reposts_counter: number | null;
+                /**
+                 * Data about the poll if the post is a poll.
+                 */
+                poll?: {
+                    /**
+                     * The ID of the poll.
+                     */
+                    id: string;
+                    /**
+                     * The total number of votes for the poll.
+                     */
+                    total_votes_count: number;
+                    /**
+                     * The question of the poll.
+                     */
+                    question: string;
+                    /**
+                     * Whether the poll is open. If the poll is closed, the user can only see the results.
+                     */
+                    is_open: boolean;
+                    options: Array<{
+                        /**
+                         * The ID of the option.
+                         */
+                        id: string;
+                        /**
+                         * The displayed text of the option.
+                         */
+                        text: string;
+                        /**
+                         * Whether the option is the winning option.
+                         */
+                        win: boolean;
+                        /**
+                         * The number of votes for this option.
+                         */
+                        votes_count: number;
+                    }>;
+                };
+                /**
+                 * Data about the event if the post is an event.
+                 */
+                event?: {
+                    /**
+                     * The ID of the event.
+                     */
+                    id: string;
+                    /**
+                     * The name of the event.
+                     */
+                    name: string;
+                    /**
+                     * The link to the event.
+                     */
+                    url?: string;
+                    /**
+                     * Whether the event is an online event.
+                     */
+                    online: boolean;
+                    /**
+                     * The location of the event.
+                     */
+                    location?: string;
+                    /**
+                     * The description of the event.
+                     */
+                    description?: string;
+                    /**
+                     * Public url to the picture of the event.
+                     */
+                    public_picture_url?: string;
+                    /**
+                     * The date when the event will start. Uses ISO 8601 UTC datetime (YYYY-MM-DDTHH:MM:SS.sssZ).
+                     */
+                    starts_on?: string;
+                    /**
+                     * The date when the event will end. Uses ISO 8601 UTC datetime (YYYY-MM-DDTHH:MM:SS.sssZ).
+                     */
+                    ends_on?: string;
+                };
+                /**
+                 * List of post attachments.
+                 */
+                attachments: Array<{
+                    object: 'Attachment';
+                    /**
+                     * The unique identifier of the attachment.
+                     */
+                    id: string;
+                    /**
+                     * The size of the attachment in bytes.
+                     */
+                    file_size?: number;
+                    /**
+                     * Is the attachment inline in the content.
+                     */
+                    is_inline: boolean;
+                    /**
+                     * Reserved for email attachments. The Content-ID (CID) used to reference the attachment inline in the email HTML body via `cid:`. Provided without the surrounding angle brackets.
+                     */
+                    content_id?: string;
+                    /**
+                     * The attachment is not available for download because it was removed from provider servers.
+                     */
+                    is_unavailable?: boolean;
+                    /**
+                     * The MIME type of the attachment.
+                     */
+                    mimetype: string;
+                    /**
+                     * The URL to download the attachment.
+                     */
+                    url: string;
+                    /**
+                     * The URL expiration timestamp. Uses ISO 8601 UTC datetime (YYYY-MM-DDTHH:MM:SS.sssZ).
+                     */
+                    url_expires_at?: string;
+                    /**
+                     * The file content encoded as base64, when available directly without an additional download.
+                     */
+                    content?: string;
+                    type: 'audio';
+                    /**
+                     * The duration of the audio in seconds.
+                     */
+                    duration?: number;
+                    /**
+                     * The audio is a voice note (should be displayed differently)
+                     */
+                    voice_note: boolean;
+                    /**
+                     * The waveform of the voice note, as a list of amplitude values between 0 and 100.
+                     */
+                    waveform?: Array<number>;
+                } | {
+                    object: 'Attachment';
+                    /**
+                     * The unique identifier of the attachment.
+                     */
+                    id: string;
+                    /**
+                     * The size of the attachment in bytes.
+                     */
+                    file_size?: number;
+                    /**
+                     * Is the attachment inline in the content.
+                     */
+                    is_inline: boolean;
+                    /**
+                     * Reserved for email attachments. The Content-ID (CID) used to reference the attachment inline in the email HTML body via `cid:`. Provided without the surrounding angle brackets.
+                     */
+                    content_id?: string;
+                    /**
+                     * The attachment is not available for download because it was removed from provider servers.
+                     */
+                    is_unavailable?: boolean;
+                    /**
+                     * The MIME type of the attachment.
+                     */
+                    mimetype: string;
+                    /**
+                     * The URL to download the attachment.
+                     */
+                    url: string;
+                    /**
+                     * The URL expiration timestamp. Uses ISO 8601 UTC datetime (YYYY-MM-DDTHH:MM:SS.sssZ).
+                     */
+                    url_expires_at?: string;
+                    /**
+                     * The file content encoded as base64, when available directly without an additional download.
+                     */
+                    content?: string;
+                    type: 'img';
+                    /**
+                     * The size of the image in pixels.
+                     */
+                    size?: {
+                        height: number;
+                        width: number;
+                    };
+                    /**
+                     * The image is a sticker (should be displayed differently)
+                     */
+                    sticker: boolean;
+                } | {
+                    object: 'Attachment';
+                    /**
+                     * The unique identifier of the attachment.
+                     */
+                    id: string;
+                    /**
+                     * The size of the attachment in bytes.
+                     */
+                    file_size?: number;
+                    /**
+                     * Is the attachment inline in the content.
+                     */
+                    is_inline: boolean;
+                    /**
+                     * Reserved for email attachments. The Content-ID (CID) used to reference the attachment inline in the email HTML body via `cid:`. Provided without the surrounding angle brackets.
+                     */
+                    content_id?: string;
+                    /**
+                     * The attachment is not available for download because it was removed from provider servers.
+                     */
+                    is_unavailable?: boolean;
+                    /**
+                     * The MIME type of the attachment.
+                     */
+                    mimetype: string;
+                    /**
+                     * The URL to download the attachment.
+                     */
+                    url: string;
+                    /**
+                     * The URL expiration timestamp. Uses ISO 8601 UTC datetime (YYYY-MM-DDTHH:MM:SS.sssZ).
+                     */
+                    url_expires_at?: string;
+                    /**
+                     * The file content encoded as base64, when available directly without an additional download.
+                     */
+                    content?: string;
+                    type: 'video';
+                    /**
+                     * The duration of the video in seconds.
+                     */
+                    duration?: number;
+                    /**
+                     * The size of the video in pixels.
+                     */
+                    size: {
+                        height: number;
+                        width: number;
+                    };
+                    /**
+                     * The video is a GIF (should be displayed differently)
+                     */
+                    gif: boolean;
+                } | {
+                    object: 'Attachment';
+                    /**
+                     * The unique identifier of the attachment.
+                     */
+                    id: string;
+                    /**
+                     * The size of the attachment in bytes.
+                     */
+                    file_size?: number;
+                    /**
+                     * Is the attachment inline in the content.
+                     */
+                    is_inline: boolean;
+                    /**
+                     * Reserved for email attachments. The Content-ID (CID) used to reference the attachment inline in the email HTML body via `cid:`. Provided without the surrounding angle brackets.
+                     */
+                    content_id?: string;
+                    /**
+                     * The attachment is not available for download because it was removed from provider servers.
+                     */
+                    is_unavailable?: boolean;
+                    /**
+                     * The MIME type of the attachment.
+                     */
+                    mimetype: string;
+                    /**
+                     * The URL to download the attachment.
+                     */
+                    url: string;
+                    /**
+                     * The URL expiration timestamp. Uses ISO 8601 UTC datetime (YYYY-MM-DDTHH:MM:SS.sssZ).
+                     */
+                    url_expires_at?: string;
+                    /**
+                     * The file content encoded as base64, when available directly without an additional download.
+                     */
+                    content?: string;
+                    type: 'file';
+                    /**
+                     * The name of the file, including the extension.
+                     */
+                    filename: string;
+                } | {
+                    object: 'Attachment';
+                    /**
+                     * The unique identifier of the attachment.
+                     */
+                    id: string;
+                    /**
+                     * The size of the attachment in bytes.
+                     */
+                    file_size?: number;
+                    /**
+                     * Is the attachment inline in the content.
+                     */
+                    is_inline: boolean;
+                    /**
+                     * Reserved for email attachments. The Content-ID (CID) used to reference the attachment inline in the email HTML body via `cid:`. Provided without the surrounding angle brackets.
+                     */
+                    content_id?: string;
+                    /**
+                     * The attachment is not available for download because it was removed from provider servers.
+                     */
+                    is_unavailable?: boolean;
+                    /**
+                     * The MIME type of the attachment.
+                     */
+                    mimetype: string;
+                    /**
+                     * The URL of the shared content.
+                     */
+                    url: string;
+                    /**
+                     * The URL expiration timestamp. Uses ISO 8601 UTC datetime (YYYY-MM-DDTHH:MM:SS.sssZ).
+                     */
+                    url_expires_at?: string;
+                    /**
+                     * The file content encoded as base64, when available directly without an additional download.
+                     */
+                    content?: string;
+                    type: 'shared_content';
+                    /**
+                     * The type of content being shared.
+                     */
+                    media_type: 'post' | 'story' | 'url' | 'reel' | 'job_posting';
+                    /**
+                     * The author of the shared content, if applicable.
+                     */
+                    author?: string;
+                    /**
+                     * A brief description of the shared content.
+                     */
+                    description?: string;
+                } | {
+                    object: 'Attachment';
+                    /**
+                     * The unique identifier of the attachment.
+                     */
+                    id: string;
+                    /**
+                     * The size of the attachment in bytes.
+                     */
+                    file_size?: number;
+                    /**
+                     * Is the attachment inline in the content.
+                     */
+                    is_inline: boolean;
+                    /**
+                     * Reserved for email attachments. The Content-ID (CID) used to reference the attachment inline in the email HTML body via `cid:`. Provided without the surrounding angle brackets.
+                     */
+                    content_id?: string;
+                    /**
+                     * The attachment is not available for download because it was removed from provider servers.
+                     */
+                    is_unavailable?: boolean;
+                    /**
+                     * The MIME type of the attachment.
+                     */
+                    mimetype: string;
+                    /**
+                     * The URL to download the attachment.
+                     */
+                    url: string;
+                    /**
+                     * The URL expiration timestamp. Uses ISO 8601 UTC datetime (YYYY-MM-DDTHH:MM:SS.sssZ).
+                     */
+                    url_expires_at?: string;
+                    /**
+                     * The file content encoded as base64, when available directly without an additional download.
+                     */
+                    content?: string;
+                    type: 'contact_card';
+                    /**
+                     * The name of the shared contact.
+                     */
+                    display_name?: string;
+                    /**
+                     * The organization of the shared contact.
+                     */
+                    organization?: string;
+                    /**
+                     * The phone numbers of the shared contact.
+                     */
+                    phones: Array<{
+                        /**
+                         * The phone number of the shared contact.
+                         */
+                        number: string;
+                        /**
+                         * The label of the phone number, as set by the contact owner (CELL, WORK, ...).
+                         */
+                        type?: string;
+                    }>;
+                    /**
+                     * The email addresses of the shared contact.
+                     */
+                    emails: Array<{
+                        /**
+                         * The email address of the shared contact.
+                         */
+                        address: string;
+                        /**
+                         * The label of the email address, as set by the contact owner (HOME, WORK, ...).
+                         */
+                        type?: string;
+                    }>;
+                }>;
+                /**
+                 * Analytics data of the post. Metrics not provided by the provider are omitted.
+                 */
+                analytics?: {
+                    /**
+                     * The number of impressions of the post.
+                     */
+                    impressions_counter?: number;
+                    /**
+                     * The number of engagements of the post.
+                     */
+                    engagements_counter?: number;
+                    /**
+                     * The engagement rate of the post.
+                     */
+                    engagement_rate?: number;
+                    /**
+                     * The number of clicks of the post.
+                     */
+                    clicks_counter?: number;
+                    /**
+                     * The clickthrough rate of the post.
+                     */
+                    clickthrough_rate?: number;
+                    /**
+                     * The number of page viewers from this post.
+                     */
+                    page_viewers_from_this_post_counter?: number;
+                    /**
+                     * The number of followers gained from this post.
+                     */
+                    followers_gained_from_this_post_counter?: number;
+                    /**
+                     * The number of users reached from this post.
+                     */
+                    users_reached_counter?: number;
+                };
+                /**
+                 * The author of the post.
+                 */
+                author: {
+                    /**
+                     * Unique identifier of the user for the provider. Usually an internal identifier used by the API only.
+                     */
+                    id: string;
+                    object: 'User';
+                    /**
+                     * Type of the user
+                     * - `individual` is an individual user.
+                     * - `organization` is an organization / business entity.
+                     * - `other` is an other type of entity.
+                     */
+                    type: 'individual' | 'organization' | 'other';
+                    /**
+                     * Public identifier of the user for the provider. Usually a shareable tag visible in urls and profiles.
+                     */
+                    public_identifier?: string;
+                    /**
+                     * Display name of the user as exposed by the provider.
+                     */
+                    display_name: string;
+                    /**
+                     * First name of the user.
+                     */
+                    first_name?: string;
+                    /**
+                     * Last name of the user.
+                     */
+                    last_name?: string;
+                    /**
+                     * Public url to the profile of the user.
+                     */
+                    profile_url?: string;
+                    /**
+                     * Public url to the profile picture of the user.
+                     */
+                    public_picture_url?: string;
+                    /**
+                     * Private url to download the profile picture of the user. This url require authentication.
+                     */
+                    private_picture_download_url?: string;
+                    /**
+                     * Description of the user.
+                     */
+                    description?: string;
+                    /**
+                     * Object containing provider-specific user profile data.
+                     */
+                    specifics?: {
+                        /**
+                         * Name saved by the connected account owner in their WhatsApp address book.
+                         */
+                        contact_name: string;
+                    } | {
+                        /**
+                         * Messaging identifier of the user. Messages sent by this user carry it as their sender_id.
+                         */
+                        messaging_identifier: string;
+                    } | {
+                        /**
+                         * The geographical location of the user.
+                         */
+                        location?: string;
+                        /**
+                         * Network distance to a User.
+                         * `SELF`: Yourself.
+                         * `FIRST_DEGREE`: 1st degree connection.
+                         * `SECOND_DEGREE`: 2nd degree connection (connection of a 1st degree).
+                         * `THIRD_DEGREE`: 3rd degree connection (connection of a 2nd degree).
+                         * `OUT_OF_NETWORK`: Unreachable user.'
+                         */
+                        network_distance?: 'SELF' | 'FIRST_DEGREE' | 'SECOND_DEGREE' | 'THIRD_DEGREE' | 'OUT_OF_NETWORK';
+                        /**
+                         * The user's industry.
+                         */
+                        industry?: string;
+                        /**
+                         * Whether the current user follows the user.
+                         */
+                        is_following?: boolean;
+                        /**
+                         * The number of followers of the user.
+                         */
+                        followers_count?: number;
+                        /**
+                         * The number of relations of the user.
+                         */
+                        relations_count?: number;
+                        /**
+                         * The number of relations that you share with the user.
+                         */
+                        shared_relations_count?: number;
+                        /**
+                         * The URL of the website provided by the user.
+                         */
+                        website_url?: string;
+                        /**
+                         * The URL of the portfolio provided by the user.
+                         */
+                        portfolio_url?: string;
+                        /**
+                         * The LinkedIn internal URL of the user's services page.
+                         */
+                        services_page_url?: string;
+                        /**
+                         * Whether the User has a premium account.
+                         */
+                        is_premium?: boolean;
+                        /**
+                         * Whether the User has a verified account.
+                         */
+                        is_verified?: boolean;
+                    };
+                };
+                /**
+                 * Object containing provider-specific post data.
+                 */
+                specifics?: {
+                    mentions?: Array<{
+                        /**
+                         * Public URL targeted by the mention.
+                         */
+                        url: string;
+                        /**
+                         * Start index of the mention in the post text.
+                         */
+                        start: number;
+                        /**
+                         * Length of the mention in the post text.
+                         */
+                        length: number;
+                    }>;
+                    /**
+                     * A job posting that can be included as an insert in the post.
+                     */
+                    job_posting?: {
+                        /**
+                         * Unique identifier of the job posting.
+                         */
+                        id: string | null;
+                        /**
+                         * Title of the job posting.
+                         */
+                        title: string;
+                        /**
+                         * Location of the job posting.
+                         */
+                        location: string;
+                        /**
+                         * The company that published the job posting.
+                         */
+                        company: {
+                            /**
+                             * Unique identifier of the company.
+                             */
+                            id: string | null;
+                            /**
+                             * Name of the company.
+                             */
+                            name: string | null;
+                            /**
+                             * Public url to the profile picture of the company.
+                             */
+                            picture_url?: string;
+                        };
+                    };
+                    /**
+                     * An article that can be included as an insert in the post.
+                     */
+                    article?: {
+                        /**
+                         * Unique identifier of the article.
+                         */
+                        id: string | null;
+                        /**
+                         * Title of the article.
+                         */
+                        title: string;
+                        /**
+                         * Author of the article.
+                         */
+                        author?: string;
+                        /**
+                         * Public url to the article.
+                         */
+                        url?: string;
+                        /**
+                         * The publication date of the article. Uses ISO 8601 UTC datetime (YYYY-MM-DDTHH:MM:SS.sssZ).
+                         */
+                        published_at?: string;
+                        /**
+                         * A short excerpt of the article content.
+                         */
+                        excerpt?: string;
+                        /**
+                         * Public url to the cover picture of the article.
+                         */
+                        picture_url?: string;
+                    };
+                };
+            };
+            /**
+             * Object containing provider-specific post data.
+             */
+            specifics?: {
+                mentions?: Array<{
+                    /**
+                     * Public URL targeted by the mention.
+                     */
+                    url: string;
+                    /**
+                     * Start index of the mention in the post text.
+                     */
+                    start: number;
+                    /**
+                     * Length of the mention in the post text.
+                     */
+                    length: number;
+                }>;
+                /**
+                 * A job posting that can be included as an insert in the post.
+                 */
+                job_posting?: {
+                    /**
+                     * Unique identifier of the job posting.
+                     */
+                    id: string | null;
+                    /**
+                     * Title of the job posting.
+                     */
+                    title: string;
+                    /**
+                     * Location of the job posting.
+                     */
+                    location: string;
+                    /**
+                     * The company that published the job posting.
+                     */
+                    company: {
+                        /**
+                         * Unique identifier of the company.
+                         */
+                        id: string | null;
+                        /**
+                         * Name of the company.
+                         */
+                        name: string | null;
+                        /**
+                         * Public url to the profile picture of the company.
+                         */
+                        picture_url?: string;
+                    };
+                };
+                /**
+                 * An article that can be included as an insert in the post.
+                 */
+                article?: {
+                    /**
+                     * Unique identifier of the article.
+                     */
+                    id: string | null;
+                    /**
+                     * Title of the article.
+                     */
+                    title: string;
+                    /**
+                     * Author of the article.
+                     */
+                    author?: string;
+                    /**
+                     * Public url to the article.
+                     */
+                    url?: string;
+                    /**
+                     * The publication date of the article. Uses ISO 8601 UTC datetime (YYYY-MM-DDTHH:MM:SS.sssZ).
+                     */
+                    published_at?: string;
+                    /**
+                     * A short excerpt of the article content.
+                     */
+                    excerpt?: string;
+                    /**
+                     * Public url to the cover picture of the article.
+                     */
+                    picture_url?: string;
+                };
+            };
+        };
+    };
 };
 
 export type CreateGroupPostResponse = CreateGroupPostResponses[keyof CreateGroupPostResponses];
@@ -49770,2067 +56421,6 @@ export type GetGroupEventsListResponses = {
 
 export type GetGroupEventsListResponse = GetGroupEventsListResponses[keyof GetGroupEventsListResponses];
 
-export type PerformPeopleSearchData = {
-    /**
-     * The criteria of the search.
-     */
-    body: {
-        /**
-         * The keywords to search people for.
-         */
-        keywords: string;
-        /**
-         * A degree of connection.
-         */
-        network_distance?: 1 | 2 | 3;
-        /**
-         * Only return the relations of this user, given by their ID.
-         */
-        connections_of?: string;
-        /**
-         * Only return the people living in one of these cities. Use the IDs of `location` search parameters.
-         */
-        location?: Array<string>;
-        /**
-         * Only return the people who went to one of these schools. Use the IDs of `school` search parameters.
-         */
-        school?: Array<string>;
-        /**
-         * Only return the people who work or worked at one of these companies. Use the IDs of `company` search parameters.
-         */
-        company?: Array<string>;
-    };
-    path: {
-        /**
-         * ID of the Account (acc_xxx) to call the method on behalf of.
-         */
-        account_id: string;
-    };
-    query?: {
-        /**
-         * A cursor used for pagination. Use `next_cursor` given by the previous page of the list.
-         */
-        cursor?: string;
-        /**
-         * The limit of items to be returned. The maximum allowed value depends on the provider. This is a ceiling, not a guarantee: some providers can return fewer items than requested for a given page.
-         */
-        limit?: number;
-    };
-    url: '/v2/{account_id}/search/people';
-};
-
-export type PerformPeopleSearchResponses = {
-    /**
-     * People search results
-     *
-     * The people found, as users.
-     */
-    200: {
-        data: Array<{
-            /**
-             * Unique identifier of the user for the provider. Usually an internal identifier used by the API only.
-             */
-            id: string;
-            object: 'User';
-            /**
-             * Type of the user
-             * - `individual` is an individual user.
-             * - `organization` is an organization / business entity.
-             * - `other` is an other type of entity.
-             */
-            type: 'individual' | 'organization' | 'other';
-            /**
-             * Public identifier of the user for the provider. Usually a shareable tag visible in urls and profiles.
-             */
-            public_identifier?: string;
-            /**
-             * Display name of the user as exposed by the provider.
-             */
-            display_name: string;
-            /**
-             * First name of the user.
-             */
-            first_name?: string;
-            /**
-             * Last name of the user.
-             */
-            last_name?: string;
-            /**
-             * Public url to the profile of the user.
-             */
-            profile_url?: string;
-            /**
-             * Public url to the profile picture of the user.
-             */
-            public_picture_url?: string;
-            /**
-             * Private url to download the profile picture of the user. This url require authentication.
-             */
-            private_picture_download_url?: string;
-            /**
-             * Description of the user.
-             */
-            description?: string;
-            /**
-             * Object containing provider-specific user profile data.
-             */
-            specifics?: {
-                /**
-                 * Name saved by the connected account owner in their WhatsApp address book.
-                 */
-                contact_name: string;
-            } | {
-                /**
-                 * Messaging identifier of the user. Messages sent by this user carry it as their sender_id.
-                 */
-                messaging_identifier: string;
-            } | {
-                /**
-                 * The geographical location of the user.
-                 */
-                location?: string;
-                /**
-                 * Network distance to a User.
-                 * `SELF`: Yourself.
-                 * `FIRST_DEGREE`: 1st degree connection.
-                 * `SECOND_DEGREE`: 2nd degree connection (connection of a 1st degree).
-                 * `THIRD_DEGREE`: 3rd degree connection (connection of a 2nd degree).
-                 * `OUT_OF_NETWORK`: Unreachable user.'
-                 */
-                network_distance?: 'SELF' | 'FIRST_DEGREE' | 'SECOND_DEGREE' | 'THIRD_DEGREE' | 'OUT_OF_NETWORK';
-                /**
-                 * The user's industry.
-                 */
-                industry?: string;
-                /**
-                 * Whether the current user follows the user.
-                 */
-                is_following?: boolean;
-                /**
-                 * The number of followers of the user.
-                 */
-                followers_count?: number;
-                /**
-                 * The number of relations of the user.
-                 */
-                relations_count?: number;
-                /**
-                 * The number of relations that you share with the user.
-                 */
-                shared_relations_count?: number;
-                /**
-                 * The URL of the website provided by the user.
-                 */
-                website_url?: string;
-                /**
-                 * The URL of the portfolio provided by the user.
-                 */
-                portfolio_url?: string;
-                /**
-                 * The LinkedIn internal URL of the user's services page.
-                 */
-                services_page_url?: string;
-                /**
-                 * Whether the User has a premium account.
-                 */
-                is_premium?: boolean;
-                /**
-                 * Whether the User has a verified account.
-                 */
-                is_verified?: boolean;
-            };
-        }>;
-        /**
-         * Total number of results if supported by the provider.
-         */
-        total_count?: number;
-        /**
-         * Cursor to get the next page of results if supported. Else use `offset`.
-         */
-        next_cursor?: string;
-    };
-};
-
-export type PerformPeopleSearchResponse = PerformPeopleSearchResponses[keyof PerformPeopleSearchResponses];
-
-export type PerformPagesSearchData = {
-    /**
-     * The criteria of the search.
-     */
-    body: {
-        /**
-         * The keywords to search pages for.
-         */
-        keywords: string;
-        /**
-         * Only return the pages located in one of these cities. Use the IDs of `location` search parameters.
-         */
-        location?: Array<string>;
-    };
-    path: {
-        /**
-         * ID of the Account (acc_xxx) to call the method on behalf of.
-         */
-        account_id: string;
-    };
-    query?: {
-        /**
-         * A cursor used for pagination. Use `next_cursor` given by the previous page of the list.
-         */
-        cursor?: string;
-        /**
-         * The limit of items to be returned. The maximum allowed value depends on the provider. This is a ceiling, not a guarantee: some providers can return fewer items than requested for a given page.
-         */
-        limit?: number;
-    };
-    url: '/v2/{account_id}/search/pages';
-};
-
-export type PerformPagesSearchResponses = {
-    /**
-     * Pages search results
-     *
-     * The pages found, as users of type `organization`.
-     */
-    200: {
-        data: Array<{
-            /**
-             * Unique identifier of the user for the provider. Usually an internal identifier used by the API only.
-             */
-            id: string;
-            object: 'User';
-            /**
-             * Type of the user
-             * - `individual` is an individual user.
-             * - `organization` is an organization / business entity.
-             * - `other` is an other type of entity.
-             */
-            type: 'individual' | 'organization' | 'other';
-            /**
-             * Public identifier of the user for the provider. Usually a shareable tag visible in urls and profiles.
-             */
-            public_identifier?: string;
-            /**
-             * Display name of the user as exposed by the provider.
-             */
-            display_name: string;
-            /**
-             * First name of the user.
-             */
-            first_name?: string;
-            /**
-             * Last name of the user.
-             */
-            last_name?: string;
-            /**
-             * Public url to the profile of the user.
-             */
-            profile_url?: string;
-            /**
-             * Public url to the profile picture of the user.
-             */
-            public_picture_url?: string;
-            /**
-             * Private url to download the profile picture of the user. This url require authentication.
-             */
-            private_picture_download_url?: string;
-            /**
-             * Description of the user.
-             */
-            description?: string;
-            /**
-             * Object containing provider-specific user profile data.
-             */
-            specifics?: {
-                /**
-                 * Name saved by the connected account owner in their WhatsApp address book.
-                 */
-                contact_name: string;
-            } | {
-                /**
-                 * Messaging identifier of the user. Messages sent by this user carry it as their sender_id.
-                 */
-                messaging_identifier: string;
-            } | {
-                /**
-                 * The geographical location of the user.
-                 */
-                location?: string;
-                /**
-                 * Network distance to a User.
-                 * `SELF`: Yourself.
-                 * `FIRST_DEGREE`: 1st degree connection.
-                 * `SECOND_DEGREE`: 2nd degree connection (connection of a 1st degree).
-                 * `THIRD_DEGREE`: 3rd degree connection (connection of a 2nd degree).
-                 * `OUT_OF_NETWORK`: Unreachable user.'
-                 */
-                network_distance?: 'SELF' | 'FIRST_DEGREE' | 'SECOND_DEGREE' | 'THIRD_DEGREE' | 'OUT_OF_NETWORK';
-                /**
-                 * The user's industry.
-                 */
-                industry?: string;
-                /**
-                 * Whether the current user follows the user.
-                 */
-                is_following?: boolean;
-                /**
-                 * The number of followers of the user.
-                 */
-                followers_count?: number;
-                /**
-                 * The number of relations of the user.
-                 */
-                relations_count?: number;
-                /**
-                 * The number of relations that you share with the user.
-                 */
-                shared_relations_count?: number;
-                /**
-                 * The URL of the website provided by the user.
-                 */
-                website_url?: string;
-                /**
-                 * The URL of the portfolio provided by the user.
-                 */
-                portfolio_url?: string;
-                /**
-                 * The LinkedIn internal URL of the user's services page.
-                 */
-                services_page_url?: string;
-                /**
-                 * Whether the User has a premium account.
-                 */
-                is_premium?: boolean;
-                /**
-                 * Whether the User has a verified account.
-                 */
-                is_verified?: boolean;
-            };
-        }>;
-        /**
-         * Total number of results if supported by the provider.
-         */
-        total_count?: number;
-        /**
-         * Cursor to get the next page of results if supported. Else use `offset`.
-         */
-        next_cursor?: string;
-    };
-};
-
-export type PerformPagesSearchResponse = PerformPagesSearchResponses[keyof PerformPagesSearchResponses];
-
-export type PerformPostsSearchData = {
-    /**
-     * The criteria of the search.
-     */
-    body: {
-        /**
-         * The keywords to search posts for.
-         */
-        keywords: string;
-        /**
-         * The order of the posts.
-         * - `most_relevant` the most relevant first.
-         * - `most_recent` the most recent first.
-         */
-        sort_by?: 'most_relevant' | 'most_recent';
-        /**
-         * Only return the posts the account owner has already seen.
-         */
-        seen?: boolean;
-        /**
-         * Only return the posts published on or after this day. Must use a supported date format. See [supported date formats](https://developer.unipile.com/v2.0/reference/api-usage#dates).
-         */
-        start_date?: string;
-        /**
-         * Only return the posts published on or before this day. Must use a supported date format. See [supported date formats](https://developer.unipile.com/v2.0/reference/api-usage#dates).
-         */
-        end_date?: string;
-        /**
-         * Only return the posts of these authors, if supported by the provider.
-         */
-        posted_by?: {
-            /**
-             * The posts of the account owner.
-             */
-            me?: boolean;
-            /**
-             * The posts of these users, given by their IDs.
-             */
-            member?: Array<string>;
-            /**
-             * The posts of these pages (companies, brands, public figures...), given by their IDs.
-             */
-            company?: Array<string>;
-            /**
-             * The posts published in these groups, given by their IDs.
-             */
-            group?: Array<string>;
-            /**
-             * The posts of the groups and pages of the account owner.
-             */
-            my_groups_and_pages?: boolean;
-            /**
-             * Public posts.
-             */
-            public?: boolean;
-        };
-        /**
-         * Only return the posts tagged in one of these cities. Use the IDs of `location` search parameters.
-         */
-        location?: Array<string>;
-    };
-    path: {
-        /**
-         * ID of the Account (acc_xxx) to call the method on behalf of.
-         */
-        account_id: string;
-    };
-    query?: {
-        /**
-         * A cursor used for pagination. Use `next_cursor` given by the previous page of the list.
-         */
-        cursor?: string;
-        /**
-         * The limit of items to be returned. The maximum allowed value depends on the provider. This is a ceiling, not a guarantee: some providers can return fewer items than requested for a given page.
-         */
-        limit?: number;
-    };
-    url: '/v2/{account_id}/search/posts';
-};
-
-export type PerformPostsSearchResponses = {
-    /**
-     * Default Response
-     */
-    200: {
-        data: Array<{
-            object: 'Post';
-            /**
-             * The ID of the post for the provider.
-             */
-            id: string;
-            /**
-             * The URL to share the post.
-             */
-            share_url: string;
-            /**
-             * The creation date of the post. Uses ISO 8601 UTC datetime (YYYY-MM-DDTHH:MM:SS.sssZ).
-             */
-            created_at: string;
-            /**
-             * The title of the post.
-             */
-            title?: string;
-            /**
-             * The text content of the post.
-             */
-            text: string;
-            /**
-             * If the account owner has reacted to this post, the value of the reaction (emoji unicode or reaction type), `true` if no details on the reaction, else `false`.
-             */
-            user_reacted: boolean | string;
-            /**
-             * The permissions for the account owner on the post.
-             */
-            permissions: {
-                /**
-                 * Whether the account owner can share the post.
-                 */
-                can_share: boolean;
-                /**
-                 * Whether the account owner can react to the post.
-                 */
-                can_react: boolean;
-                /**
-                 * Whether the account owner can comment on the post.
-                 */
-                can_post_comments: boolean;
-            };
-            /**
-             * The counter of reactions to the post. `null` if counter is hidden.
-             */
-            reactions_counter: Array<{
-                /**
-                 * Value of the reaction. Usually an emoji unicode.
-                 */
-                reaction: string;
-                /**
-                 * The total count of this reaction.
-                 */
-                count: number;
-            }> | null;
-            /**
-             * The number of comments to the post. `null` if counter is hidden.
-             */
-            comments_counter: number | null;
-            /**
-             * The number of reposts of the post. `null` if counter is hidden.
-             */
-            reposts_counter: number | null;
-            /**
-             * Data about the poll if the post is a poll.
-             */
-            poll?: {
-                /**
-                 * The ID of the poll.
-                 */
-                id: string;
-                /**
-                 * The total number of votes for the poll.
-                 */
-                total_votes_count: number;
-                /**
-                 * The question of the poll.
-                 */
-                question: string;
-                /**
-                 * Whether the poll is open. If the poll is closed, the user can only see the results.
-                 */
-                is_open: boolean;
-                options: Array<{
-                    /**
-                     * The ID of the option.
-                     */
-                    id: string;
-                    /**
-                     * The displayed text of the option.
-                     */
-                    text: string;
-                    /**
-                     * Whether the option is the winning option.
-                     */
-                    win: boolean;
-                    /**
-                     * The number of votes for this option.
-                     */
-                    votes_count: number;
-                }>;
-            };
-            /**
-             * Data about the event if the post is an event.
-             */
-            event?: {
-                /**
-                 * The ID of the event.
-                 */
-                id: string;
-                /**
-                 * The name of the event.
-                 */
-                name: string;
-                /**
-                 * The link to the event.
-                 */
-                url?: string;
-                /**
-                 * Whether the event is an online event.
-                 */
-                online: boolean;
-                /**
-                 * The location of the event.
-                 */
-                location?: string;
-                /**
-                 * The description of the event.
-                 */
-                description?: string;
-                /**
-                 * Public url to the picture of the event.
-                 */
-                public_picture_url?: string;
-                /**
-                 * The date when the event will start. Uses ISO 8601 UTC datetime (YYYY-MM-DDTHH:MM:SS.sssZ).
-                 */
-                starts_on?: string;
-                /**
-                 * The date when the event will end. Uses ISO 8601 UTC datetime (YYYY-MM-DDTHH:MM:SS.sssZ).
-                 */
-                ends_on?: string;
-            };
-            /**
-             * List of post attachments.
-             */
-            attachments: Array<{
-                object: 'Attachment';
-                /**
-                 * The unique identifier of the attachment.
-                 */
-                id: string;
-                /**
-                 * The size of the attachment in bytes.
-                 */
-                file_size?: number;
-                /**
-                 * Is the attachment inline in the content.
-                 */
-                is_inline: boolean;
-                /**
-                 * Reserved for email attachments. The Content-ID (CID) used to reference the attachment inline in the email HTML body via `cid:`. Provided without the surrounding angle brackets.
-                 */
-                content_id?: string;
-                /**
-                 * The attachment is not available for download because it was removed from provider servers.
-                 */
-                is_unavailable?: boolean;
-                /**
-                 * The MIME type of the attachment.
-                 */
-                mimetype: string;
-                /**
-                 * The URL to download the attachment.
-                 */
-                url: string;
-                /**
-                 * The URL expiration timestamp. Uses ISO 8601 UTC datetime (YYYY-MM-DDTHH:MM:SS.sssZ).
-                 */
-                url_expires_at?: string;
-                /**
-                 * The file content encoded as base64, when available directly without an additional download.
-                 */
-                content?: string;
-                type: 'audio';
-                /**
-                 * The duration of the audio in seconds.
-                 */
-                duration?: number;
-                /**
-                 * The audio is a voice note (should be displayed differently)
-                 */
-                voice_note: boolean;
-                /**
-                 * The waveform of the voice note, as a list of amplitude values between 0 and 100.
-                 */
-                waveform?: Array<number>;
-            } | {
-                object: 'Attachment';
-                /**
-                 * The unique identifier of the attachment.
-                 */
-                id: string;
-                /**
-                 * The size of the attachment in bytes.
-                 */
-                file_size?: number;
-                /**
-                 * Is the attachment inline in the content.
-                 */
-                is_inline: boolean;
-                /**
-                 * Reserved for email attachments. The Content-ID (CID) used to reference the attachment inline in the email HTML body via `cid:`. Provided without the surrounding angle brackets.
-                 */
-                content_id?: string;
-                /**
-                 * The attachment is not available for download because it was removed from provider servers.
-                 */
-                is_unavailable?: boolean;
-                /**
-                 * The MIME type of the attachment.
-                 */
-                mimetype: string;
-                /**
-                 * The URL to download the attachment.
-                 */
-                url: string;
-                /**
-                 * The URL expiration timestamp. Uses ISO 8601 UTC datetime (YYYY-MM-DDTHH:MM:SS.sssZ).
-                 */
-                url_expires_at?: string;
-                /**
-                 * The file content encoded as base64, when available directly without an additional download.
-                 */
-                content?: string;
-                type: 'img';
-                /**
-                 * The size of the image in pixels.
-                 */
-                size?: {
-                    height: number;
-                    width: number;
-                };
-                /**
-                 * The image is a sticker (should be displayed differently)
-                 */
-                sticker: boolean;
-            } | {
-                object: 'Attachment';
-                /**
-                 * The unique identifier of the attachment.
-                 */
-                id: string;
-                /**
-                 * The size of the attachment in bytes.
-                 */
-                file_size?: number;
-                /**
-                 * Is the attachment inline in the content.
-                 */
-                is_inline: boolean;
-                /**
-                 * Reserved for email attachments. The Content-ID (CID) used to reference the attachment inline in the email HTML body via `cid:`. Provided without the surrounding angle brackets.
-                 */
-                content_id?: string;
-                /**
-                 * The attachment is not available for download because it was removed from provider servers.
-                 */
-                is_unavailable?: boolean;
-                /**
-                 * The MIME type of the attachment.
-                 */
-                mimetype: string;
-                /**
-                 * The URL to download the attachment.
-                 */
-                url: string;
-                /**
-                 * The URL expiration timestamp. Uses ISO 8601 UTC datetime (YYYY-MM-DDTHH:MM:SS.sssZ).
-                 */
-                url_expires_at?: string;
-                /**
-                 * The file content encoded as base64, when available directly without an additional download.
-                 */
-                content?: string;
-                type: 'video';
-                /**
-                 * The duration of the video in seconds.
-                 */
-                duration?: number;
-                /**
-                 * The size of the video in pixels.
-                 */
-                size: {
-                    height: number;
-                    width: number;
-                };
-                /**
-                 * The video is a GIF (should be displayed differently)
-                 */
-                gif: boolean;
-            } | {
-                object: 'Attachment';
-                /**
-                 * The unique identifier of the attachment.
-                 */
-                id: string;
-                /**
-                 * The size of the attachment in bytes.
-                 */
-                file_size?: number;
-                /**
-                 * Is the attachment inline in the content.
-                 */
-                is_inline: boolean;
-                /**
-                 * Reserved for email attachments. The Content-ID (CID) used to reference the attachment inline in the email HTML body via `cid:`. Provided without the surrounding angle brackets.
-                 */
-                content_id?: string;
-                /**
-                 * The attachment is not available for download because it was removed from provider servers.
-                 */
-                is_unavailable?: boolean;
-                /**
-                 * The MIME type of the attachment.
-                 */
-                mimetype: string;
-                /**
-                 * The URL to download the attachment.
-                 */
-                url: string;
-                /**
-                 * The URL expiration timestamp. Uses ISO 8601 UTC datetime (YYYY-MM-DDTHH:MM:SS.sssZ).
-                 */
-                url_expires_at?: string;
-                /**
-                 * The file content encoded as base64, when available directly without an additional download.
-                 */
-                content?: string;
-                type: 'file';
-                /**
-                 * The name of the file, including the extension.
-                 */
-                filename: string;
-            } | {
-                object: 'Attachment';
-                /**
-                 * The unique identifier of the attachment.
-                 */
-                id: string;
-                /**
-                 * The size of the attachment in bytes.
-                 */
-                file_size?: number;
-                /**
-                 * Is the attachment inline in the content.
-                 */
-                is_inline: boolean;
-                /**
-                 * Reserved for email attachments. The Content-ID (CID) used to reference the attachment inline in the email HTML body via `cid:`. Provided without the surrounding angle brackets.
-                 */
-                content_id?: string;
-                /**
-                 * The attachment is not available for download because it was removed from provider servers.
-                 */
-                is_unavailable?: boolean;
-                /**
-                 * The MIME type of the attachment.
-                 */
-                mimetype: string;
-                /**
-                 * The URL of the shared content.
-                 */
-                url: string;
-                /**
-                 * The URL expiration timestamp. Uses ISO 8601 UTC datetime (YYYY-MM-DDTHH:MM:SS.sssZ).
-                 */
-                url_expires_at?: string;
-                /**
-                 * The file content encoded as base64, when available directly without an additional download.
-                 */
-                content?: string;
-                type: 'shared_content';
-                /**
-                 * The type of content being shared.
-                 */
-                media_type: 'post' | 'story' | 'url' | 'reel' | 'job_posting';
-                /**
-                 * The author of the shared content, if applicable.
-                 */
-                author?: string;
-                /**
-                 * A brief description of the shared content.
-                 */
-                description?: string;
-            } | {
-                object: 'Attachment';
-                /**
-                 * The unique identifier of the attachment.
-                 */
-                id: string;
-                /**
-                 * The size of the attachment in bytes.
-                 */
-                file_size?: number;
-                /**
-                 * Is the attachment inline in the content.
-                 */
-                is_inline: boolean;
-                /**
-                 * Reserved for email attachments. The Content-ID (CID) used to reference the attachment inline in the email HTML body via `cid:`. Provided without the surrounding angle brackets.
-                 */
-                content_id?: string;
-                /**
-                 * The attachment is not available for download because it was removed from provider servers.
-                 */
-                is_unavailable?: boolean;
-                /**
-                 * The MIME type of the attachment.
-                 */
-                mimetype: string;
-                /**
-                 * The URL to download the attachment.
-                 */
-                url: string;
-                /**
-                 * The URL expiration timestamp. Uses ISO 8601 UTC datetime (YYYY-MM-DDTHH:MM:SS.sssZ).
-                 */
-                url_expires_at?: string;
-                /**
-                 * The file content encoded as base64, when available directly without an additional download.
-                 */
-                content?: string;
-                type: 'contact_card';
-                /**
-                 * The name of the shared contact.
-                 */
-                display_name?: string;
-                /**
-                 * The organization of the shared contact.
-                 */
-                organization?: string;
-                /**
-                 * The phone numbers of the shared contact.
-                 */
-                phones: Array<{
-                    /**
-                     * The phone number of the shared contact.
-                     */
-                    number: string;
-                    /**
-                     * The label of the phone number, as set by the contact owner (CELL, WORK, ...).
-                     */
-                    type?: string;
-                }>;
-                /**
-                 * The email addresses of the shared contact.
-                 */
-                emails: Array<{
-                    /**
-                     * The email address of the shared contact.
-                     */
-                    address: string;
-                    /**
-                     * The label of the email address, as set by the contact owner (HOME, WORK, ...).
-                     */
-                    type?: string;
-                }>;
-            }>;
-            /**
-             * Analytics data of the post. Metrics not provided by the provider are omitted.
-             */
-            analytics?: {
-                /**
-                 * The number of impressions of the post.
-                 */
-                impressions_counter?: number;
-                /**
-                 * The number of engagements of the post.
-                 */
-                engagements_counter?: number;
-                /**
-                 * The engagement rate of the post.
-                 */
-                engagement_rate?: number;
-                /**
-                 * The number of clicks of the post.
-                 */
-                clicks_counter?: number;
-                /**
-                 * The clickthrough rate of the post.
-                 */
-                clickthrough_rate?: number;
-                /**
-                 * The number of page viewers from this post.
-                 */
-                page_viewers_from_this_post_counter?: number;
-                /**
-                 * The number of followers gained from this post.
-                 */
-                followers_gained_from_this_post_counter?: number;
-                /**
-                 * The number of users reached from this post.
-                 */
-                users_reached_counter?: number;
-            };
-            /**
-             * `true` if this post is reposted by someone without quote. Quoted post does not qualify as a repost.
-             */
-            is_repost: boolean;
-            /**
-             * The author of the post.
-             */
-            author: {
-                /**
-                 * Unique identifier of the user for the provider. Usually an internal identifier used by the API only.
-                 */
-                id: string;
-                object: 'User';
-                /**
-                 * Type of the user
-                 * - `individual` is an individual user.
-                 * - `organization` is an organization / business entity.
-                 * - `other` is an other type of entity.
-                 */
-                type: 'individual' | 'organization' | 'other';
-                /**
-                 * Public identifier of the user for the provider. Usually a shareable tag visible in urls and profiles.
-                 */
-                public_identifier?: string;
-                /**
-                 * Display name of the user as exposed by the provider.
-                 */
-                display_name: string;
-                /**
-                 * First name of the user.
-                 */
-                first_name?: string;
-                /**
-                 * Last name of the user.
-                 */
-                last_name?: string;
-                /**
-                 * Public url to the profile of the user.
-                 */
-                profile_url?: string;
-                /**
-                 * Public url to the profile picture of the user.
-                 */
-                public_picture_url?: string;
-                /**
-                 * Private url to download the profile picture of the user. This url require authentication.
-                 */
-                private_picture_download_url?: string;
-                /**
-                 * Description of the user.
-                 */
-                description?: string;
-                /**
-                 * Object containing provider-specific user profile data.
-                 */
-                specifics?: {
-                    /**
-                     * Name saved by the connected account owner in their WhatsApp address book.
-                     */
-                    contact_name: string;
-                } | {
-                    /**
-                     * Messaging identifier of the user. Messages sent by this user carry it as their sender_id.
-                     */
-                    messaging_identifier: string;
-                } | {
-                    /**
-                     * The geographical location of the user.
-                     */
-                    location?: string;
-                    /**
-                     * Network distance to a User.
-                     * `SELF`: Yourself.
-                     * `FIRST_DEGREE`: 1st degree connection.
-                     * `SECOND_DEGREE`: 2nd degree connection (connection of a 1st degree).
-                     * `THIRD_DEGREE`: 3rd degree connection (connection of a 2nd degree).
-                     * `OUT_OF_NETWORK`: Unreachable user.'
-                     */
-                    network_distance?: 'SELF' | 'FIRST_DEGREE' | 'SECOND_DEGREE' | 'THIRD_DEGREE' | 'OUT_OF_NETWORK';
-                    /**
-                     * The user's industry.
-                     */
-                    industry?: string;
-                    /**
-                     * Whether the current user follows the user.
-                     */
-                    is_following?: boolean;
-                    /**
-                     * The number of followers of the user.
-                     */
-                    followers_count?: number;
-                    /**
-                     * The number of relations of the user.
-                     */
-                    relations_count?: number;
-                    /**
-                     * The number of relations that you share with the user.
-                     */
-                    shared_relations_count?: number;
-                    /**
-                     * The URL of the website provided by the user.
-                     */
-                    website_url?: string;
-                    /**
-                     * The URL of the portfolio provided by the user.
-                     */
-                    portfolio_url?: string;
-                    /**
-                     * The LinkedIn internal URL of the user's services page.
-                     */
-                    services_page_url?: string;
-                    /**
-                     * Whether the User has a premium account.
-                     */
-                    is_premium?: boolean;
-                    /**
-                     * Whether the User has a verified account.
-                     */
-                    is_verified?: boolean;
-                };
-            };
-            /**
-             * The user who reposted the post if `is_repost` is `true`.
-             */
-            reposted_by?: {
-                /**
-                 * Unique identifier of the user for the provider. Usually an internal identifier used by the API only.
-                 */
-                id: string;
-                object: 'User';
-                /**
-                 * Type of the user
-                 * - `individual` is an individual user.
-                 * - `organization` is an organization / business entity.
-                 * - `other` is an other type of entity.
-                 */
-                type: 'individual' | 'organization' | 'other';
-                /**
-                 * Public identifier of the user for the provider. Usually a shareable tag visible in urls and profiles.
-                 */
-                public_identifier?: string;
-                /**
-                 * Display name of the user as exposed by the provider.
-                 */
-                display_name: string;
-                /**
-                 * First name of the user.
-                 */
-                first_name?: string;
-                /**
-                 * Last name of the user.
-                 */
-                last_name?: string;
-                /**
-                 * Public url to the profile of the user.
-                 */
-                profile_url?: string;
-                /**
-                 * Public url to the profile picture of the user.
-                 */
-                public_picture_url?: string;
-                /**
-                 * Private url to download the profile picture of the user. This url require authentication.
-                 */
-                private_picture_download_url?: string;
-                /**
-                 * Description of the user.
-                 */
-                description?: string;
-                /**
-                 * Object containing provider-specific user profile data.
-                 */
-                specifics?: {
-                    /**
-                     * Name saved by the connected account owner in their WhatsApp address book.
-                     */
-                    contact_name: string;
-                } | {
-                    /**
-                     * Messaging identifier of the user. Messages sent by this user carry it as their sender_id.
-                     */
-                    messaging_identifier: string;
-                } | {
-                    /**
-                     * The geographical location of the user.
-                     */
-                    location?: string;
-                    /**
-                     * Network distance to a User.
-                     * `SELF`: Yourself.
-                     * `FIRST_DEGREE`: 1st degree connection.
-                     * `SECOND_DEGREE`: 2nd degree connection (connection of a 1st degree).
-                     * `THIRD_DEGREE`: 3rd degree connection (connection of a 2nd degree).
-                     * `OUT_OF_NETWORK`: Unreachable user.'
-                     */
-                    network_distance?: 'SELF' | 'FIRST_DEGREE' | 'SECOND_DEGREE' | 'THIRD_DEGREE' | 'OUT_OF_NETWORK';
-                    /**
-                     * The user's industry.
-                     */
-                    industry?: string;
-                    /**
-                     * Whether the current user follows the user.
-                     */
-                    is_following?: boolean;
-                    /**
-                     * The number of followers of the user.
-                     */
-                    followers_count?: number;
-                    /**
-                     * The number of relations of the user.
-                     */
-                    relations_count?: number;
-                    /**
-                     * The number of relations that you share with the user.
-                     */
-                    shared_relations_count?: number;
-                    /**
-                     * The URL of the website provided by the user.
-                     */
-                    website_url?: string;
-                    /**
-                     * The URL of the portfolio provided by the user.
-                     */
-                    portfolio_url?: string;
-                    /**
-                     * The LinkedIn internal URL of the user's services page.
-                     */
-                    services_page_url?: string;
-                    /**
-                     * Whether the User has a premium account.
-                     */
-                    is_premium?: boolean;
-                    /**
-                     * Whether the User has a verified account.
-                     */
-                    is_verified?: boolean;
-                };
-            };
-            /**
-             * The post that is quoted in this post.
-             */
-            quoted_post?: {
-                object: 'Post';
-                /**
-                 * The ID of the post for the provider.
-                 */
-                id: string;
-                /**
-                 * The URL to share the post.
-                 */
-                share_url: string;
-                /**
-                 * The creation date of the post. Uses ISO 8601 UTC datetime (YYYY-MM-DDTHH:MM:SS.sssZ).
-                 */
-                created_at: string;
-                /**
-                 * The title of the post.
-                 */
-                title?: string;
-                /**
-                 * The text content of the post.
-                 */
-                text: string;
-                /**
-                 * If the account owner has reacted to this post, the value of the reaction (emoji unicode or reaction type), `true` if no details on the reaction, else `false`.
-                 */
-                user_reacted: boolean | string;
-                /**
-                 * The permissions for the account owner on the post.
-                 */
-                permissions: {
-                    /**
-                     * Whether the account owner can share the post.
-                     */
-                    can_share: boolean;
-                    /**
-                     * Whether the account owner can react to the post.
-                     */
-                    can_react: boolean;
-                    /**
-                     * Whether the account owner can comment on the post.
-                     */
-                    can_post_comments: boolean;
-                };
-                /**
-                 * The counter of reactions to the post. `null` if counter is hidden.
-                 */
-                reactions_counter: Array<{
-                    /**
-                     * Value of the reaction. Usually an emoji unicode.
-                     */
-                    reaction: string;
-                    /**
-                     * The total count of this reaction.
-                     */
-                    count: number;
-                }> | null;
-                /**
-                 * The number of comments to the post. `null` if counter is hidden.
-                 */
-                comments_counter: number | null;
-                /**
-                 * The number of reposts of the post. `null` if counter is hidden.
-                 */
-                reposts_counter: number | null;
-                /**
-                 * Data about the poll if the post is a poll.
-                 */
-                poll?: {
-                    /**
-                     * The ID of the poll.
-                     */
-                    id: string;
-                    /**
-                     * The total number of votes for the poll.
-                     */
-                    total_votes_count: number;
-                    /**
-                     * The question of the poll.
-                     */
-                    question: string;
-                    /**
-                     * Whether the poll is open. If the poll is closed, the user can only see the results.
-                     */
-                    is_open: boolean;
-                    options: Array<{
-                        /**
-                         * The ID of the option.
-                         */
-                        id: string;
-                        /**
-                         * The displayed text of the option.
-                         */
-                        text: string;
-                        /**
-                         * Whether the option is the winning option.
-                         */
-                        win: boolean;
-                        /**
-                         * The number of votes for this option.
-                         */
-                        votes_count: number;
-                    }>;
-                };
-                /**
-                 * Data about the event if the post is an event.
-                 */
-                event?: {
-                    /**
-                     * The ID of the event.
-                     */
-                    id: string;
-                    /**
-                     * The name of the event.
-                     */
-                    name: string;
-                    /**
-                     * The link to the event.
-                     */
-                    url?: string;
-                    /**
-                     * Whether the event is an online event.
-                     */
-                    online: boolean;
-                    /**
-                     * The location of the event.
-                     */
-                    location?: string;
-                    /**
-                     * The description of the event.
-                     */
-                    description?: string;
-                    /**
-                     * Public url to the picture of the event.
-                     */
-                    public_picture_url?: string;
-                    /**
-                     * The date when the event will start. Uses ISO 8601 UTC datetime (YYYY-MM-DDTHH:MM:SS.sssZ).
-                     */
-                    starts_on?: string;
-                    /**
-                     * The date when the event will end. Uses ISO 8601 UTC datetime (YYYY-MM-DDTHH:MM:SS.sssZ).
-                     */
-                    ends_on?: string;
-                };
-                /**
-                 * List of post attachments.
-                 */
-                attachments: Array<{
-                    object: 'Attachment';
-                    /**
-                     * The unique identifier of the attachment.
-                     */
-                    id: string;
-                    /**
-                     * The size of the attachment in bytes.
-                     */
-                    file_size?: number;
-                    /**
-                     * Is the attachment inline in the content.
-                     */
-                    is_inline: boolean;
-                    /**
-                     * Reserved for email attachments. The Content-ID (CID) used to reference the attachment inline in the email HTML body via `cid:`. Provided without the surrounding angle brackets.
-                     */
-                    content_id?: string;
-                    /**
-                     * The attachment is not available for download because it was removed from provider servers.
-                     */
-                    is_unavailable?: boolean;
-                    /**
-                     * The MIME type of the attachment.
-                     */
-                    mimetype: string;
-                    /**
-                     * The URL to download the attachment.
-                     */
-                    url: string;
-                    /**
-                     * The URL expiration timestamp. Uses ISO 8601 UTC datetime (YYYY-MM-DDTHH:MM:SS.sssZ).
-                     */
-                    url_expires_at?: string;
-                    /**
-                     * The file content encoded as base64, when available directly without an additional download.
-                     */
-                    content?: string;
-                    type: 'audio';
-                    /**
-                     * The duration of the audio in seconds.
-                     */
-                    duration?: number;
-                    /**
-                     * The audio is a voice note (should be displayed differently)
-                     */
-                    voice_note: boolean;
-                    /**
-                     * The waveform of the voice note, as a list of amplitude values between 0 and 100.
-                     */
-                    waveform?: Array<number>;
-                } | {
-                    object: 'Attachment';
-                    /**
-                     * The unique identifier of the attachment.
-                     */
-                    id: string;
-                    /**
-                     * The size of the attachment in bytes.
-                     */
-                    file_size?: number;
-                    /**
-                     * Is the attachment inline in the content.
-                     */
-                    is_inline: boolean;
-                    /**
-                     * Reserved for email attachments. The Content-ID (CID) used to reference the attachment inline in the email HTML body via `cid:`. Provided without the surrounding angle brackets.
-                     */
-                    content_id?: string;
-                    /**
-                     * The attachment is not available for download because it was removed from provider servers.
-                     */
-                    is_unavailable?: boolean;
-                    /**
-                     * The MIME type of the attachment.
-                     */
-                    mimetype: string;
-                    /**
-                     * The URL to download the attachment.
-                     */
-                    url: string;
-                    /**
-                     * The URL expiration timestamp. Uses ISO 8601 UTC datetime (YYYY-MM-DDTHH:MM:SS.sssZ).
-                     */
-                    url_expires_at?: string;
-                    /**
-                     * The file content encoded as base64, when available directly without an additional download.
-                     */
-                    content?: string;
-                    type: 'img';
-                    /**
-                     * The size of the image in pixels.
-                     */
-                    size?: {
-                        height: number;
-                        width: number;
-                    };
-                    /**
-                     * The image is a sticker (should be displayed differently)
-                     */
-                    sticker: boolean;
-                } | {
-                    object: 'Attachment';
-                    /**
-                     * The unique identifier of the attachment.
-                     */
-                    id: string;
-                    /**
-                     * The size of the attachment in bytes.
-                     */
-                    file_size?: number;
-                    /**
-                     * Is the attachment inline in the content.
-                     */
-                    is_inline: boolean;
-                    /**
-                     * Reserved for email attachments. The Content-ID (CID) used to reference the attachment inline in the email HTML body via `cid:`. Provided without the surrounding angle brackets.
-                     */
-                    content_id?: string;
-                    /**
-                     * The attachment is not available for download because it was removed from provider servers.
-                     */
-                    is_unavailable?: boolean;
-                    /**
-                     * The MIME type of the attachment.
-                     */
-                    mimetype: string;
-                    /**
-                     * The URL to download the attachment.
-                     */
-                    url: string;
-                    /**
-                     * The URL expiration timestamp. Uses ISO 8601 UTC datetime (YYYY-MM-DDTHH:MM:SS.sssZ).
-                     */
-                    url_expires_at?: string;
-                    /**
-                     * The file content encoded as base64, when available directly without an additional download.
-                     */
-                    content?: string;
-                    type: 'video';
-                    /**
-                     * The duration of the video in seconds.
-                     */
-                    duration?: number;
-                    /**
-                     * The size of the video in pixels.
-                     */
-                    size: {
-                        height: number;
-                        width: number;
-                    };
-                    /**
-                     * The video is a GIF (should be displayed differently)
-                     */
-                    gif: boolean;
-                } | {
-                    object: 'Attachment';
-                    /**
-                     * The unique identifier of the attachment.
-                     */
-                    id: string;
-                    /**
-                     * The size of the attachment in bytes.
-                     */
-                    file_size?: number;
-                    /**
-                     * Is the attachment inline in the content.
-                     */
-                    is_inline: boolean;
-                    /**
-                     * Reserved for email attachments. The Content-ID (CID) used to reference the attachment inline in the email HTML body via `cid:`. Provided without the surrounding angle brackets.
-                     */
-                    content_id?: string;
-                    /**
-                     * The attachment is not available for download because it was removed from provider servers.
-                     */
-                    is_unavailable?: boolean;
-                    /**
-                     * The MIME type of the attachment.
-                     */
-                    mimetype: string;
-                    /**
-                     * The URL to download the attachment.
-                     */
-                    url: string;
-                    /**
-                     * The URL expiration timestamp. Uses ISO 8601 UTC datetime (YYYY-MM-DDTHH:MM:SS.sssZ).
-                     */
-                    url_expires_at?: string;
-                    /**
-                     * The file content encoded as base64, when available directly without an additional download.
-                     */
-                    content?: string;
-                    type: 'file';
-                    /**
-                     * The name of the file, including the extension.
-                     */
-                    filename: string;
-                } | {
-                    object: 'Attachment';
-                    /**
-                     * The unique identifier of the attachment.
-                     */
-                    id: string;
-                    /**
-                     * The size of the attachment in bytes.
-                     */
-                    file_size?: number;
-                    /**
-                     * Is the attachment inline in the content.
-                     */
-                    is_inline: boolean;
-                    /**
-                     * Reserved for email attachments. The Content-ID (CID) used to reference the attachment inline in the email HTML body via `cid:`. Provided without the surrounding angle brackets.
-                     */
-                    content_id?: string;
-                    /**
-                     * The attachment is not available for download because it was removed from provider servers.
-                     */
-                    is_unavailable?: boolean;
-                    /**
-                     * The MIME type of the attachment.
-                     */
-                    mimetype: string;
-                    /**
-                     * The URL of the shared content.
-                     */
-                    url: string;
-                    /**
-                     * The URL expiration timestamp. Uses ISO 8601 UTC datetime (YYYY-MM-DDTHH:MM:SS.sssZ).
-                     */
-                    url_expires_at?: string;
-                    /**
-                     * The file content encoded as base64, when available directly without an additional download.
-                     */
-                    content?: string;
-                    type: 'shared_content';
-                    /**
-                     * The type of content being shared.
-                     */
-                    media_type: 'post' | 'story' | 'url' | 'reel' | 'job_posting';
-                    /**
-                     * The author of the shared content, if applicable.
-                     */
-                    author?: string;
-                    /**
-                     * A brief description of the shared content.
-                     */
-                    description?: string;
-                } | {
-                    object: 'Attachment';
-                    /**
-                     * The unique identifier of the attachment.
-                     */
-                    id: string;
-                    /**
-                     * The size of the attachment in bytes.
-                     */
-                    file_size?: number;
-                    /**
-                     * Is the attachment inline in the content.
-                     */
-                    is_inline: boolean;
-                    /**
-                     * Reserved for email attachments. The Content-ID (CID) used to reference the attachment inline in the email HTML body via `cid:`. Provided without the surrounding angle brackets.
-                     */
-                    content_id?: string;
-                    /**
-                     * The attachment is not available for download because it was removed from provider servers.
-                     */
-                    is_unavailable?: boolean;
-                    /**
-                     * The MIME type of the attachment.
-                     */
-                    mimetype: string;
-                    /**
-                     * The URL to download the attachment.
-                     */
-                    url: string;
-                    /**
-                     * The URL expiration timestamp. Uses ISO 8601 UTC datetime (YYYY-MM-DDTHH:MM:SS.sssZ).
-                     */
-                    url_expires_at?: string;
-                    /**
-                     * The file content encoded as base64, when available directly without an additional download.
-                     */
-                    content?: string;
-                    type: 'contact_card';
-                    /**
-                     * The name of the shared contact.
-                     */
-                    display_name?: string;
-                    /**
-                     * The organization of the shared contact.
-                     */
-                    organization?: string;
-                    /**
-                     * The phone numbers of the shared contact.
-                     */
-                    phones: Array<{
-                        /**
-                         * The phone number of the shared contact.
-                         */
-                        number: string;
-                        /**
-                         * The label of the phone number, as set by the contact owner (CELL, WORK, ...).
-                         */
-                        type?: string;
-                    }>;
-                    /**
-                     * The email addresses of the shared contact.
-                     */
-                    emails: Array<{
-                        /**
-                         * The email address of the shared contact.
-                         */
-                        address: string;
-                        /**
-                         * The label of the email address, as set by the contact owner (HOME, WORK, ...).
-                         */
-                        type?: string;
-                    }>;
-                }>;
-                /**
-                 * Analytics data of the post. Metrics not provided by the provider are omitted.
-                 */
-                analytics?: {
-                    /**
-                     * The number of impressions of the post.
-                     */
-                    impressions_counter?: number;
-                    /**
-                     * The number of engagements of the post.
-                     */
-                    engagements_counter?: number;
-                    /**
-                     * The engagement rate of the post.
-                     */
-                    engagement_rate?: number;
-                    /**
-                     * The number of clicks of the post.
-                     */
-                    clicks_counter?: number;
-                    /**
-                     * The clickthrough rate of the post.
-                     */
-                    clickthrough_rate?: number;
-                    /**
-                     * The number of page viewers from this post.
-                     */
-                    page_viewers_from_this_post_counter?: number;
-                    /**
-                     * The number of followers gained from this post.
-                     */
-                    followers_gained_from_this_post_counter?: number;
-                    /**
-                     * The number of users reached from this post.
-                     */
-                    users_reached_counter?: number;
-                };
-                /**
-                 * The author of the post.
-                 */
-                author: {
-                    /**
-                     * Unique identifier of the user for the provider. Usually an internal identifier used by the API only.
-                     */
-                    id: string;
-                    object: 'User';
-                    /**
-                     * Type of the user
-                     * - `individual` is an individual user.
-                     * - `organization` is an organization / business entity.
-                     * - `other` is an other type of entity.
-                     */
-                    type: 'individual' | 'organization' | 'other';
-                    /**
-                     * Public identifier of the user for the provider. Usually a shareable tag visible in urls and profiles.
-                     */
-                    public_identifier?: string;
-                    /**
-                     * Display name of the user as exposed by the provider.
-                     */
-                    display_name: string;
-                    /**
-                     * First name of the user.
-                     */
-                    first_name?: string;
-                    /**
-                     * Last name of the user.
-                     */
-                    last_name?: string;
-                    /**
-                     * Public url to the profile of the user.
-                     */
-                    profile_url?: string;
-                    /**
-                     * Public url to the profile picture of the user.
-                     */
-                    public_picture_url?: string;
-                    /**
-                     * Private url to download the profile picture of the user. This url require authentication.
-                     */
-                    private_picture_download_url?: string;
-                    /**
-                     * Description of the user.
-                     */
-                    description?: string;
-                    /**
-                     * Object containing provider-specific user profile data.
-                     */
-                    specifics?: {
-                        /**
-                         * Name saved by the connected account owner in their WhatsApp address book.
-                         */
-                        contact_name: string;
-                    } | {
-                        /**
-                         * Messaging identifier of the user. Messages sent by this user carry it as their sender_id.
-                         */
-                        messaging_identifier: string;
-                    } | {
-                        /**
-                         * The geographical location of the user.
-                         */
-                        location?: string;
-                        /**
-                         * Network distance to a User.
-                         * `SELF`: Yourself.
-                         * `FIRST_DEGREE`: 1st degree connection.
-                         * `SECOND_DEGREE`: 2nd degree connection (connection of a 1st degree).
-                         * `THIRD_DEGREE`: 3rd degree connection (connection of a 2nd degree).
-                         * `OUT_OF_NETWORK`: Unreachable user.'
-                         */
-                        network_distance?: 'SELF' | 'FIRST_DEGREE' | 'SECOND_DEGREE' | 'THIRD_DEGREE' | 'OUT_OF_NETWORK';
-                        /**
-                         * The user's industry.
-                         */
-                        industry?: string;
-                        /**
-                         * Whether the current user follows the user.
-                         */
-                        is_following?: boolean;
-                        /**
-                         * The number of followers of the user.
-                         */
-                        followers_count?: number;
-                        /**
-                         * The number of relations of the user.
-                         */
-                        relations_count?: number;
-                        /**
-                         * The number of relations that you share with the user.
-                         */
-                        shared_relations_count?: number;
-                        /**
-                         * The URL of the website provided by the user.
-                         */
-                        website_url?: string;
-                        /**
-                         * The URL of the portfolio provided by the user.
-                         */
-                        portfolio_url?: string;
-                        /**
-                         * The LinkedIn internal URL of the user's services page.
-                         */
-                        services_page_url?: string;
-                        /**
-                         * Whether the User has a premium account.
-                         */
-                        is_premium?: boolean;
-                        /**
-                         * Whether the User has a verified account.
-                         */
-                        is_verified?: boolean;
-                    };
-                };
-                /**
-                 * Object containing provider-specific post data.
-                 */
-                specifics?: {
-                    mentions?: Array<{
-                        /**
-                         * Public URL targeted by the mention.
-                         */
-                        url: string;
-                        /**
-                         * Start index of the mention in the post text.
-                         */
-                        start: number;
-                        /**
-                         * Length of the mention in the post text.
-                         */
-                        length: number;
-                    }>;
-                    /**
-                     * A job posting that can be included as an insert in the post.
-                     */
-                    job_posting?: {
-                        /**
-                         * Unique identifier of the job posting.
-                         */
-                        id: string | null;
-                        /**
-                         * Title of the job posting.
-                         */
-                        title: string;
-                        /**
-                         * Location of the job posting.
-                         */
-                        location: string;
-                        /**
-                         * The company that published the job posting.
-                         */
-                        company: {
-                            /**
-                             * Unique identifier of the company.
-                             */
-                            id: string | null;
-                            /**
-                             * Name of the company.
-                             */
-                            name: string | null;
-                            /**
-                             * Public url to the profile picture of the company.
-                             */
-                            picture_url?: string;
-                        };
-                    };
-                    /**
-                     * An article that can be included as an insert in the post.
-                     */
-                    article?: {
-                        /**
-                         * Unique identifier of the article.
-                         */
-                        id: string | null;
-                        /**
-                         * Title of the article.
-                         */
-                        title: string;
-                        /**
-                         * Author of the article.
-                         */
-                        author?: string;
-                        /**
-                         * Public url to the article.
-                         */
-                        url?: string;
-                        /**
-                         * The publication date of the article. Uses ISO 8601 UTC datetime (YYYY-MM-DDTHH:MM:SS.sssZ).
-                         */
-                        published_at?: string;
-                        /**
-                         * A short excerpt of the article content.
-                         */
-                        excerpt?: string;
-                        /**
-                         * Public url to the cover picture of the article.
-                         */
-                        picture_url?: string;
-                    };
-                };
-            };
-            /**
-             * Object containing provider-specific post data.
-             */
-            specifics?: {
-                mentions?: Array<{
-                    /**
-                     * Public URL targeted by the mention.
-                     */
-                    url: string;
-                    /**
-                     * Start index of the mention in the post text.
-                     */
-                    start: number;
-                    /**
-                     * Length of the mention in the post text.
-                     */
-                    length: number;
-                }>;
-                /**
-                 * A job posting that can be included as an insert in the post.
-                 */
-                job_posting?: {
-                    /**
-                     * Unique identifier of the job posting.
-                     */
-                    id: string | null;
-                    /**
-                     * Title of the job posting.
-                     */
-                    title: string;
-                    /**
-                     * Location of the job posting.
-                     */
-                    location: string;
-                    /**
-                     * The company that published the job posting.
-                     */
-                    company: {
-                        /**
-                         * Unique identifier of the company.
-                         */
-                        id: string | null;
-                        /**
-                         * Name of the company.
-                         */
-                        name: string | null;
-                        /**
-                         * Public url to the profile picture of the company.
-                         */
-                        picture_url?: string;
-                    };
-                };
-                /**
-                 * An article that can be included as an insert in the post.
-                 */
-                article?: {
-                    /**
-                     * Unique identifier of the article.
-                     */
-                    id: string | null;
-                    /**
-                     * Title of the article.
-                     */
-                    title: string;
-                    /**
-                     * Author of the article.
-                     */
-                    author?: string;
-                    /**
-                     * Public url to the article.
-                     */
-                    url?: string;
-                    /**
-                     * The publication date of the article. Uses ISO 8601 UTC datetime (YYYY-MM-DDTHH:MM:SS.sssZ).
-                     */
-                    published_at?: string;
-                    /**
-                     * A short excerpt of the article content.
-                     */
-                    excerpt?: string;
-                    /**
-                     * Public url to the cover picture of the article.
-                     */
-                    picture_url?: string;
-                };
-            };
-        }>;
-        /**
-         * Total number of results if supported by the provider.
-         */
-        total_count?: number;
-        /**
-         * Cursor to get the next page of results if supported. Else use `offset`.
-         */
-        next_cursor?: string;
-    };
-};
-
-export type PerformPostsSearchResponse = PerformPostsSearchResponses[keyof PerformPostsSearchResponses];
-
-export type GetSearchParametersData = {
-    body?: never;
-    path: {
-        /**
-         * ID of the Account (acc_xxx) to call the method on behalf of.
-         */
-        account_id: string;
-    };
-    query: {
-        /**
-         * The filter to look values up for.
-         * - `location` cities, for the `location` filters of the searches.
-         * - `school` schools, for the `school` filter of the people search.
-         * - `company` companies, for the `company` filter of the people search.
-         * - `event_category` event categories, for the `category` filter of the events search.
-         */
-        type: 'location' | 'school' | 'company' | 'event_category';
-        /**
-         * The name, or part of the name, to look for. Required, except for `event_category`: without it, every category is returned.
-         */
-        keywords?: string;
-        /**
-         * The limit of items to be returned. The maximum allowed value depends on the provider. This is a ceiling, not a guarantee: some providers can return fewer items than requested for a given page.
-         */
-        limit?: number;
-    };
-    url: '/v2/{account_id}/search/parameters';
-};
-
-export type GetSearchParametersResponses = {
-    /**
-     * Search parameters list
-     *
-     * The values found for the filter.
-     */
-    200: {
-        data: Array<{
-            /**
-             * The type of the object: `SearchParameter`.
-             */
-            object: 'SearchParameter';
-            /**
-             * The ID to give to the matching filter of a search.
-             */
-            id: string;
-            /**
-             * The display name of the search parameter.
-             */
-            name: string;
-            /**
-             * The URL of the picture of the search parameter.
-             */
-            picture_url?: string;
-        }>;
-        /**
-         * Total number of results if supported by the provider.
-         */
-        total_count?: number;
-        /**
-         * Cursor to get the next page of results if supported. Else use `offset`.
-         */
-        next_cursor?: string;
-    };
-};
-
-export type GetSearchParametersResponse = GetSearchParametersResponses[keyof GetSearchParametersResponses];
-
 export type GetCalendarsListData = {
     body?: never;
     path: {
@@ -53692,6 +58282,1583 @@ export type RestoreCalendarEventResponses = {
 };
 
 export type RestoreCalendarEventResponse = RestoreCalendarEventResponses[keyof RestoreCalendarEventResponses];
+
+export type PerformPeopleSearchData = {
+    /**
+     * The criteria of the search.
+     */
+    body: {
+        /**
+         * The keywords to search people for.
+         */
+        keywords: string;
+        /**
+         * A degree of connection.
+         */
+        network_distance?: 1 | 2 | 3;
+        /**
+         * Only return the relations of this user, given by their ID.
+         */
+        connections_of?: string;
+        /**
+         * Only return the people living in one of these cities. Use the IDs of `location` search parameters.
+         */
+        location?: Array<string>;
+        /**
+         * Only return the people who went to one of these schools. Use the IDs of `school` search parameters.
+         */
+        school?: Array<string>;
+        /**
+         * Only return the people who work or worked at one of these companies. Use the IDs of `company` search parameters.
+         */
+        company?: Array<string>;
+    };
+    path: {
+        /**
+         * ID of the Account (acc_xxx) to call the method on behalf of.
+         */
+        account_id: string;
+    };
+    query?: {
+        /**
+         * A cursor used for pagination. Use `next_cursor` given by the previous page of the list.
+         */
+        cursor?: string;
+        /**
+         * The limit of items to be returned. The maximum allowed value depends on the provider. This is a ceiling, not a guarantee: some providers can return fewer items than requested for a given page.
+         */
+        limit?: number;
+    };
+    url: '/v2/{account_id}/facebook/search/people';
+};
+
+export type PerformPeopleSearchResponses = {
+    /**
+     * People search results
+     *
+     * The people found, as users.
+     */
+    200: {
+        data: Array<{
+            /**
+             * Unique identifier of the user for the provider. Usually an internal identifier used by the API only.
+             */
+            id: string;
+            object: 'User';
+            /**
+             * Type of the user
+             * - `individual` is an individual user.
+             * - `organization` is an organization / business entity.
+             * - `other` is an other type of entity.
+             */
+            type: 'individual' | 'organization' | 'other';
+            /**
+             * Public identifier of the user for the provider. Usually a shareable tag visible in urls and profiles.
+             */
+            public_identifier?: string;
+            /**
+             * Display name of the user as exposed by the provider.
+             */
+            display_name: string;
+            /**
+             * First name of the user.
+             */
+            first_name?: string;
+            /**
+             * Last name of the user.
+             */
+            last_name?: string;
+            /**
+             * Public url to the profile of the user.
+             */
+            profile_url?: string;
+            /**
+             * Public url to the profile picture of the user.
+             */
+            public_picture_url?: string;
+            /**
+             * Private url to download the profile picture of the user. This url require authentication.
+             */
+            private_picture_download_url?: string;
+            /**
+             * Description of the user.
+             */
+            description?: string;
+            /**
+             * Provider-specific user data.
+             */
+            specifics?: unknown;
+        }>;
+        /**
+         * Total number of results if supported by the provider.
+         */
+        total_count?: number;
+        /**
+         * Cursor to get the next page of results if supported. Else use `offset`.
+         */
+        next_cursor?: string;
+    };
+};
+
+export type PerformPeopleSearchResponse = PerformPeopleSearchResponses[keyof PerformPeopleSearchResponses];
+
+export type PerformPagesSearchData = {
+    /**
+     * The criteria of the search.
+     */
+    body: {
+        /**
+         * The keywords to search pages for.
+         */
+        keywords: string;
+        /**
+         * Only return the pages located in one of these cities. Use the IDs of `location` search parameters.
+         */
+        location?: Array<string>;
+    };
+    path: {
+        /**
+         * ID of the Account (acc_xxx) to call the method on behalf of.
+         */
+        account_id: string;
+    };
+    query?: {
+        /**
+         * A cursor used for pagination. Use `next_cursor` given by the previous page of the list.
+         */
+        cursor?: string;
+        /**
+         * The limit of items to be returned. The maximum allowed value depends on the provider. This is a ceiling, not a guarantee: some providers can return fewer items than requested for a given page.
+         */
+        limit?: number;
+    };
+    url: '/v2/{account_id}/facebook/search/pages';
+};
+
+export type PerformPagesSearchResponses = {
+    /**
+     * Pages search results
+     *
+     * The pages found, as users of type `organization`.
+     */
+    200: {
+        data: Array<{
+            /**
+             * Unique identifier of the user for the provider. Usually an internal identifier used by the API only.
+             */
+            id: string;
+            object: 'User';
+            /**
+             * Type of the user
+             * - `individual` is an individual user.
+             * - `organization` is an organization / business entity.
+             * - `other` is an other type of entity.
+             */
+            type: 'individual' | 'organization' | 'other';
+            /**
+             * Public identifier of the user for the provider. Usually a shareable tag visible in urls and profiles.
+             */
+            public_identifier?: string;
+            /**
+             * Display name of the user as exposed by the provider.
+             */
+            display_name: string;
+            /**
+             * First name of the user.
+             */
+            first_name?: string;
+            /**
+             * Last name of the user.
+             */
+            last_name?: string;
+            /**
+             * Public url to the profile of the user.
+             */
+            profile_url?: string;
+            /**
+             * Public url to the profile picture of the user.
+             */
+            public_picture_url?: string;
+            /**
+             * Private url to download the profile picture of the user. This url require authentication.
+             */
+            private_picture_download_url?: string;
+            /**
+             * Description of the user.
+             */
+            description?: string;
+            /**
+             * Provider-specific user data.
+             */
+            specifics?: unknown;
+        }>;
+        /**
+         * Total number of results if supported by the provider.
+         */
+        total_count?: number;
+        /**
+         * Cursor to get the next page of results if supported. Else use `offset`.
+         */
+        next_cursor?: string;
+    };
+};
+
+export type PerformPagesSearchResponse = PerformPagesSearchResponses[keyof PerformPagesSearchResponses];
+
+export type PerformPostsSearchData = {
+    /**
+     * The criteria of the search.
+     */
+    body: {
+        /**
+         * The keywords to search posts for.
+         */
+        keywords: string;
+        /**
+         * The order of the posts.
+         * - `most_relevant` the most relevant first.
+         * - `most_recent` the most recent first.
+         */
+        sort_by?: 'most_relevant' | 'most_recent';
+        /**
+         * Only return the posts the account owner has already seen.
+         */
+        seen?: boolean;
+        /**
+         * Only return the posts published on or after this day. Must use a supported date format. See [supported date formats](https://developer.unipile.com/v2.0/reference/api-usage#dates).
+         */
+        start_date?: string;
+        /**
+         * Only return the posts published on or before this day. Must use a supported date format. See [supported date formats](https://developer.unipile.com/v2.0/reference/api-usage#dates).
+         */
+        end_date?: string;
+        /**
+         * Only return the posts of these authors, if supported by the provider.
+         */
+        posted_by?: {
+            /**
+             * The posts of the account owner.
+             */
+            me?: boolean;
+            /**
+             * The posts of these users, given by their IDs.
+             */
+            member?: Array<string>;
+            /**
+             * The posts of these pages (companies, brands, public figures...), given by their IDs.
+             */
+            company?: Array<string>;
+            /**
+             * The posts published in these groups, given by their IDs.
+             */
+            group?: Array<string>;
+            /**
+             * The posts of the groups and pages of the account owner.
+             */
+            my_groups_and_pages?: boolean;
+            /**
+             * Public posts.
+             */
+            public?: boolean;
+        };
+        /**
+         * Only return the posts tagged in one of these cities. Use the IDs of `location` search parameters.
+         */
+        location?: Array<string>;
+    };
+    path: {
+        /**
+         * ID of the Account (acc_xxx) to call the method on behalf of.
+         */
+        account_id: string;
+    };
+    query?: {
+        /**
+         * A cursor used for pagination. Use `next_cursor` given by the previous page of the list.
+         */
+        cursor?: string;
+        /**
+         * The limit of items to be returned. The maximum allowed value depends on the provider. This is a ceiling, not a guarantee: some providers can return fewer items than requested for a given page.
+         */
+        limit?: number;
+    };
+    url: '/v2/{account_id}/facebook/search/posts';
+};
+
+export type PerformPostsSearchResponses = {
+    /**
+     * Default Response
+     */
+    200: {
+        data: Array<{
+            object: 'Post';
+            /**
+             * The ID of the post for the provider.
+             */
+            id: string;
+            /**
+             * The URL to share the post.
+             */
+            share_url: string;
+            /**
+             * The creation date of the post. Uses ISO 8601 UTC datetime (YYYY-MM-DDTHH:MM:SS.sssZ).
+             */
+            created_at: string;
+            /**
+             * The title of the post.
+             */
+            title?: string;
+            /**
+             * The text content of the post.
+             */
+            text: string;
+            /**
+             * The author of the post.
+             */
+            author: {
+                /**
+                 * Unique identifier of the user for the provider. Usually an internal identifier used by the API only.
+                 */
+                id: string;
+                object: 'User';
+                /**
+                 * Type of the user
+                 * - `individual` is an individual user.
+                 * - `organization` is an organization / business entity.
+                 * - `other` is an other type of entity.
+                 */
+                type: 'individual' | 'organization' | 'other';
+                /**
+                 * Public identifier of the user for the provider. Usually a shareable tag visible in urls and profiles.
+                 */
+                public_identifier?: string;
+                /**
+                 * Display name of the user as exposed by the provider.
+                 */
+                display_name: string;
+                /**
+                 * First name of the user.
+                 */
+                first_name?: string;
+                /**
+                 * Last name of the user.
+                 */
+                last_name?: string;
+                /**
+                 * Public url to the profile of the user.
+                 */
+                profile_url?: string;
+                /**
+                 * Public url to the profile picture of the user.
+                 */
+                public_picture_url?: string;
+                /**
+                 * Private url to download the profile picture of the user. This url require authentication.
+                 */
+                private_picture_download_url?: string;
+                /**
+                 * Description of the user.
+                 */
+                description?: string;
+                /**
+                 * Provider-specific user data.
+                 */
+                specifics?: unknown;
+            };
+            /**
+             * If the account owner has reacted to this post, the value of the reaction (emoji unicode or reaction type), `true` if no details on the reaction, else `false`.
+             */
+            user_reacted: boolean | string;
+            /**
+             * The permissions for the account owner on the post.
+             */
+            permissions: {
+                /**
+                 * Whether the account owner can share the post.
+                 */
+                can_share: boolean;
+                /**
+                 * Whether the account owner can react to the post.
+                 */
+                can_react: boolean;
+                /**
+                 * Whether the account owner can comment on the post.
+                 */
+                can_post_comments: boolean;
+            };
+            /**
+             * The counter of reactions to the post. `null` if counter is hidden.
+             */
+            reactions_counter: Array<{
+                /**
+                 * Value of the reaction. Usually an emoji unicode.
+                 */
+                reaction: string;
+                /**
+                 * The total count of this reaction.
+                 */
+                count: number;
+            }> | null;
+            /**
+             * The number of comments to the post. `null` if counter is hidden.
+             */
+            comments_counter: number | null;
+            /**
+             * The number of reposts of the post. `null` if counter is hidden.
+             */
+            reposts_counter: number | null;
+            /**
+             * Data about the poll if the post is a poll.
+             */
+            poll?: {
+                /**
+                 * The ID of the poll.
+                 */
+                id: string;
+                /**
+                 * The total number of votes for the poll.
+                 */
+                total_votes_count: number;
+                /**
+                 * The question of the poll.
+                 */
+                question: string;
+                /**
+                 * Whether the poll is open. If the poll is closed, the user can only see the results.
+                 */
+                is_open: boolean;
+                options: Array<{
+                    /**
+                     * The ID of the option.
+                     */
+                    id: string;
+                    /**
+                     * The displayed text of the option.
+                     */
+                    text: string;
+                    /**
+                     * Whether the option is the winning option.
+                     */
+                    win: boolean;
+                    /**
+                     * The number of votes for this option.
+                     */
+                    votes_count: number;
+                }>;
+            };
+            /**
+             * Data about the event if the post is an event.
+             */
+            event?: {
+                /**
+                 * The ID of the event.
+                 */
+                id: string;
+                /**
+                 * The name of the event.
+                 */
+                name: string;
+                /**
+                 * The link to the event.
+                 */
+                url?: string;
+                /**
+                 * Whether the event is an online event.
+                 */
+                online: boolean;
+                /**
+                 * The location of the event.
+                 */
+                location?: string;
+                /**
+                 * The description of the event.
+                 */
+                description?: string;
+                /**
+                 * Public url to the picture of the event.
+                 */
+                public_picture_url?: string;
+                /**
+                 * The date when the event will start. Uses ISO 8601 UTC datetime (YYYY-MM-DDTHH:MM:SS.sssZ).
+                 */
+                starts_on?: string;
+                /**
+                 * The date when the event will end. Uses ISO 8601 UTC datetime (YYYY-MM-DDTHH:MM:SS.sssZ).
+                 */
+                ends_on?: string;
+            };
+            /**
+             * List of post attachments.
+             */
+            attachments: Array<{
+                object: 'Attachment';
+                /**
+                 * The unique identifier of the attachment.
+                 */
+                id: string;
+                /**
+                 * The size of the attachment in bytes.
+                 */
+                file_size?: number;
+                /**
+                 * Is the attachment inline in the content.
+                 */
+                is_inline: boolean;
+                /**
+                 * Reserved for email attachments. The Content-ID (CID) used to reference the attachment inline in the email HTML body via `cid:`. Provided without the surrounding angle brackets.
+                 */
+                content_id?: string;
+                /**
+                 * The attachment is not available for download because it was removed from provider servers.
+                 */
+                is_unavailable?: boolean;
+                /**
+                 * The MIME type of the attachment.
+                 */
+                mimetype: string;
+                /**
+                 * The URL to download the attachment.
+                 */
+                url: string;
+                /**
+                 * The URL expiration timestamp. Uses ISO 8601 UTC datetime (YYYY-MM-DDTHH:MM:SS.sssZ).
+                 */
+                url_expires_at?: string;
+                /**
+                 * The file content encoded as base64, when available directly without an additional download.
+                 */
+                content?: string;
+                type: 'audio';
+                /**
+                 * The duration of the audio in seconds.
+                 */
+                duration?: number;
+                /**
+                 * The audio is a voice note (should be displayed differently)
+                 */
+                voice_note: boolean;
+                /**
+                 * The waveform of the voice note, as a list of amplitude values between 0 and 100.
+                 */
+                waveform?: Array<number>;
+            } | {
+                object: 'Attachment';
+                /**
+                 * The unique identifier of the attachment.
+                 */
+                id: string;
+                /**
+                 * The size of the attachment in bytes.
+                 */
+                file_size?: number;
+                /**
+                 * Is the attachment inline in the content.
+                 */
+                is_inline: boolean;
+                /**
+                 * Reserved for email attachments. The Content-ID (CID) used to reference the attachment inline in the email HTML body via `cid:`. Provided without the surrounding angle brackets.
+                 */
+                content_id?: string;
+                /**
+                 * The attachment is not available for download because it was removed from provider servers.
+                 */
+                is_unavailable?: boolean;
+                /**
+                 * The MIME type of the attachment.
+                 */
+                mimetype: string;
+                /**
+                 * The URL to download the attachment.
+                 */
+                url: string;
+                /**
+                 * The URL expiration timestamp. Uses ISO 8601 UTC datetime (YYYY-MM-DDTHH:MM:SS.sssZ).
+                 */
+                url_expires_at?: string;
+                /**
+                 * The file content encoded as base64, when available directly without an additional download.
+                 */
+                content?: string;
+                type: 'img';
+                /**
+                 * The size of the image in pixels.
+                 */
+                size?: {
+                    height: number;
+                    width: number;
+                };
+                /**
+                 * The image is a sticker (should be displayed differently)
+                 */
+                sticker: boolean;
+            } | {
+                object: 'Attachment';
+                /**
+                 * The unique identifier of the attachment.
+                 */
+                id: string;
+                /**
+                 * The size of the attachment in bytes.
+                 */
+                file_size?: number;
+                /**
+                 * Is the attachment inline in the content.
+                 */
+                is_inline: boolean;
+                /**
+                 * Reserved for email attachments. The Content-ID (CID) used to reference the attachment inline in the email HTML body via `cid:`. Provided without the surrounding angle brackets.
+                 */
+                content_id?: string;
+                /**
+                 * The attachment is not available for download because it was removed from provider servers.
+                 */
+                is_unavailable?: boolean;
+                /**
+                 * The MIME type of the attachment.
+                 */
+                mimetype: string;
+                /**
+                 * The URL to download the attachment.
+                 */
+                url: string;
+                /**
+                 * The URL expiration timestamp. Uses ISO 8601 UTC datetime (YYYY-MM-DDTHH:MM:SS.sssZ).
+                 */
+                url_expires_at?: string;
+                /**
+                 * The file content encoded as base64, when available directly without an additional download.
+                 */
+                content?: string;
+                type: 'video';
+                /**
+                 * The duration of the video in seconds.
+                 */
+                duration?: number;
+                /**
+                 * The size of the video in pixels.
+                 */
+                size: {
+                    height: number;
+                    width: number;
+                };
+                /**
+                 * The video is a GIF (should be displayed differently)
+                 */
+                gif: boolean;
+            } | {
+                object: 'Attachment';
+                /**
+                 * The unique identifier of the attachment.
+                 */
+                id: string;
+                /**
+                 * The size of the attachment in bytes.
+                 */
+                file_size?: number;
+                /**
+                 * Is the attachment inline in the content.
+                 */
+                is_inline: boolean;
+                /**
+                 * Reserved for email attachments. The Content-ID (CID) used to reference the attachment inline in the email HTML body via `cid:`. Provided without the surrounding angle brackets.
+                 */
+                content_id?: string;
+                /**
+                 * The attachment is not available for download because it was removed from provider servers.
+                 */
+                is_unavailable?: boolean;
+                /**
+                 * The MIME type of the attachment.
+                 */
+                mimetype: string;
+                /**
+                 * The URL to download the attachment.
+                 */
+                url: string;
+                /**
+                 * The URL expiration timestamp. Uses ISO 8601 UTC datetime (YYYY-MM-DDTHH:MM:SS.sssZ).
+                 */
+                url_expires_at?: string;
+                /**
+                 * The file content encoded as base64, when available directly without an additional download.
+                 */
+                content?: string;
+                type: 'file';
+                /**
+                 * The name of the file, including the extension.
+                 */
+                filename: string;
+            } | {
+                object: 'Attachment';
+                /**
+                 * The unique identifier of the attachment.
+                 */
+                id: string;
+                /**
+                 * The size of the attachment in bytes.
+                 */
+                file_size?: number;
+                /**
+                 * Is the attachment inline in the content.
+                 */
+                is_inline: boolean;
+                /**
+                 * Reserved for email attachments. The Content-ID (CID) used to reference the attachment inline in the email HTML body via `cid:`. Provided without the surrounding angle brackets.
+                 */
+                content_id?: string;
+                /**
+                 * The attachment is not available for download because it was removed from provider servers.
+                 */
+                is_unavailable?: boolean;
+                /**
+                 * The MIME type of the attachment.
+                 */
+                mimetype: string;
+                /**
+                 * The URL of the shared content.
+                 */
+                url: string;
+                /**
+                 * The URL expiration timestamp. Uses ISO 8601 UTC datetime (YYYY-MM-DDTHH:MM:SS.sssZ).
+                 */
+                url_expires_at?: string;
+                /**
+                 * The file content encoded as base64, when available directly without an additional download.
+                 */
+                content?: string;
+                type: 'shared_content';
+                /**
+                 * The type of content being shared.
+                 */
+                media_type: 'post' | 'story' | 'url' | 'reel' | 'job_posting';
+                /**
+                 * The author of the shared content, if applicable.
+                 */
+                author?: string;
+                /**
+                 * A brief description of the shared content.
+                 */
+                description?: string;
+            } | {
+                object: 'Attachment';
+                /**
+                 * The unique identifier of the attachment.
+                 */
+                id: string;
+                /**
+                 * The size of the attachment in bytes.
+                 */
+                file_size?: number;
+                /**
+                 * Is the attachment inline in the content.
+                 */
+                is_inline: boolean;
+                /**
+                 * Reserved for email attachments. The Content-ID (CID) used to reference the attachment inline in the email HTML body via `cid:`. Provided without the surrounding angle brackets.
+                 */
+                content_id?: string;
+                /**
+                 * The attachment is not available for download because it was removed from provider servers.
+                 */
+                is_unavailable?: boolean;
+                /**
+                 * The MIME type of the attachment.
+                 */
+                mimetype: string;
+                /**
+                 * The URL to download the attachment.
+                 */
+                url: string;
+                /**
+                 * The URL expiration timestamp. Uses ISO 8601 UTC datetime (YYYY-MM-DDTHH:MM:SS.sssZ).
+                 */
+                url_expires_at?: string;
+                /**
+                 * The file content encoded as base64, when available directly without an additional download.
+                 */
+                content?: string;
+                type: 'contact_card';
+                /**
+                 * The name of the shared contact.
+                 */
+                display_name?: string;
+                /**
+                 * The organization of the shared contact.
+                 */
+                organization?: string;
+                /**
+                 * The phone numbers of the shared contact.
+                 */
+                phones: Array<{
+                    /**
+                     * The phone number of the shared contact.
+                     */
+                    number: string;
+                    /**
+                     * The label of the phone number, as set by the contact owner (CELL, WORK, ...).
+                     */
+                    type?: string;
+                }>;
+                /**
+                 * The email addresses of the shared contact.
+                 */
+                emails: Array<{
+                    /**
+                     * The email address of the shared contact.
+                     */
+                    address: string;
+                    /**
+                     * The label of the email address, as set by the contact owner (HOME, WORK, ...).
+                     */
+                    type?: string;
+                }>;
+            }>;
+            /**
+             * Analytics data of the post. Metrics not provided by the provider are omitted.
+             */
+            analytics?: {
+                /**
+                 * The number of impressions of the post.
+                 */
+                impressions_counter?: number;
+                /**
+                 * The number of engagements of the post.
+                 */
+                engagements_counter?: number;
+                /**
+                 * The engagement rate of the post.
+                 */
+                engagement_rate?: number;
+                /**
+                 * The number of clicks of the post.
+                 */
+                clicks_counter?: number;
+                /**
+                 * The clickthrough rate of the post.
+                 */
+                clickthrough_rate?: number;
+                /**
+                 * The number of page viewers from this post.
+                 */
+                page_viewers_from_this_post_counter?: number;
+                /**
+                 * The number of followers gained from this post.
+                 */
+                followers_gained_from_this_post_counter?: number;
+                /**
+                 * The number of users reached from this post.
+                 */
+                users_reached_counter?: number;
+            };
+            /**
+             * Object containing provider-specific post data.
+             */
+            specifics?: unknown;
+            /**
+             * `true` if this post is reposted by someone without quote. Quoted post does not qualify as a repost.
+             */
+            is_repost: boolean;
+            /**
+             * The user who reposted the post if `is_repost` is `true`.
+             */
+            reposted_by?: {
+                /**
+                 * Unique identifier of the user for the provider. Usually an internal identifier used by the API only.
+                 */
+                id: string;
+                object: 'User';
+                /**
+                 * Type of the user
+                 * - `individual` is an individual user.
+                 * - `organization` is an organization / business entity.
+                 * - `other` is an other type of entity.
+                 */
+                type: 'individual' | 'organization' | 'other';
+                /**
+                 * Public identifier of the user for the provider. Usually a shareable tag visible in urls and profiles.
+                 */
+                public_identifier?: string;
+                /**
+                 * Display name of the user as exposed by the provider.
+                 */
+                display_name: string;
+                /**
+                 * First name of the user.
+                 */
+                first_name?: string;
+                /**
+                 * Last name of the user.
+                 */
+                last_name?: string;
+                /**
+                 * Public url to the profile of the user.
+                 */
+                profile_url?: string;
+                /**
+                 * Public url to the profile picture of the user.
+                 */
+                public_picture_url?: string;
+                /**
+                 * Private url to download the profile picture of the user. This url require authentication.
+                 */
+                private_picture_download_url?: string;
+                /**
+                 * Description of the user.
+                 */
+                description?: string;
+                /**
+                 * Provider-specific user data.
+                 */
+                specifics?: unknown;
+            };
+            /**
+             * The post that is quoted in this post.
+             */
+            quoted_post?: {
+                object: 'Post';
+                /**
+                 * The ID of the post for the provider.
+                 */
+                id: string;
+                /**
+                 * The URL to share the post.
+                 */
+                share_url: string;
+                /**
+                 * The creation date of the post. Uses ISO 8601 UTC datetime (YYYY-MM-DDTHH:MM:SS.sssZ).
+                 */
+                created_at: string;
+                /**
+                 * The title of the post.
+                 */
+                title?: string;
+                /**
+                 * The text content of the post.
+                 */
+                text: string;
+                /**
+                 * The author of the post.
+                 */
+                author: {
+                    /**
+                     * Unique identifier of the user for the provider. Usually an internal identifier used by the API only.
+                     */
+                    id: string;
+                    object: 'User';
+                    /**
+                     * Type of the user
+                     * - `individual` is an individual user.
+                     * - `organization` is an organization / business entity.
+                     * - `other` is an other type of entity.
+                     */
+                    type: 'individual' | 'organization' | 'other';
+                    /**
+                     * Public identifier of the user for the provider. Usually a shareable tag visible in urls and profiles.
+                     */
+                    public_identifier?: string;
+                    /**
+                     * Display name of the user as exposed by the provider.
+                     */
+                    display_name: string;
+                    /**
+                     * First name of the user.
+                     */
+                    first_name?: string;
+                    /**
+                     * Last name of the user.
+                     */
+                    last_name?: string;
+                    /**
+                     * Public url to the profile of the user.
+                     */
+                    profile_url?: string;
+                    /**
+                     * Public url to the profile picture of the user.
+                     */
+                    public_picture_url?: string;
+                    /**
+                     * Private url to download the profile picture of the user. This url require authentication.
+                     */
+                    private_picture_download_url?: string;
+                    /**
+                     * Description of the user.
+                     */
+                    description?: string;
+                    /**
+                     * Provider-specific user data.
+                     */
+                    specifics?: unknown;
+                };
+                /**
+                 * If the account owner has reacted to this post, the value of the reaction (emoji unicode or reaction type), `true` if no details on the reaction, else `false`.
+                 */
+                user_reacted: boolean | string;
+                /**
+                 * The permissions for the account owner on the post.
+                 */
+                permissions: {
+                    /**
+                     * Whether the account owner can share the post.
+                     */
+                    can_share: boolean;
+                    /**
+                     * Whether the account owner can react to the post.
+                     */
+                    can_react: boolean;
+                    /**
+                     * Whether the account owner can comment on the post.
+                     */
+                    can_post_comments: boolean;
+                };
+                /**
+                 * The counter of reactions to the post. `null` if counter is hidden.
+                 */
+                reactions_counter: Array<{
+                    /**
+                     * Value of the reaction. Usually an emoji unicode.
+                     */
+                    reaction: string;
+                    /**
+                     * The total count of this reaction.
+                     */
+                    count: number;
+                }> | null;
+                /**
+                 * The number of comments to the post. `null` if counter is hidden.
+                 */
+                comments_counter: number | null;
+                /**
+                 * The number of reposts of the post. `null` if counter is hidden.
+                 */
+                reposts_counter: number | null;
+                /**
+                 * Data about the poll if the post is a poll.
+                 */
+                poll?: {
+                    /**
+                     * The ID of the poll.
+                     */
+                    id: string;
+                    /**
+                     * The total number of votes for the poll.
+                     */
+                    total_votes_count: number;
+                    /**
+                     * The question of the poll.
+                     */
+                    question: string;
+                    /**
+                     * Whether the poll is open. If the poll is closed, the user can only see the results.
+                     */
+                    is_open: boolean;
+                    options: Array<{
+                        /**
+                         * The ID of the option.
+                         */
+                        id: string;
+                        /**
+                         * The displayed text of the option.
+                         */
+                        text: string;
+                        /**
+                         * Whether the option is the winning option.
+                         */
+                        win: boolean;
+                        /**
+                         * The number of votes for this option.
+                         */
+                        votes_count: number;
+                    }>;
+                };
+                /**
+                 * Data about the event if the post is an event.
+                 */
+                event?: {
+                    /**
+                     * The ID of the event.
+                     */
+                    id: string;
+                    /**
+                     * The name of the event.
+                     */
+                    name: string;
+                    /**
+                     * The link to the event.
+                     */
+                    url?: string;
+                    /**
+                     * Whether the event is an online event.
+                     */
+                    online: boolean;
+                    /**
+                     * The location of the event.
+                     */
+                    location?: string;
+                    /**
+                     * The description of the event.
+                     */
+                    description?: string;
+                    /**
+                     * Public url to the picture of the event.
+                     */
+                    public_picture_url?: string;
+                    /**
+                     * The date when the event will start. Uses ISO 8601 UTC datetime (YYYY-MM-DDTHH:MM:SS.sssZ).
+                     */
+                    starts_on?: string;
+                    /**
+                     * The date when the event will end. Uses ISO 8601 UTC datetime (YYYY-MM-DDTHH:MM:SS.sssZ).
+                     */
+                    ends_on?: string;
+                };
+                /**
+                 * List of post attachments.
+                 */
+                attachments: Array<{
+                    object: 'Attachment';
+                    /**
+                     * The unique identifier of the attachment.
+                     */
+                    id: string;
+                    /**
+                     * The size of the attachment in bytes.
+                     */
+                    file_size?: number;
+                    /**
+                     * Is the attachment inline in the content.
+                     */
+                    is_inline: boolean;
+                    /**
+                     * Reserved for email attachments. The Content-ID (CID) used to reference the attachment inline in the email HTML body via `cid:`. Provided without the surrounding angle brackets.
+                     */
+                    content_id?: string;
+                    /**
+                     * The attachment is not available for download because it was removed from provider servers.
+                     */
+                    is_unavailable?: boolean;
+                    /**
+                     * The MIME type of the attachment.
+                     */
+                    mimetype: string;
+                    /**
+                     * The URL to download the attachment.
+                     */
+                    url: string;
+                    /**
+                     * The URL expiration timestamp. Uses ISO 8601 UTC datetime (YYYY-MM-DDTHH:MM:SS.sssZ).
+                     */
+                    url_expires_at?: string;
+                    /**
+                     * The file content encoded as base64, when available directly without an additional download.
+                     */
+                    content?: string;
+                    type: 'audio';
+                    /**
+                     * The duration of the audio in seconds.
+                     */
+                    duration?: number;
+                    /**
+                     * The audio is a voice note (should be displayed differently)
+                     */
+                    voice_note: boolean;
+                    /**
+                     * The waveform of the voice note, as a list of amplitude values between 0 and 100.
+                     */
+                    waveform?: Array<number>;
+                } | {
+                    object: 'Attachment';
+                    /**
+                     * The unique identifier of the attachment.
+                     */
+                    id: string;
+                    /**
+                     * The size of the attachment in bytes.
+                     */
+                    file_size?: number;
+                    /**
+                     * Is the attachment inline in the content.
+                     */
+                    is_inline: boolean;
+                    /**
+                     * Reserved for email attachments. The Content-ID (CID) used to reference the attachment inline in the email HTML body via `cid:`. Provided without the surrounding angle brackets.
+                     */
+                    content_id?: string;
+                    /**
+                     * The attachment is not available for download because it was removed from provider servers.
+                     */
+                    is_unavailable?: boolean;
+                    /**
+                     * The MIME type of the attachment.
+                     */
+                    mimetype: string;
+                    /**
+                     * The URL to download the attachment.
+                     */
+                    url: string;
+                    /**
+                     * The URL expiration timestamp. Uses ISO 8601 UTC datetime (YYYY-MM-DDTHH:MM:SS.sssZ).
+                     */
+                    url_expires_at?: string;
+                    /**
+                     * The file content encoded as base64, when available directly without an additional download.
+                     */
+                    content?: string;
+                    type: 'img';
+                    /**
+                     * The size of the image in pixels.
+                     */
+                    size?: {
+                        height: number;
+                        width: number;
+                    };
+                    /**
+                     * The image is a sticker (should be displayed differently)
+                     */
+                    sticker: boolean;
+                } | {
+                    object: 'Attachment';
+                    /**
+                     * The unique identifier of the attachment.
+                     */
+                    id: string;
+                    /**
+                     * The size of the attachment in bytes.
+                     */
+                    file_size?: number;
+                    /**
+                     * Is the attachment inline in the content.
+                     */
+                    is_inline: boolean;
+                    /**
+                     * Reserved for email attachments. The Content-ID (CID) used to reference the attachment inline in the email HTML body via `cid:`. Provided without the surrounding angle brackets.
+                     */
+                    content_id?: string;
+                    /**
+                     * The attachment is not available for download because it was removed from provider servers.
+                     */
+                    is_unavailable?: boolean;
+                    /**
+                     * The MIME type of the attachment.
+                     */
+                    mimetype: string;
+                    /**
+                     * The URL to download the attachment.
+                     */
+                    url: string;
+                    /**
+                     * The URL expiration timestamp. Uses ISO 8601 UTC datetime (YYYY-MM-DDTHH:MM:SS.sssZ).
+                     */
+                    url_expires_at?: string;
+                    /**
+                     * The file content encoded as base64, when available directly without an additional download.
+                     */
+                    content?: string;
+                    type: 'video';
+                    /**
+                     * The duration of the video in seconds.
+                     */
+                    duration?: number;
+                    /**
+                     * The size of the video in pixels.
+                     */
+                    size: {
+                        height: number;
+                        width: number;
+                    };
+                    /**
+                     * The video is a GIF (should be displayed differently)
+                     */
+                    gif: boolean;
+                } | {
+                    object: 'Attachment';
+                    /**
+                     * The unique identifier of the attachment.
+                     */
+                    id: string;
+                    /**
+                     * The size of the attachment in bytes.
+                     */
+                    file_size?: number;
+                    /**
+                     * Is the attachment inline in the content.
+                     */
+                    is_inline: boolean;
+                    /**
+                     * Reserved for email attachments. The Content-ID (CID) used to reference the attachment inline in the email HTML body via `cid:`. Provided without the surrounding angle brackets.
+                     */
+                    content_id?: string;
+                    /**
+                     * The attachment is not available for download because it was removed from provider servers.
+                     */
+                    is_unavailable?: boolean;
+                    /**
+                     * The MIME type of the attachment.
+                     */
+                    mimetype: string;
+                    /**
+                     * The URL to download the attachment.
+                     */
+                    url: string;
+                    /**
+                     * The URL expiration timestamp. Uses ISO 8601 UTC datetime (YYYY-MM-DDTHH:MM:SS.sssZ).
+                     */
+                    url_expires_at?: string;
+                    /**
+                     * The file content encoded as base64, when available directly without an additional download.
+                     */
+                    content?: string;
+                    type: 'file';
+                    /**
+                     * The name of the file, including the extension.
+                     */
+                    filename: string;
+                } | {
+                    object: 'Attachment';
+                    /**
+                     * The unique identifier of the attachment.
+                     */
+                    id: string;
+                    /**
+                     * The size of the attachment in bytes.
+                     */
+                    file_size?: number;
+                    /**
+                     * Is the attachment inline in the content.
+                     */
+                    is_inline: boolean;
+                    /**
+                     * Reserved for email attachments. The Content-ID (CID) used to reference the attachment inline in the email HTML body via `cid:`. Provided without the surrounding angle brackets.
+                     */
+                    content_id?: string;
+                    /**
+                     * The attachment is not available for download because it was removed from provider servers.
+                     */
+                    is_unavailable?: boolean;
+                    /**
+                     * The MIME type of the attachment.
+                     */
+                    mimetype: string;
+                    /**
+                     * The URL of the shared content.
+                     */
+                    url: string;
+                    /**
+                     * The URL expiration timestamp. Uses ISO 8601 UTC datetime (YYYY-MM-DDTHH:MM:SS.sssZ).
+                     */
+                    url_expires_at?: string;
+                    /**
+                     * The file content encoded as base64, when available directly without an additional download.
+                     */
+                    content?: string;
+                    type: 'shared_content';
+                    /**
+                     * The type of content being shared.
+                     */
+                    media_type: 'post' | 'story' | 'url' | 'reel' | 'job_posting';
+                    /**
+                     * The author of the shared content, if applicable.
+                     */
+                    author?: string;
+                    /**
+                     * A brief description of the shared content.
+                     */
+                    description?: string;
+                } | {
+                    object: 'Attachment';
+                    /**
+                     * The unique identifier of the attachment.
+                     */
+                    id: string;
+                    /**
+                     * The size of the attachment in bytes.
+                     */
+                    file_size?: number;
+                    /**
+                     * Is the attachment inline in the content.
+                     */
+                    is_inline: boolean;
+                    /**
+                     * Reserved for email attachments. The Content-ID (CID) used to reference the attachment inline in the email HTML body via `cid:`. Provided without the surrounding angle brackets.
+                     */
+                    content_id?: string;
+                    /**
+                     * The attachment is not available for download because it was removed from provider servers.
+                     */
+                    is_unavailable?: boolean;
+                    /**
+                     * The MIME type of the attachment.
+                     */
+                    mimetype: string;
+                    /**
+                     * The URL to download the attachment.
+                     */
+                    url: string;
+                    /**
+                     * The URL expiration timestamp. Uses ISO 8601 UTC datetime (YYYY-MM-DDTHH:MM:SS.sssZ).
+                     */
+                    url_expires_at?: string;
+                    /**
+                     * The file content encoded as base64, when available directly without an additional download.
+                     */
+                    content?: string;
+                    type: 'contact_card';
+                    /**
+                     * The name of the shared contact.
+                     */
+                    display_name?: string;
+                    /**
+                     * The organization of the shared contact.
+                     */
+                    organization?: string;
+                    /**
+                     * The phone numbers of the shared contact.
+                     */
+                    phones: Array<{
+                        /**
+                         * The phone number of the shared contact.
+                         */
+                        number: string;
+                        /**
+                         * The label of the phone number, as set by the contact owner (CELL, WORK, ...).
+                         */
+                        type?: string;
+                    }>;
+                    /**
+                     * The email addresses of the shared contact.
+                     */
+                    emails: Array<{
+                        /**
+                         * The email address of the shared contact.
+                         */
+                        address: string;
+                        /**
+                         * The label of the email address, as set by the contact owner (HOME, WORK, ...).
+                         */
+                        type?: string;
+                    }>;
+                }>;
+                /**
+                 * Analytics data of the post. Metrics not provided by the provider are omitted.
+                 */
+                analytics?: {
+                    /**
+                     * The number of impressions of the post.
+                     */
+                    impressions_counter?: number;
+                    /**
+                     * The number of engagements of the post.
+                     */
+                    engagements_counter?: number;
+                    /**
+                     * The engagement rate of the post.
+                     */
+                    engagement_rate?: number;
+                    /**
+                     * The number of clicks of the post.
+                     */
+                    clicks_counter?: number;
+                    /**
+                     * The clickthrough rate of the post.
+                     */
+                    clickthrough_rate?: number;
+                    /**
+                     * The number of page viewers from this post.
+                     */
+                    page_viewers_from_this_post_counter?: number;
+                    /**
+                     * The number of followers gained from this post.
+                     */
+                    followers_gained_from_this_post_counter?: number;
+                    /**
+                     * The number of users reached from this post.
+                     */
+                    users_reached_counter?: number;
+                };
+                /**
+                 * Object containing provider-specific post data.
+                 */
+                specifics?: unknown;
+            };
+        }>;
+        /**
+         * Total number of results if supported by the provider.
+         */
+        total_count?: number;
+        /**
+         * Cursor to get the next page of results if supported. Else use `offset`.
+         */
+        next_cursor?: string;
+    };
+};
+
+export type PerformPostsSearchResponse = PerformPostsSearchResponses[keyof PerformPostsSearchResponses];
+
+export type GetSearchParametersData = {
+    body?: never;
+    path: {
+        /**
+         * ID of the Account (acc_xxx) to call the method on behalf of.
+         */
+        account_id: string;
+    };
+    query: {
+        /**
+         * The filter to look values up for.
+         * - `location` cities, for the `location` filters of the searches.
+         * - `school` schools, for the `school` filter of the people search.
+         * - `company` companies, for the `company` filter of the people search.
+         * - `event_category` event categories, for the `category` filter of the events search.
+         */
+        type: 'location' | 'school' | 'company' | 'event_category';
+        /**
+         * The name, or part of the name, to look for. Required, except for `event_category`: without it, every category is returned.
+         */
+        keywords?: string;
+        /**
+         * The limit of items to be returned. The maximum allowed value depends on the provider. This is a ceiling, not a guarantee: some providers can return fewer items than requested for a given page.
+         */
+        limit?: number;
+    };
+    url: '/v2/{account_id}/facebook/search/parameters';
+};
+
+export type GetSearchParametersResponses = {
+    /**
+     * Search parameters list
+     *
+     * The values found for the filter.
+     */
+    200: {
+        data: Array<{
+            /**
+             * The type of the object: `SearchParameter`.
+             */
+            object: 'SearchParameter';
+            /**
+             * The ID to give to the matching filter of a search.
+             */
+            id: string;
+            /**
+             * The display name of the search parameter.
+             */
+            name: string;
+            /**
+             * The URL of the picture of the search parameter.
+             */
+            picture_url?: string;
+        }>;
+        /**
+         * Total number of results if supported by the provider.
+         */
+        total_count?: number;
+        /**
+         * Cursor to get the next page of results if supported. Else use `offset`.
+         */
+        next_cursor?: string;
+    };
+};
+
+export type GetSearchParametersResponse = GetSearchParametersResponses[keyof GetSearchParametersResponses];
 
 export type ProxyRequestData = {
     body: {
@@ -58831,7 +64998,7 @@ export type PublishClassicJobPostingData = {
          */
         set_hiring_frame?: boolean;
         /**
-         * Whether not to verify if you're allowed to post a job on behalf on the current company.
+         * Skip the local company member verification check. This does not bypass LinkedIn permissions, publication restrictions, or free posting eligibility.
          */
         bypass_email_verification?: boolean;
         /**
@@ -58844,7 +65011,7 @@ export type PublishClassicJobPostingData = {
          */
         set_hiring_frame?: boolean;
         /**
-         * Whether not to verify if you're allowed to post a job on behalf on the current company.
+         * Skip the local company member verification check. This does not bypass LinkedIn permissions, publication restrictions, or free posting eligibility.
          */
         bypass_email_verification?: boolean;
         /**
@@ -60739,7 +66906,7 @@ export type GetRecruiterTalentPoolApplicantsResponses = {
                     /**
                      * Employment type of the experience.
                      */
-                    employment_type?: 'SELF_EMPLOYED' | 'CONTRACT' | 'CONTRACT_PART_TIME' | 'PERMANENT' | 'PERMANENT_PART_TIME' | 'INTERNSHIP' | 'APPRENTICESHIP' | 'FREELANCE' | 'FREELANCE_ARTS_WORKER' | 'CIVIL_SERVICE_INTERNSHIP' | 'VOLUNTEERING' | 'CIVIL_SERVANT' | 'TEMPORARY';
+                    employment_type?: 'FULL_TIME' | 'PART_TIME' | 'SEASONAL' | 'SELF_EMPLOYED' | 'CONTRACT' | 'CONTRACT_PART_TIME' | 'PERMANENT' | 'PERMANENT_PART_TIME' | 'INTERNSHIP' | 'APPRENTICESHIP' | 'FREELANCE' | 'FREELANCE_ARTS_WORKER' | 'CIVIL_SERVICE_INTERNSHIP' | 'VOLUNTEERING' | 'CIVIL_SERVANT' | 'TEMPORARY';
                     /**
                      * Workplace type of the experience.
                      */
@@ -60923,7 +67090,7 @@ export type GetRecruiterTalentPoolApplicantsResponses = {
                     /**
                      * Employment type of the experience.
                      */
-                    employment_type?: 'SELF_EMPLOYED' | 'CONTRACT' | 'CONTRACT_PART_TIME' | 'PERMANENT' | 'PERMANENT_PART_TIME' | 'INTERNSHIP' | 'APPRENTICESHIP' | 'FREELANCE' | 'FREELANCE_ARTS_WORKER' | 'CIVIL_SERVICE_INTERNSHIP' | 'VOLUNTEERING' | 'CIVIL_SERVANT' | 'TEMPORARY';
+                    employment_type?: 'FULL_TIME' | 'PART_TIME' | 'SEASONAL' | 'SELF_EMPLOYED' | 'CONTRACT' | 'CONTRACT_PART_TIME' | 'PERMANENT' | 'PERMANENT_PART_TIME' | 'INTERNSHIP' | 'APPRENTICESHIP' | 'FREELANCE' | 'FREELANCE_ARTS_WORKER' | 'CIVIL_SERVICE_INTERNSHIP' | 'VOLUNTEERING' | 'CIVIL_SERVANT' | 'TEMPORARY';
                     /**
                      * Workplace type of the experience.
                      */
@@ -61693,7 +67860,7 @@ export type GetRecruiterTalentPoolApplyStartersResponses = {
                 /**
                  * Employment type of the experience.
                  */
-                employment_type?: 'SELF_EMPLOYED' | 'CONTRACT' | 'CONTRACT_PART_TIME' | 'PERMANENT' | 'PERMANENT_PART_TIME' | 'INTERNSHIP' | 'APPRENTICESHIP' | 'FREELANCE' | 'FREELANCE_ARTS_WORKER' | 'CIVIL_SERVICE_INTERNSHIP' | 'VOLUNTEERING' | 'CIVIL_SERVANT' | 'TEMPORARY';
+                employment_type?: 'FULL_TIME' | 'PART_TIME' | 'SEASONAL' | 'SELF_EMPLOYED' | 'CONTRACT' | 'CONTRACT_PART_TIME' | 'PERMANENT' | 'PERMANENT_PART_TIME' | 'INTERNSHIP' | 'APPRENTICESHIP' | 'FREELANCE' | 'FREELANCE_ARTS_WORKER' | 'CIVIL_SERVICE_INTERNSHIP' | 'VOLUNTEERING' | 'CIVIL_SERVANT' | 'TEMPORARY';
                 /**
                  * Workplace type of the experience.
                  */
@@ -61879,7 +68046,7 @@ export type GetRecruiterTalentPoolApplyStartersResponses = {
                 /**
                  * Employment type of the experience.
                  */
-                employment_type?: 'SELF_EMPLOYED' | 'CONTRACT' | 'CONTRACT_PART_TIME' | 'PERMANENT' | 'PERMANENT_PART_TIME' | 'INTERNSHIP' | 'APPRENTICESHIP' | 'FREELANCE' | 'FREELANCE_ARTS_WORKER' | 'CIVIL_SERVICE_INTERNSHIP' | 'VOLUNTEERING' | 'CIVIL_SERVANT' | 'TEMPORARY';
+                employment_type?: 'FULL_TIME' | 'PART_TIME' | 'SEASONAL' | 'SELF_EMPLOYED' | 'CONTRACT' | 'CONTRACT_PART_TIME' | 'PERMANENT' | 'PERMANENT_PART_TIME' | 'INTERNSHIP' | 'APPRENTICESHIP' | 'FREELANCE' | 'FREELANCE_ARTS_WORKER' | 'CIVIL_SERVICE_INTERNSHIP' | 'VOLUNTEERING' | 'CIVIL_SERVANT' | 'TEMPORARY';
                 /**
                  * Workplace type of the experience.
                  */
@@ -62450,7 +68617,7 @@ export type GetRecruiterApplicantByIdResponses = {
                 /**
                  * Employment type of the experience.
                  */
-                employment_type?: 'SELF_EMPLOYED' | 'CONTRACT' | 'CONTRACT_PART_TIME' | 'PERMANENT' | 'PERMANENT_PART_TIME' | 'INTERNSHIP' | 'APPRENTICESHIP' | 'FREELANCE' | 'FREELANCE_ARTS_WORKER' | 'CIVIL_SERVICE_INTERNSHIP' | 'VOLUNTEERING' | 'CIVIL_SERVANT' | 'TEMPORARY';
+                employment_type?: 'FULL_TIME' | 'PART_TIME' | 'SEASONAL' | 'SELF_EMPLOYED' | 'CONTRACT' | 'CONTRACT_PART_TIME' | 'PERMANENT' | 'PERMANENT_PART_TIME' | 'INTERNSHIP' | 'APPRENTICESHIP' | 'FREELANCE' | 'FREELANCE_ARTS_WORKER' | 'CIVIL_SERVICE_INTERNSHIP' | 'VOLUNTEERING' | 'CIVIL_SERVANT' | 'TEMPORARY';
                 /**
                  * Workplace type of the experience.
                  */
@@ -62634,7 +68801,7 @@ export type GetRecruiterApplicantByIdResponses = {
                 /**
                  * Employment type of the experience.
                  */
-                employment_type?: 'SELF_EMPLOYED' | 'CONTRACT' | 'CONTRACT_PART_TIME' | 'PERMANENT' | 'PERMANENT_PART_TIME' | 'INTERNSHIP' | 'APPRENTICESHIP' | 'FREELANCE' | 'FREELANCE_ARTS_WORKER' | 'CIVIL_SERVICE_INTERNSHIP' | 'VOLUNTEERING' | 'CIVIL_SERVANT' | 'TEMPORARY';
+                employment_type?: 'FULL_TIME' | 'PART_TIME' | 'SEASONAL' | 'SELF_EMPLOYED' | 'CONTRACT' | 'CONTRACT_PART_TIME' | 'PERMANENT' | 'PERMANENT_PART_TIME' | 'INTERNSHIP' | 'APPRENTICESHIP' | 'FREELANCE' | 'FREELANCE_ARTS_WORKER' | 'CIVIL_SERVICE_INTERNSHIP' | 'VOLUNTEERING' | 'CIVIL_SERVANT' | 'TEMPORARY';
                 /**
                  * Workplace type of the experience.
                  */
@@ -63291,7 +69458,7 @@ export type GetRecruiterPipelineCandidatesResponses = {
                     /**
                      * Employment type of the experience.
                      */
-                    employment_type?: 'SELF_EMPLOYED' | 'CONTRACT' | 'CONTRACT_PART_TIME' | 'PERMANENT' | 'PERMANENT_PART_TIME' | 'INTERNSHIP' | 'APPRENTICESHIP' | 'FREELANCE' | 'FREELANCE_ARTS_WORKER' | 'CIVIL_SERVICE_INTERNSHIP' | 'VOLUNTEERING' | 'CIVIL_SERVANT' | 'TEMPORARY';
+                    employment_type?: 'FULL_TIME' | 'PART_TIME' | 'SEASONAL' | 'SELF_EMPLOYED' | 'CONTRACT' | 'CONTRACT_PART_TIME' | 'PERMANENT' | 'PERMANENT_PART_TIME' | 'INTERNSHIP' | 'APPRENTICESHIP' | 'FREELANCE' | 'FREELANCE_ARTS_WORKER' | 'CIVIL_SERVICE_INTERNSHIP' | 'VOLUNTEERING' | 'CIVIL_SERVANT' | 'TEMPORARY';
                     /**
                      * Workplace type of the experience.
                      */
@@ -63475,7 +69642,7 @@ export type GetRecruiterPipelineCandidatesResponses = {
                     /**
                      * Employment type of the experience.
                      */
-                    employment_type?: 'SELF_EMPLOYED' | 'CONTRACT' | 'CONTRACT_PART_TIME' | 'PERMANENT' | 'PERMANENT_PART_TIME' | 'INTERNSHIP' | 'APPRENTICESHIP' | 'FREELANCE' | 'FREELANCE_ARTS_WORKER' | 'CIVIL_SERVICE_INTERNSHIP' | 'VOLUNTEERING' | 'CIVIL_SERVANT' | 'TEMPORARY';
+                    employment_type?: 'FULL_TIME' | 'PART_TIME' | 'SEASONAL' | 'SELF_EMPLOYED' | 'CONTRACT' | 'CONTRACT_PART_TIME' | 'PERMANENT' | 'PERMANENT_PART_TIME' | 'INTERNSHIP' | 'APPRENTICESHIP' | 'FREELANCE' | 'FREELANCE_ARTS_WORKER' | 'CIVIL_SERVICE_INTERNSHIP' | 'VOLUNTEERING' | 'CIVIL_SERVANT' | 'TEMPORARY';
                     /**
                      * Workplace type of the experience.
                      */
@@ -64587,7 +70754,7 @@ export type PerformRecruiterPeopleSearchFromTalentPoolResponses = {
                 /**
                  * Employment type of the experience.
                  */
-                employment_type?: 'SELF_EMPLOYED' | 'CONTRACT' | 'CONTRACT_PART_TIME' | 'PERMANENT' | 'PERMANENT_PART_TIME' | 'INTERNSHIP' | 'APPRENTICESHIP' | 'FREELANCE' | 'FREELANCE_ARTS_WORKER' | 'CIVIL_SERVICE_INTERNSHIP' | 'VOLUNTEERING' | 'CIVIL_SERVANT' | 'TEMPORARY';
+                employment_type?: 'FULL_TIME' | 'PART_TIME' | 'SEASONAL' | 'SELF_EMPLOYED' | 'CONTRACT' | 'CONTRACT_PART_TIME' | 'PERMANENT' | 'PERMANENT_PART_TIME' | 'INTERNSHIP' | 'APPRENTICESHIP' | 'FREELANCE' | 'FREELANCE_ARTS_WORKER' | 'CIVIL_SERVICE_INTERNSHIP' | 'VOLUNTEERING' | 'CIVIL_SERVANT' | 'TEMPORARY';
                 /**
                  * Workplace type of the experience.
                  */
@@ -64773,7 +70940,7 @@ export type PerformRecruiterPeopleSearchFromTalentPoolResponses = {
                 /**
                  * Employment type of the experience.
                  */
-                employment_type?: 'SELF_EMPLOYED' | 'CONTRACT' | 'CONTRACT_PART_TIME' | 'PERMANENT' | 'PERMANENT_PART_TIME' | 'INTERNSHIP' | 'APPRENTICESHIP' | 'FREELANCE' | 'FREELANCE_ARTS_WORKER' | 'CIVIL_SERVICE_INTERNSHIP' | 'VOLUNTEERING' | 'CIVIL_SERVANT' | 'TEMPORARY';
+                employment_type?: 'FULL_TIME' | 'PART_TIME' | 'SEASONAL' | 'SELF_EMPLOYED' | 'CONTRACT' | 'CONTRACT_PART_TIME' | 'PERMANENT' | 'PERMANENT_PART_TIME' | 'INTERNSHIP' | 'APPRENTICESHIP' | 'FREELANCE' | 'FREELANCE_ARTS_WORKER' | 'CIVIL_SERVICE_INTERNSHIP' | 'VOLUNTEERING' | 'CIVIL_SERVANT' | 'TEMPORARY';
                 /**
                  * Workplace type of the experience.
                  */
@@ -66641,7 +72808,7 @@ export type PerformRecruiterSearchFromUrlResponses = {
                 /**
                  * Employment type of the experience.
                  */
-                employment_type?: 'SELF_EMPLOYED' | 'CONTRACT' | 'CONTRACT_PART_TIME' | 'PERMANENT' | 'PERMANENT_PART_TIME' | 'INTERNSHIP' | 'APPRENTICESHIP' | 'FREELANCE' | 'FREELANCE_ARTS_WORKER' | 'CIVIL_SERVICE_INTERNSHIP' | 'VOLUNTEERING' | 'CIVIL_SERVANT' | 'TEMPORARY';
+                employment_type?: 'FULL_TIME' | 'PART_TIME' | 'SEASONAL' | 'SELF_EMPLOYED' | 'CONTRACT' | 'CONTRACT_PART_TIME' | 'PERMANENT' | 'PERMANENT_PART_TIME' | 'INTERNSHIP' | 'APPRENTICESHIP' | 'FREELANCE' | 'FREELANCE_ARTS_WORKER' | 'CIVIL_SERVICE_INTERNSHIP' | 'VOLUNTEERING' | 'CIVIL_SERVANT' | 'TEMPORARY';
                 /**
                  * Workplace type of the experience.
                  */
@@ -66827,7 +72994,7 @@ export type PerformRecruiterSearchFromUrlResponses = {
                 /**
                  * Employment type of the experience.
                  */
-                employment_type?: 'SELF_EMPLOYED' | 'CONTRACT' | 'CONTRACT_PART_TIME' | 'PERMANENT' | 'PERMANENT_PART_TIME' | 'INTERNSHIP' | 'APPRENTICESHIP' | 'FREELANCE' | 'FREELANCE_ARTS_WORKER' | 'CIVIL_SERVICE_INTERNSHIP' | 'VOLUNTEERING' | 'CIVIL_SERVANT' | 'TEMPORARY';
+                employment_type?: 'FULL_TIME' | 'PART_TIME' | 'SEASONAL' | 'SELF_EMPLOYED' | 'CONTRACT' | 'CONTRACT_PART_TIME' | 'PERMANENT' | 'PERMANENT_PART_TIME' | 'INTERNSHIP' | 'APPRENTICESHIP' | 'FREELANCE' | 'FREELANCE_ARTS_WORKER' | 'CIVIL_SERVICE_INTERNSHIP' | 'VOLUNTEERING' | 'CIVIL_SERVANT' | 'TEMPORARY';
                 /**
                  * Workplace type of the experience.
                  */
@@ -67370,7 +73537,7 @@ export type PerformRecruiterSearchFromUrlResponses = {
                     /**
                      * Employment type of the experience.
                      */
-                    employment_type?: 'SELF_EMPLOYED' | 'CONTRACT' | 'CONTRACT_PART_TIME' | 'PERMANENT' | 'PERMANENT_PART_TIME' | 'INTERNSHIP' | 'APPRENTICESHIP' | 'FREELANCE' | 'FREELANCE_ARTS_WORKER' | 'CIVIL_SERVICE_INTERNSHIP' | 'VOLUNTEERING' | 'CIVIL_SERVANT' | 'TEMPORARY';
+                    employment_type?: 'FULL_TIME' | 'PART_TIME' | 'SEASONAL' | 'SELF_EMPLOYED' | 'CONTRACT' | 'CONTRACT_PART_TIME' | 'PERMANENT' | 'PERMANENT_PART_TIME' | 'INTERNSHIP' | 'APPRENTICESHIP' | 'FREELANCE' | 'FREELANCE_ARTS_WORKER' | 'CIVIL_SERVICE_INTERNSHIP' | 'VOLUNTEERING' | 'CIVIL_SERVANT' | 'TEMPORARY';
                     /**
                      * Workplace type of the experience.
                      */
@@ -67554,7 +73721,7 @@ export type PerformRecruiterSearchFromUrlResponses = {
                     /**
                      * Employment type of the experience.
                      */
-                    employment_type?: 'SELF_EMPLOYED' | 'CONTRACT' | 'CONTRACT_PART_TIME' | 'PERMANENT' | 'PERMANENT_PART_TIME' | 'INTERNSHIP' | 'APPRENTICESHIP' | 'FREELANCE' | 'FREELANCE_ARTS_WORKER' | 'CIVIL_SERVICE_INTERNSHIP' | 'VOLUNTEERING' | 'CIVIL_SERVANT' | 'TEMPORARY';
+                    employment_type?: 'FULL_TIME' | 'PART_TIME' | 'SEASONAL' | 'SELF_EMPLOYED' | 'CONTRACT' | 'CONTRACT_PART_TIME' | 'PERMANENT' | 'PERMANENT_PART_TIME' | 'INTERNSHIP' | 'APPRENTICESHIP' | 'FREELANCE' | 'FREELANCE_ARTS_WORKER' | 'CIVIL_SERVICE_INTERNSHIP' | 'VOLUNTEERING' | 'CIVIL_SERVANT' | 'TEMPORARY';
                     /**
                      * Workplace type of the experience.
                      */
@@ -68064,7 +74231,7 @@ export type PerformRecruiterSearchFromUrlResponses = {
                     /**
                      * Employment type of the experience.
                      */
-                    employment_type?: 'SELF_EMPLOYED' | 'CONTRACT' | 'CONTRACT_PART_TIME' | 'PERMANENT' | 'PERMANENT_PART_TIME' | 'INTERNSHIP' | 'APPRENTICESHIP' | 'FREELANCE' | 'FREELANCE_ARTS_WORKER' | 'CIVIL_SERVICE_INTERNSHIP' | 'VOLUNTEERING' | 'CIVIL_SERVANT' | 'TEMPORARY';
+                    employment_type?: 'FULL_TIME' | 'PART_TIME' | 'SEASONAL' | 'SELF_EMPLOYED' | 'CONTRACT' | 'CONTRACT_PART_TIME' | 'PERMANENT' | 'PERMANENT_PART_TIME' | 'INTERNSHIP' | 'APPRENTICESHIP' | 'FREELANCE' | 'FREELANCE_ARTS_WORKER' | 'CIVIL_SERVICE_INTERNSHIP' | 'VOLUNTEERING' | 'CIVIL_SERVANT' | 'TEMPORARY';
                     /**
                      * Workplace type of the experience.
                      */
@@ -68248,7 +74415,7 @@ export type PerformRecruiterSearchFromUrlResponses = {
                     /**
                      * Employment type of the experience.
                      */
-                    employment_type?: 'SELF_EMPLOYED' | 'CONTRACT' | 'CONTRACT_PART_TIME' | 'PERMANENT' | 'PERMANENT_PART_TIME' | 'INTERNSHIP' | 'APPRENTICESHIP' | 'FREELANCE' | 'FREELANCE_ARTS_WORKER' | 'CIVIL_SERVICE_INTERNSHIP' | 'VOLUNTEERING' | 'CIVIL_SERVANT' | 'TEMPORARY';
+                    employment_type?: 'FULL_TIME' | 'PART_TIME' | 'SEASONAL' | 'SELF_EMPLOYED' | 'CONTRACT' | 'CONTRACT_PART_TIME' | 'PERMANENT' | 'PERMANENT_PART_TIME' | 'INTERNSHIP' | 'APPRENTICESHIP' | 'FREELANCE' | 'FREELANCE_ARTS_WORKER' | 'CIVIL_SERVICE_INTERNSHIP' | 'VOLUNTEERING' | 'CIVIL_SERVANT' | 'TEMPORARY';
                     /**
                      * Workplace type of the experience.
                      */
@@ -69438,7 +75605,7 @@ export type PerformRecruiterPeopleSearchResponses = {
                 /**
                  * Employment type of the experience.
                  */
-                employment_type?: 'SELF_EMPLOYED' | 'CONTRACT' | 'CONTRACT_PART_TIME' | 'PERMANENT' | 'PERMANENT_PART_TIME' | 'INTERNSHIP' | 'APPRENTICESHIP' | 'FREELANCE' | 'FREELANCE_ARTS_WORKER' | 'CIVIL_SERVICE_INTERNSHIP' | 'VOLUNTEERING' | 'CIVIL_SERVANT' | 'TEMPORARY';
+                employment_type?: 'FULL_TIME' | 'PART_TIME' | 'SEASONAL' | 'SELF_EMPLOYED' | 'CONTRACT' | 'CONTRACT_PART_TIME' | 'PERMANENT' | 'PERMANENT_PART_TIME' | 'INTERNSHIP' | 'APPRENTICESHIP' | 'FREELANCE' | 'FREELANCE_ARTS_WORKER' | 'CIVIL_SERVICE_INTERNSHIP' | 'VOLUNTEERING' | 'CIVIL_SERVANT' | 'TEMPORARY';
                 /**
                  * Workplace type of the experience.
                  */
@@ -69624,7 +75791,7 @@ export type PerformRecruiterPeopleSearchResponses = {
                 /**
                  * Employment type of the experience.
                  */
-                employment_type?: 'SELF_EMPLOYED' | 'CONTRACT' | 'CONTRACT_PART_TIME' | 'PERMANENT' | 'PERMANENT_PART_TIME' | 'INTERNSHIP' | 'APPRENTICESHIP' | 'FREELANCE' | 'FREELANCE_ARTS_WORKER' | 'CIVIL_SERVICE_INTERNSHIP' | 'VOLUNTEERING' | 'CIVIL_SERVANT' | 'TEMPORARY';
+                employment_type?: 'FULL_TIME' | 'PART_TIME' | 'SEASONAL' | 'SELF_EMPLOYED' | 'CONTRACT' | 'CONTRACT_PART_TIME' | 'PERMANENT' | 'PERMANENT_PART_TIME' | 'INTERNSHIP' | 'APPRENTICESHIP' | 'FREELANCE' | 'FREELANCE_ARTS_WORKER' | 'CIVIL_SERVICE_INTERNSHIP' | 'VOLUNTEERING' | 'CIVIL_SERVANT' | 'TEMPORARY';
                 /**
                  * Workplace type of the experience.
                  */
@@ -70442,7 +76609,7 @@ export type PerformSalesSearchFromUrlResponses = {
                 /**
                  * Employment type of the experience.
                  */
-                employment_type?: 'SELF_EMPLOYED' | 'CONTRACT' | 'CONTRACT_PART_TIME' | 'PERMANENT' | 'PERMANENT_PART_TIME' | 'INTERNSHIP' | 'APPRENTICESHIP' | 'FREELANCE' | 'FREELANCE_ARTS_WORKER' | 'CIVIL_SERVICE_INTERNSHIP' | 'VOLUNTEERING' | 'CIVIL_SERVANT' | 'TEMPORARY';
+                employment_type?: 'FULL_TIME' | 'PART_TIME' | 'SEASONAL' | 'SELF_EMPLOYED' | 'CONTRACT' | 'CONTRACT_PART_TIME' | 'PERMANENT' | 'PERMANENT_PART_TIME' | 'INTERNSHIP' | 'APPRENTICESHIP' | 'FREELANCE' | 'FREELANCE_ARTS_WORKER' | 'CIVIL_SERVICE_INTERNSHIP' | 'VOLUNTEERING' | 'CIVIL_SERVANT' | 'TEMPORARY';
                 /**
                  * Workplace type of the experience.
                  */
@@ -70910,7 +77077,7 @@ export type PerformSalesSearchFromUrlResponses = {
                 /**
                  * Employment type of the experience.
                  */
-                employment_type?: 'SELF_EMPLOYED' | 'CONTRACT' | 'CONTRACT_PART_TIME' | 'PERMANENT' | 'PERMANENT_PART_TIME' | 'INTERNSHIP' | 'APPRENTICESHIP' | 'FREELANCE' | 'FREELANCE_ARTS_WORKER' | 'CIVIL_SERVICE_INTERNSHIP' | 'VOLUNTEERING' | 'CIVIL_SERVANT' | 'TEMPORARY';
+                employment_type?: 'FULL_TIME' | 'PART_TIME' | 'SEASONAL' | 'SELF_EMPLOYED' | 'CONTRACT' | 'CONTRACT_PART_TIME' | 'PERMANENT' | 'PERMANENT_PART_TIME' | 'INTERNSHIP' | 'APPRENTICESHIP' | 'FREELANCE' | 'FREELANCE_ARTS_WORKER' | 'CIVIL_SERVICE_INTERNSHIP' | 'VOLUNTEERING' | 'CIVIL_SERVANT' | 'TEMPORARY';
                 /**
                  * Workplace type of the experience.
                  */
@@ -71407,7 +77574,7 @@ export type PerformSalesSearchFromUrlResponses = {
                     /**
                      * Employment type of the experience.
                      */
-                    employment_type?: 'SELF_EMPLOYED' | 'CONTRACT' | 'CONTRACT_PART_TIME' | 'PERMANENT' | 'PERMANENT_PART_TIME' | 'INTERNSHIP' | 'APPRENTICESHIP' | 'FREELANCE' | 'FREELANCE_ARTS_WORKER' | 'CIVIL_SERVICE_INTERNSHIP' | 'VOLUNTEERING' | 'CIVIL_SERVANT' | 'TEMPORARY';
+                    employment_type?: 'FULL_TIME' | 'PART_TIME' | 'SEASONAL' | 'SELF_EMPLOYED' | 'CONTRACT' | 'CONTRACT_PART_TIME' | 'PERMANENT' | 'PERMANENT_PART_TIME' | 'INTERNSHIP' | 'APPRENTICESHIP' | 'FREELANCE' | 'FREELANCE_ARTS_WORKER' | 'CIVIL_SERVICE_INTERNSHIP' | 'VOLUNTEERING' | 'CIVIL_SERVANT' | 'TEMPORARY';
                     /**
                      * Workplace type of the experience.
                      */
@@ -72313,7 +78480,7 @@ export type PerformSalesPeopleSearchResponses = {
                 /**
                  * Employment type of the experience.
                  */
-                employment_type?: 'SELF_EMPLOYED' | 'CONTRACT' | 'CONTRACT_PART_TIME' | 'PERMANENT' | 'PERMANENT_PART_TIME' | 'INTERNSHIP' | 'APPRENTICESHIP' | 'FREELANCE' | 'FREELANCE_ARTS_WORKER' | 'CIVIL_SERVICE_INTERNSHIP' | 'VOLUNTEERING' | 'CIVIL_SERVANT' | 'TEMPORARY';
+                employment_type?: 'FULL_TIME' | 'PART_TIME' | 'SEASONAL' | 'SELF_EMPLOYED' | 'CONTRACT' | 'CONTRACT_PART_TIME' | 'PERMANENT' | 'PERMANENT_PART_TIME' | 'INTERNSHIP' | 'APPRENTICESHIP' | 'FREELANCE' | 'FREELANCE_ARTS_WORKER' | 'CIVIL_SERVICE_INTERNSHIP' | 'VOLUNTEERING' | 'CIVIL_SERVANT' | 'TEMPORARY';
                 /**
                  * Workplace type of the experience.
                  */
@@ -73115,7 +79282,7 @@ export type BrowseSalesLeadListResponses = {
                 /**
                  * Employment type of the experience.
                  */
-                employment_type?: 'SELF_EMPLOYED' | 'CONTRACT' | 'CONTRACT_PART_TIME' | 'PERMANENT' | 'PERMANENT_PART_TIME' | 'INTERNSHIP' | 'APPRENTICESHIP' | 'FREELANCE' | 'FREELANCE_ARTS_WORKER' | 'CIVIL_SERVICE_INTERNSHIP' | 'VOLUNTEERING' | 'CIVIL_SERVANT' | 'TEMPORARY';
+                employment_type?: 'FULL_TIME' | 'PART_TIME' | 'SEASONAL' | 'SELF_EMPLOYED' | 'CONTRACT' | 'CONTRACT_PART_TIME' | 'PERMANENT' | 'PERMANENT_PART_TIME' | 'INTERNSHIP' | 'APPRENTICESHIP' | 'FREELANCE' | 'FREELANCE_ARTS_WORKER' | 'CIVIL_SERVICE_INTERNSHIP' | 'VOLUNTEERING' | 'CIVIL_SERVANT' | 'TEMPORARY';
                 /**
                  * Workplace type of the experience.
                  */
@@ -73769,7 +79936,7 @@ export type BrowseSalesAccountListResponses = {
                     /**
                      * Employment type of the experience.
                      */
-                    employment_type?: 'SELF_EMPLOYED' | 'CONTRACT' | 'CONTRACT_PART_TIME' | 'PERMANENT' | 'PERMANENT_PART_TIME' | 'INTERNSHIP' | 'APPRENTICESHIP' | 'FREELANCE' | 'FREELANCE_ARTS_WORKER' | 'CIVIL_SERVICE_INTERNSHIP' | 'VOLUNTEERING' | 'CIVIL_SERVANT' | 'TEMPORARY';
+                    employment_type?: 'FULL_TIME' | 'PART_TIME' | 'SEASONAL' | 'SELF_EMPLOYED' | 'CONTRACT' | 'CONTRACT_PART_TIME' | 'PERMANENT' | 'PERMANENT_PART_TIME' | 'INTERNSHIP' | 'APPRENTICESHIP' | 'FREELANCE' | 'FREELANCE_ARTS_WORKER' | 'CIVIL_SERVICE_INTERNSHIP' | 'VOLUNTEERING' | 'CIVIL_SERVANT' | 'TEMPORARY';
                     /**
                      * Workplace type of the experience.
                      */
@@ -73958,6 +80125,1389 @@ export type SearchLocationsResponses = {
 };
 
 export type SearchLocationsResponse = SearchLocationsResponses[keyof SearchLocationsResponses];
+
+export type PerformInstagramPostsSearchData = {
+    /**
+     * The posts search request.
+     */
+    body: {
+        /**
+         * A word, or a hashtag starting with `#`, to search posts for.
+         */
+        keywords: string;
+    };
+    path: {
+        /**
+         * ID of the Account (acc_xxx) to call the method on behalf of.
+         */
+        account_id: string;
+    };
+    query?: {
+        /**
+         * A cursor used for pagination. Use `next_cursor` given by the previous page of the list.
+         */
+        cursor?: string;
+    };
+    url: '/v2/{account_id}/instagram/search/posts';
+};
+
+export type PerformInstagramPostsSearchResponses = {
+    /**
+     * Default Response
+     */
+    200: {
+        data: Array<{
+            object: 'Post';
+            /**
+             * The ID of the post for the provider.
+             */
+            id: string;
+            /**
+             * The URL to share the post.
+             */
+            share_url: string;
+            /**
+             * The creation date of the post. Uses ISO 8601 UTC datetime (YYYY-MM-DDTHH:MM:SS.sssZ).
+             */
+            created_at: string;
+            /**
+             * The title of the post.
+             */
+            title?: string;
+            /**
+             * The text content of the post.
+             */
+            text: string;
+            /**
+             * The author of the post.
+             */
+            author: {
+                /**
+                 * Unique identifier of the user for the provider. Usually an internal identifier used by the API only.
+                 */
+                id: string;
+                object: 'User';
+                /**
+                 * Type of the user
+                 * - `individual` is an individual user.
+                 * - `organization` is an organization / business entity.
+                 * - `other` is an other type of entity.
+                 */
+                type: 'individual' | 'organization' | 'other';
+                /**
+                 * Public identifier of the user for the provider. Usually a shareable tag visible in urls and profiles.
+                 */
+                public_identifier?: string;
+                /**
+                 * Display name of the user as exposed by the provider.
+                 */
+                display_name: string;
+                /**
+                 * First name of the user.
+                 */
+                first_name?: string;
+                /**
+                 * Last name of the user.
+                 */
+                last_name?: string;
+                /**
+                 * Public url to the profile of the user.
+                 */
+                profile_url?: string;
+                /**
+                 * Public url to the profile picture of the user.
+                 */
+                public_picture_url?: string;
+                /**
+                 * Private url to download the profile picture of the user. This url require authentication.
+                 */
+                private_picture_download_url?: string;
+                /**
+                 * Description of the user.
+                 */
+                description?: string;
+                /**
+                 * Provider-specific user data.
+                 */
+                specifics?: unknown;
+            };
+            /**
+             * If the account owner has reacted to this post, the value of the reaction (emoji unicode or reaction type), `true` if no details on the reaction, else `false`.
+             */
+            user_reacted: boolean | string;
+            /**
+             * The permissions for the account owner on the post.
+             */
+            permissions: {
+                /**
+                 * Whether the account owner can share the post.
+                 */
+                can_share: boolean;
+                /**
+                 * Whether the account owner can react to the post.
+                 */
+                can_react: boolean;
+                /**
+                 * Whether the account owner can comment on the post.
+                 */
+                can_post_comments: boolean;
+            };
+            /**
+             * The counter of reactions to the post. `null` if counter is hidden.
+             */
+            reactions_counter: Array<{
+                /**
+                 * Value of the reaction. Usually an emoji unicode.
+                 */
+                reaction: string;
+                /**
+                 * The total count of this reaction.
+                 */
+                count: number;
+            }> | null;
+            /**
+             * The number of comments to the post. `null` if counter is hidden.
+             */
+            comments_counter: number | null;
+            /**
+             * The number of reposts of the post. `null` if counter is hidden.
+             */
+            reposts_counter: number | null;
+            /**
+             * Data about the poll if the post is a poll.
+             */
+            poll?: {
+                /**
+                 * The ID of the poll.
+                 */
+                id: string;
+                /**
+                 * The total number of votes for the poll.
+                 */
+                total_votes_count: number;
+                /**
+                 * The question of the poll.
+                 */
+                question: string;
+                /**
+                 * Whether the poll is open. If the poll is closed, the user can only see the results.
+                 */
+                is_open: boolean;
+                options: Array<{
+                    /**
+                     * The ID of the option.
+                     */
+                    id: string;
+                    /**
+                     * The displayed text of the option.
+                     */
+                    text: string;
+                    /**
+                     * Whether the option is the winning option.
+                     */
+                    win: boolean;
+                    /**
+                     * The number of votes for this option.
+                     */
+                    votes_count: number;
+                }>;
+            };
+            /**
+             * Data about the event if the post is an event.
+             */
+            event?: {
+                /**
+                 * The ID of the event.
+                 */
+                id: string;
+                /**
+                 * The name of the event.
+                 */
+                name: string;
+                /**
+                 * The link to the event.
+                 */
+                url?: string;
+                /**
+                 * Whether the event is an online event.
+                 */
+                online: boolean;
+                /**
+                 * The location of the event.
+                 */
+                location?: string;
+                /**
+                 * The description of the event.
+                 */
+                description?: string;
+                /**
+                 * Public url to the picture of the event.
+                 */
+                public_picture_url?: string;
+                /**
+                 * The date when the event will start. Uses ISO 8601 UTC datetime (YYYY-MM-DDTHH:MM:SS.sssZ).
+                 */
+                starts_on?: string;
+                /**
+                 * The date when the event will end. Uses ISO 8601 UTC datetime (YYYY-MM-DDTHH:MM:SS.sssZ).
+                 */
+                ends_on?: string;
+            };
+            /**
+             * List of post attachments.
+             */
+            attachments: Array<{
+                object: 'Attachment';
+                /**
+                 * The unique identifier of the attachment.
+                 */
+                id: string;
+                /**
+                 * The size of the attachment in bytes.
+                 */
+                file_size?: number;
+                /**
+                 * Is the attachment inline in the content.
+                 */
+                is_inline: boolean;
+                /**
+                 * Reserved for email attachments. The Content-ID (CID) used to reference the attachment inline in the email HTML body via `cid:`. Provided without the surrounding angle brackets.
+                 */
+                content_id?: string;
+                /**
+                 * The attachment is not available for download because it was removed from provider servers.
+                 */
+                is_unavailable?: boolean;
+                /**
+                 * The MIME type of the attachment.
+                 */
+                mimetype: string;
+                /**
+                 * The URL to download the attachment.
+                 */
+                url: string;
+                /**
+                 * The URL expiration timestamp. Uses ISO 8601 UTC datetime (YYYY-MM-DDTHH:MM:SS.sssZ).
+                 */
+                url_expires_at?: string;
+                /**
+                 * The file content encoded as base64, when available directly without an additional download.
+                 */
+                content?: string;
+                type: 'audio';
+                /**
+                 * The duration of the audio in seconds.
+                 */
+                duration?: number;
+                /**
+                 * The audio is a voice note (should be displayed differently)
+                 */
+                voice_note: boolean;
+                /**
+                 * The waveform of the voice note, as a list of amplitude values between 0 and 100.
+                 */
+                waveform?: Array<number>;
+            } | {
+                object: 'Attachment';
+                /**
+                 * The unique identifier of the attachment.
+                 */
+                id: string;
+                /**
+                 * The size of the attachment in bytes.
+                 */
+                file_size?: number;
+                /**
+                 * Is the attachment inline in the content.
+                 */
+                is_inline: boolean;
+                /**
+                 * Reserved for email attachments. The Content-ID (CID) used to reference the attachment inline in the email HTML body via `cid:`. Provided without the surrounding angle brackets.
+                 */
+                content_id?: string;
+                /**
+                 * The attachment is not available for download because it was removed from provider servers.
+                 */
+                is_unavailable?: boolean;
+                /**
+                 * The MIME type of the attachment.
+                 */
+                mimetype: string;
+                /**
+                 * The URL to download the attachment.
+                 */
+                url: string;
+                /**
+                 * The URL expiration timestamp. Uses ISO 8601 UTC datetime (YYYY-MM-DDTHH:MM:SS.sssZ).
+                 */
+                url_expires_at?: string;
+                /**
+                 * The file content encoded as base64, when available directly without an additional download.
+                 */
+                content?: string;
+                type: 'img';
+                /**
+                 * The size of the image in pixels.
+                 */
+                size?: {
+                    height: number;
+                    width: number;
+                };
+                /**
+                 * The image is a sticker (should be displayed differently)
+                 */
+                sticker: boolean;
+            } | {
+                object: 'Attachment';
+                /**
+                 * The unique identifier of the attachment.
+                 */
+                id: string;
+                /**
+                 * The size of the attachment in bytes.
+                 */
+                file_size?: number;
+                /**
+                 * Is the attachment inline in the content.
+                 */
+                is_inline: boolean;
+                /**
+                 * Reserved for email attachments. The Content-ID (CID) used to reference the attachment inline in the email HTML body via `cid:`. Provided without the surrounding angle brackets.
+                 */
+                content_id?: string;
+                /**
+                 * The attachment is not available for download because it was removed from provider servers.
+                 */
+                is_unavailable?: boolean;
+                /**
+                 * The MIME type of the attachment.
+                 */
+                mimetype: string;
+                /**
+                 * The URL to download the attachment.
+                 */
+                url: string;
+                /**
+                 * The URL expiration timestamp. Uses ISO 8601 UTC datetime (YYYY-MM-DDTHH:MM:SS.sssZ).
+                 */
+                url_expires_at?: string;
+                /**
+                 * The file content encoded as base64, when available directly without an additional download.
+                 */
+                content?: string;
+                type: 'video';
+                /**
+                 * The duration of the video in seconds.
+                 */
+                duration?: number;
+                /**
+                 * The size of the video in pixels.
+                 */
+                size: {
+                    height: number;
+                    width: number;
+                };
+                /**
+                 * The video is a GIF (should be displayed differently)
+                 */
+                gif: boolean;
+            } | {
+                object: 'Attachment';
+                /**
+                 * The unique identifier of the attachment.
+                 */
+                id: string;
+                /**
+                 * The size of the attachment in bytes.
+                 */
+                file_size?: number;
+                /**
+                 * Is the attachment inline in the content.
+                 */
+                is_inline: boolean;
+                /**
+                 * Reserved for email attachments. The Content-ID (CID) used to reference the attachment inline in the email HTML body via `cid:`. Provided without the surrounding angle brackets.
+                 */
+                content_id?: string;
+                /**
+                 * The attachment is not available for download because it was removed from provider servers.
+                 */
+                is_unavailable?: boolean;
+                /**
+                 * The MIME type of the attachment.
+                 */
+                mimetype: string;
+                /**
+                 * The URL to download the attachment.
+                 */
+                url: string;
+                /**
+                 * The URL expiration timestamp. Uses ISO 8601 UTC datetime (YYYY-MM-DDTHH:MM:SS.sssZ).
+                 */
+                url_expires_at?: string;
+                /**
+                 * The file content encoded as base64, when available directly without an additional download.
+                 */
+                content?: string;
+                type: 'file';
+                /**
+                 * The name of the file, including the extension.
+                 */
+                filename: string;
+            } | {
+                object: 'Attachment';
+                /**
+                 * The unique identifier of the attachment.
+                 */
+                id: string;
+                /**
+                 * The size of the attachment in bytes.
+                 */
+                file_size?: number;
+                /**
+                 * Is the attachment inline in the content.
+                 */
+                is_inline: boolean;
+                /**
+                 * Reserved for email attachments. The Content-ID (CID) used to reference the attachment inline in the email HTML body via `cid:`. Provided without the surrounding angle brackets.
+                 */
+                content_id?: string;
+                /**
+                 * The attachment is not available for download because it was removed from provider servers.
+                 */
+                is_unavailable?: boolean;
+                /**
+                 * The MIME type of the attachment.
+                 */
+                mimetype: string;
+                /**
+                 * The URL of the shared content.
+                 */
+                url: string;
+                /**
+                 * The URL expiration timestamp. Uses ISO 8601 UTC datetime (YYYY-MM-DDTHH:MM:SS.sssZ).
+                 */
+                url_expires_at?: string;
+                /**
+                 * The file content encoded as base64, when available directly without an additional download.
+                 */
+                content?: string;
+                type: 'shared_content';
+                /**
+                 * The type of content being shared.
+                 */
+                media_type: 'post' | 'story' | 'url' | 'reel' | 'job_posting';
+                /**
+                 * The author of the shared content, if applicable.
+                 */
+                author?: string;
+                /**
+                 * A brief description of the shared content.
+                 */
+                description?: string;
+            } | {
+                object: 'Attachment';
+                /**
+                 * The unique identifier of the attachment.
+                 */
+                id: string;
+                /**
+                 * The size of the attachment in bytes.
+                 */
+                file_size?: number;
+                /**
+                 * Is the attachment inline in the content.
+                 */
+                is_inline: boolean;
+                /**
+                 * Reserved for email attachments. The Content-ID (CID) used to reference the attachment inline in the email HTML body via `cid:`. Provided without the surrounding angle brackets.
+                 */
+                content_id?: string;
+                /**
+                 * The attachment is not available for download because it was removed from provider servers.
+                 */
+                is_unavailable?: boolean;
+                /**
+                 * The MIME type of the attachment.
+                 */
+                mimetype: string;
+                /**
+                 * The URL to download the attachment.
+                 */
+                url: string;
+                /**
+                 * The URL expiration timestamp. Uses ISO 8601 UTC datetime (YYYY-MM-DDTHH:MM:SS.sssZ).
+                 */
+                url_expires_at?: string;
+                /**
+                 * The file content encoded as base64, when available directly without an additional download.
+                 */
+                content?: string;
+                type: 'contact_card';
+                /**
+                 * The name of the shared contact.
+                 */
+                display_name?: string;
+                /**
+                 * The organization of the shared contact.
+                 */
+                organization?: string;
+                /**
+                 * The phone numbers of the shared contact.
+                 */
+                phones: Array<{
+                    /**
+                     * The phone number of the shared contact.
+                     */
+                    number: string;
+                    /**
+                     * The label of the phone number, as set by the contact owner (CELL, WORK, ...).
+                     */
+                    type?: string;
+                }>;
+                /**
+                 * The email addresses of the shared contact.
+                 */
+                emails: Array<{
+                    /**
+                     * The email address of the shared contact.
+                     */
+                    address: string;
+                    /**
+                     * The label of the email address, as set by the contact owner (HOME, WORK, ...).
+                     */
+                    type?: string;
+                }>;
+            }>;
+            /**
+             * Analytics data of the post. Metrics not provided by the provider are omitted.
+             */
+            analytics?: {
+                /**
+                 * The number of impressions of the post.
+                 */
+                impressions_counter?: number;
+                /**
+                 * The number of engagements of the post.
+                 */
+                engagements_counter?: number;
+                /**
+                 * The engagement rate of the post.
+                 */
+                engagement_rate?: number;
+                /**
+                 * The number of clicks of the post.
+                 */
+                clicks_counter?: number;
+                /**
+                 * The clickthrough rate of the post.
+                 */
+                clickthrough_rate?: number;
+                /**
+                 * The number of page viewers from this post.
+                 */
+                page_viewers_from_this_post_counter?: number;
+                /**
+                 * The number of followers gained from this post.
+                 */
+                followers_gained_from_this_post_counter?: number;
+                /**
+                 * The number of users reached from this post.
+                 */
+                users_reached_counter?: number;
+            };
+            /**
+             * Object containing provider-specific post data.
+             */
+            specifics?: unknown;
+            /**
+             * `true` if this post is reposted by someone without quote. Quoted post does not qualify as a repost.
+             */
+            is_repost: boolean;
+            /**
+             * The user who reposted the post if `is_repost` is `true`.
+             */
+            reposted_by?: {
+                /**
+                 * Unique identifier of the user for the provider. Usually an internal identifier used by the API only.
+                 */
+                id: string;
+                object: 'User';
+                /**
+                 * Type of the user
+                 * - `individual` is an individual user.
+                 * - `organization` is an organization / business entity.
+                 * - `other` is an other type of entity.
+                 */
+                type: 'individual' | 'organization' | 'other';
+                /**
+                 * Public identifier of the user for the provider. Usually a shareable tag visible in urls and profiles.
+                 */
+                public_identifier?: string;
+                /**
+                 * Display name of the user as exposed by the provider.
+                 */
+                display_name: string;
+                /**
+                 * First name of the user.
+                 */
+                first_name?: string;
+                /**
+                 * Last name of the user.
+                 */
+                last_name?: string;
+                /**
+                 * Public url to the profile of the user.
+                 */
+                profile_url?: string;
+                /**
+                 * Public url to the profile picture of the user.
+                 */
+                public_picture_url?: string;
+                /**
+                 * Private url to download the profile picture of the user. This url require authentication.
+                 */
+                private_picture_download_url?: string;
+                /**
+                 * Description of the user.
+                 */
+                description?: string;
+                /**
+                 * Provider-specific user data.
+                 */
+                specifics?: unknown;
+            };
+            /**
+             * The post that is quoted in this post.
+             */
+            quoted_post?: {
+                object: 'Post';
+                /**
+                 * The ID of the post for the provider.
+                 */
+                id: string;
+                /**
+                 * The URL to share the post.
+                 */
+                share_url: string;
+                /**
+                 * The creation date of the post. Uses ISO 8601 UTC datetime (YYYY-MM-DDTHH:MM:SS.sssZ).
+                 */
+                created_at: string;
+                /**
+                 * The title of the post.
+                 */
+                title?: string;
+                /**
+                 * The text content of the post.
+                 */
+                text: string;
+                /**
+                 * The author of the post.
+                 */
+                author: {
+                    /**
+                     * Unique identifier of the user for the provider. Usually an internal identifier used by the API only.
+                     */
+                    id: string;
+                    object: 'User';
+                    /**
+                     * Type of the user
+                     * - `individual` is an individual user.
+                     * - `organization` is an organization / business entity.
+                     * - `other` is an other type of entity.
+                     */
+                    type: 'individual' | 'organization' | 'other';
+                    /**
+                     * Public identifier of the user for the provider. Usually a shareable tag visible in urls and profiles.
+                     */
+                    public_identifier?: string;
+                    /**
+                     * Display name of the user as exposed by the provider.
+                     */
+                    display_name: string;
+                    /**
+                     * First name of the user.
+                     */
+                    first_name?: string;
+                    /**
+                     * Last name of the user.
+                     */
+                    last_name?: string;
+                    /**
+                     * Public url to the profile of the user.
+                     */
+                    profile_url?: string;
+                    /**
+                     * Public url to the profile picture of the user.
+                     */
+                    public_picture_url?: string;
+                    /**
+                     * Private url to download the profile picture of the user. This url require authentication.
+                     */
+                    private_picture_download_url?: string;
+                    /**
+                     * Description of the user.
+                     */
+                    description?: string;
+                    /**
+                     * Provider-specific user data.
+                     */
+                    specifics?: unknown;
+                };
+                /**
+                 * If the account owner has reacted to this post, the value of the reaction (emoji unicode or reaction type), `true` if no details on the reaction, else `false`.
+                 */
+                user_reacted: boolean | string;
+                /**
+                 * The permissions for the account owner on the post.
+                 */
+                permissions: {
+                    /**
+                     * Whether the account owner can share the post.
+                     */
+                    can_share: boolean;
+                    /**
+                     * Whether the account owner can react to the post.
+                     */
+                    can_react: boolean;
+                    /**
+                     * Whether the account owner can comment on the post.
+                     */
+                    can_post_comments: boolean;
+                };
+                /**
+                 * The counter of reactions to the post. `null` if counter is hidden.
+                 */
+                reactions_counter: Array<{
+                    /**
+                     * Value of the reaction. Usually an emoji unicode.
+                     */
+                    reaction: string;
+                    /**
+                     * The total count of this reaction.
+                     */
+                    count: number;
+                }> | null;
+                /**
+                 * The number of comments to the post. `null` if counter is hidden.
+                 */
+                comments_counter: number | null;
+                /**
+                 * The number of reposts of the post. `null` if counter is hidden.
+                 */
+                reposts_counter: number | null;
+                /**
+                 * Data about the poll if the post is a poll.
+                 */
+                poll?: {
+                    /**
+                     * The ID of the poll.
+                     */
+                    id: string;
+                    /**
+                     * The total number of votes for the poll.
+                     */
+                    total_votes_count: number;
+                    /**
+                     * The question of the poll.
+                     */
+                    question: string;
+                    /**
+                     * Whether the poll is open. If the poll is closed, the user can only see the results.
+                     */
+                    is_open: boolean;
+                    options: Array<{
+                        /**
+                         * The ID of the option.
+                         */
+                        id: string;
+                        /**
+                         * The displayed text of the option.
+                         */
+                        text: string;
+                        /**
+                         * Whether the option is the winning option.
+                         */
+                        win: boolean;
+                        /**
+                         * The number of votes for this option.
+                         */
+                        votes_count: number;
+                    }>;
+                };
+                /**
+                 * Data about the event if the post is an event.
+                 */
+                event?: {
+                    /**
+                     * The ID of the event.
+                     */
+                    id: string;
+                    /**
+                     * The name of the event.
+                     */
+                    name: string;
+                    /**
+                     * The link to the event.
+                     */
+                    url?: string;
+                    /**
+                     * Whether the event is an online event.
+                     */
+                    online: boolean;
+                    /**
+                     * The location of the event.
+                     */
+                    location?: string;
+                    /**
+                     * The description of the event.
+                     */
+                    description?: string;
+                    /**
+                     * Public url to the picture of the event.
+                     */
+                    public_picture_url?: string;
+                    /**
+                     * The date when the event will start. Uses ISO 8601 UTC datetime (YYYY-MM-DDTHH:MM:SS.sssZ).
+                     */
+                    starts_on?: string;
+                    /**
+                     * The date when the event will end. Uses ISO 8601 UTC datetime (YYYY-MM-DDTHH:MM:SS.sssZ).
+                     */
+                    ends_on?: string;
+                };
+                /**
+                 * List of post attachments.
+                 */
+                attachments: Array<{
+                    object: 'Attachment';
+                    /**
+                     * The unique identifier of the attachment.
+                     */
+                    id: string;
+                    /**
+                     * The size of the attachment in bytes.
+                     */
+                    file_size?: number;
+                    /**
+                     * Is the attachment inline in the content.
+                     */
+                    is_inline: boolean;
+                    /**
+                     * Reserved for email attachments. The Content-ID (CID) used to reference the attachment inline in the email HTML body via `cid:`. Provided without the surrounding angle brackets.
+                     */
+                    content_id?: string;
+                    /**
+                     * The attachment is not available for download because it was removed from provider servers.
+                     */
+                    is_unavailable?: boolean;
+                    /**
+                     * The MIME type of the attachment.
+                     */
+                    mimetype: string;
+                    /**
+                     * The URL to download the attachment.
+                     */
+                    url: string;
+                    /**
+                     * The URL expiration timestamp. Uses ISO 8601 UTC datetime (YYYY-MM-DDTHH:MM:SS.sssZ).
+                     */
+                    url_expires_at?: string;
+                    /**
+                     * The file content encoded as base64, when available directly without an additional download.
+                     */
+                    content?: string;
+                    type: 'audio';
+                    /**
+                     * The duration of the audio in seconds.
+                     */
+                    duration?: number;
+                    /**
+                     * The audio is a voice note (should be displayed differently)
+                     */
+                    voice_note: boolean;
+                    /**
+                     * The waveform of the voice note, as a list of amplitude values between 0 and 100.
+                     */
+                    waveform?: Array<number>;
+                } | {
+                    object: 'Attachment';
+                    /**
+                     * The unique identifier of the attachment.
+                     */
+                    id: string;
+                    /**
+                     * The size of the attachment in bytes.
+                     */
+                    file_size?: number;
+                    /**
+                     * Is the attachment inline in the content.
+                     */
+                    is_inline: boolean;
+                    /**
+                     * Reserved for email attachments. The Content-ID (CID) used to reference the attachment inline in the email HTML body via `cid:`. Provided without the surrounding angle brackets.
+                     */
+                    content_id?: string;
+                    /**
+                     * The attachment is not available for download because it was removed from provider servers.
+                     */
+                    is_unavailable?: boolean;
+                    /**
+                     * The MIME type of the attachment.
+                     */
+                    mimetype: string;
+                    /**
+                     * The URL to download the attachment.
+                     */
+                    url: string;
+                    /**
+                     * The URL expiration timestamp. Uses ISO 8601 UTC datetime (YYYY-MM-DDTHH:MM:SS.sssZ).
+                     */
+                    url_expires_at?: string;
+                    /**
+                     * The file content encoded as base64, when available directly without an additional download.
+                     */
+                    content?: string;
+                    type: 'img';
+                    /**
+                     * The size of the image in pixels.
+                     */
+                    size?: {
+                        height: number;
+                        width: number;
+                    };
+                    /**
+                     * The image is a sticker (should be displayed differently)
+                     */
+                    sticker: boolean;
+                } | {
+                    object: 'Attachment';
+                    /**
+                     * The unique identifier of the attachment.
+                     */
+                    id: string;
+                    /**
+                     * The size of the attachment in bytes.
+                     */
+                    file_size?: number;
+                    /**
+                     * Is the attachment inline in the content.
+                     */
+                    is_inline: boolean;
+                    /**
+                     * Reserved for email attachments. The Content-ID (CID) used to reference the attachment inline in the email HTML body via `cid:`. Provided without the surrounding angle brackets.
+                     */
+                    content_id?: string;
+                    /**
+                     * The attachment is not available for download because it was removed from provider servers.
+                     */
+                    is_unavailable?: boolean;
+                    /**
+                     * The MIME type of the attachment.
+                     */
+                    mimetype: string;
+                    /**
+                     * The URL to download the attachment.
+                     */
+                    url: string;
+                    /**
+                     * The URL expiration timestamp. Uses ISO 8601 UTC datetime (YYYY-MM-DDTHH:MM:SS.sssZ).
+                     */
+                    url_expires_at?: string;
+                    /**
+                     * The file content encoded as base64, when available directly without an additional download.
+                     */
+                    content?: string;
+                    type: 'video';
+                    /**
+                     * The duration of the video in seconds.
+                     */
+                    duration?: number;
+                    /**
+                     * The size of the video in pixels.
+                     */
+                    size: {
+                        height: number;
+                        width: number;
+                    };
+                    /**
+                     * The video is a GIF (should be displayed differently)
+                     */
+                    gif: boolean;
+                } | {
+                    object: 'Attachment';
+                    /**
+                     * The unique identifier of the attachment.
+                     */
+                    id: string;
+                    /**
+                     * The size of the attachment in bytes.
+                     */
+                    file_size?: number;
+                    /**
+                     * Is the attachment inline in the content.
+                     */
+                    is_inline: boolean;
+                    /**
+                     * Reserved for email attachments. The Content-ID (CID) used to reference the attachment inline in the email HTML body via `cid:`. Provided without the surrounding angle brackets.
+                     */
+                    content_id?: string;
+                    /**
+                     * The attachment is not available for download because it was removed from provider servers.
+                     */
+                    is_unavailable?: boolean;
+                    /**
+                     * The MIME type of the attachment.
+                     */
+                    mimetype: string;
+                    /**
+                     * The URL to download the attachment.
+                     */
+                    url: string;
+                    /**
+                     * The URL expiration timestamp. Uses ISO 8601 UTC datetime (YYYY-MM-DDTHH:MM:SS.sssZ).
+                     */
+                    url_expires_at?: string;
+                    /**
+                     * The file content encoded as base64, when available directly without an additional download.
+                     */
+                    content?: string;
+                    type: 'file';
+                    /**
+                     * The name of the file, including the extension.
+                     */
+                    filename: string;
+                } | {
+                    object: 'Attachment';
+                    /**
+                     * The unique identifier of the attachment.
+                     */
+                    id: string;
+                    /**
+                     * The size of the attachment in bytes.
+                     */
+                    file_size?: number;
+                    /**
+                     * Is the attachment inline in the content.
+                     */
+                    is_inline: boolean;
+                    /**
+                     * Reserved for email attachments. The Content-ID (CID) used to reference the attachment inline in the email HTML body via `cid:`. Provided without the surrounding angle brackets.
+                     */
+                    content_id?: string;
+                    /**
+                     * The attachment is not available for download because it was removed from provider servers.
+                     */
+                    is_unavailable?: boolean;
+                    /**
+                     * The MIME type of the attachment.
+                     */
+                    mimetype: string;
+                    /**
+                     * The URL of the shared content.
+                     */
+                    url: string;
+                    /**
+                     * The URL expiration timestamp. Uses ISO 8601 UTC datetime (YYYY-MM-DDTHH:MM:SS.sssZ).
+                     */
+                    url_expires_at?: string;
+                    /**
+                     * The file content encoded as base64, when available directly without an additional download.
+                     */
+                    content?: string;
+                    type: 'shared_content';
+                    /**
+                     * The type of content being shared.
+                     */
+                    media_type: 'post' | 'story' | 'url' | 'reel' | 'job_posting';
+                    /**
+                     * The author of the shared content, if applicable.
+                     */
+                    author?: string;
+                    /**
+                     * A brief description of the shared content.
+                     */
+                    description?: string;
+                } | {
+                    object: 'Attachment';
+                    /**
+                     * The unique identifier of the attachment.
+                     */
+                    id: string;
+                    /**
+                     * The size of the attachment in bytes.
+                     */
+                    file_size?: number;
+                    /**
+                     * Is the attachment inline in the content.
+                     */
+                    is_inline: boolean;
+                    /**
+                     * Reserved for email attachments. The Content-ID (CID) used to reference the attachment inline in the email HTML body via `cid:`. Provided without the surrounding angle brackets.
+                     */
+                    content_id?: string;
+                    /**
+                     * The attachment is not available for download because it was removed from provider servers.
+                     */
+                    is_unavailable?: boolean;
+                    /**
+                     * The MIME type of the attachment.
+                     */
+                    mimetype: string;
+                    /**
+                     * The URL to download the attachment.
+                     */
+                    url: string;
+                    /**
+                     * The URL expiration timestamp. Uses ISO 8601 UTC datetime (YYYY-MM-DDTHH:MM:SS.sssZ).
+                     */
+                    url_expires_at?: string;
+                    /**
+                     * The file content encoded as base64, when available directly without an additional download.
+                     */
+                    content?: string;
+                    type: 'contact_card';
+                    /**
+                     * The name of the shared contact.
+                     */
+                    display_name?: string;
+                    /**
+                     * The organization of the shared contact.
+                     */
+                    organization?: string;
+                    /**
+                     * The phone numbers of the shared contact.
+                     */
+                    phones: Array<{
+                        /**
+                         * The phone number of the shared contact.
+                         */
+                        number: string;
+                        /**
+                         * The label of the phone number, as set by the contact owner (CELL, WORK, ...).
+                         */
+                        type?: string;
+                    }>;
+                    /**
+                     * The email addresses of the shared contact.
+                     */
+                    emails: Array<{
+                        /**
+                         * The email address of the shared contact.
+                         */
+                        address: string;
+                        /**
+                         * The label of the email address, as set by the contact owner (HOME, WORK, ...).
+                         */
+                        type?: string;
+                    }>;
+                }>;
+                /**
+                 * Analytics data of the post. Metrics not provided by the provider are omitted.
+                 */
+                analytics?: {
+                    /**
+                     * The number of impressions of the post.
+                     */
+                    impressions_counter?: number;
+                    /**
+                     * The number of engagements of the post.
+                     */
+                    engagements_counter?: number;
+                    /**
+                     * The engagement rate of the post.
+                     */
+                    engagement_rate?: number;
+                    /**
+                     * The number of clicks of the post.
+                     */
+                    clicks_counter?: number;
+                    /**
+                     * The clickthrough rate of the post.
+                     */
+                    clickthrough_rate?: number;
+                    /**
+                     * The number of page viewers from this post.
+                     */
+                    page_viewers_from_this_post_counter?: number;
+                    /**
+                     * The number of followers gained from this post.
+                     */
+                    followers_gained_from_this_post_counter?: number;
+                    /**
+                     * The number of users reached from this post.
+                     */
+                    users_reached_counter?: number;
+                };
+                /**
+                 * Object containing provider-specific post data.
+                 */
+                specifics?: unknown;
+            };
+        }>;
+        /**
+         * Total number of results if supported by the provider.
+         */
+        total_count?: number;
+        /**
+         * Cursor to get the next page of results if supported. Else use `offset`.
+         */
+        next_cursor?: string;
+    };
+};
+
+export type PerformInstagramPostsSearchResponse = PerformInstagramPostsSearchResponses[keyof PerformInstagramPostsSearchResponses];
+
+export type PerformInstagramPeopleSearchData = {
+    /**
+     * The accounts search request.
+     */
+    body: {
+        /**
+         * The keywords to search accounts for.
+         */
+        keywords: string;
+    };
+    path: {
+        /**
+         * ID of the Account (acc_xxx) to call the method on behalf of.
+         */
+        account_id: string;
+    };
+    query?: {
+        /**
+         * The limit of items to be returned. The maximum allowed value depends on the provider. This is a ceiling, not a guarantee: some providers can return fewer items than requested for a given page.
+         */
+        limit?: number;
+    };
+    url: '/v2/{account_id}/instagram/search/people';
+};
+
+export type PerformInstagramPeopleSearchResponses = {
+    /**
+     * People search results
+     *
+     * The people found, as users.
+     */
+    200: {
+        data: Array<{
+            /**
+             * Unique identifier of the user for the provider. Usually an internal identifier used by the API only.
+             */
+            id: string;
+            object: 'User';
+            /**
+             * Type of the user
+             * - `individual` is an individual user.
+             * - `organization` is an organization / business entity.
+             * - `other` is an other type of entity.
+             */
+            type: 'individual' | 'organization' | 'other';
+            /**
+             * Public identifier of the user for the provider. Usually a shareable tag visible in urls and profiles.
+             */
+            public_identifier?: string;
+            /**
+             * Display name of the user as exposed by the provider.
+             */
+            display_name: string;
+            /**
+             * First name of the user.
+             */
+            first_name?: string;
+            /**
+             * Last name of the user.
+             */
+            last_name?: string;
+            /**
+             * Public url to the profile of the user.
+             */
+            profile_url?: string;
+            /**
+             * Public url to the profile picture of the user.
+             */
+            public_picture_url?: string;
+            /**
+             * Private url to download the profile picture of the user. This url require authentication.
+             */
+            private_picture_download_url?: string;
+            /**
+             * Description of the user.
+             */
+            description?: string;
+            /**
+             * Provider-specific user data.
+             */
+            specifics?: unknown;
+        }>;
+        /**
+         * Total number of results if supported by the provider.
+         */
+        total_count?: number;
+        /**
+         * Cursor to get the next page of results if supported. Else use `offset`.
+         */
+        next_cursor?: string;
+    };
+};
+
+export type PerformInstagramPeopleSearchResponse = PerformInstagramPeopleSearchResponses[keyof PerformInstagramPeopleSearchResponses];
+
+export type SearchInstagramHashtagsData = {
+    body?: never;
+    path: {
+        /**
+         * ID of the Account (acc_xxx) to call the method on behalf of.
+         */
+        account_id: string;
+    };
+    query: {
+        /**
+         * The beginning of the hashtags to search for, with or without `#`.
+         */
+        keywords: string;
+        /**
+         * The limit of items to be returned. The maximum allowed value depends on the provider. This is a ceiling, not a guarantee: some providers can return fewer items than requested for a given page.
+         */
+        limit?: number;
+    };
+    url: '/v2/{account_id}/instagram/search/hashtags';
+};
+
+export type SearchInstagramHashtagsResponses = {
+    /**
+     * Instagram hashtags list
+     *
+     * The hashtags found.
+     */
+    200: {
+        data: Array<{
+            /**
+             * The type of the object: `InstagramHashtag`.
+             */
+            object: 'InstagramHashtag';
+            /**
+             * The hashtag, starting with `#`. Give it as the `keywords` of the posts search.
+             */
+            name: string;
+            /**
+             * The URL of the picture of the hashtag.
+             */
+            picture_url?: string;
+        }>;
+        /**
+         * Total number of results if supported by the provider.
+         */
+        total_count?: number;
+        /**
+         * Cursor to get the next page of results if supported. Else use `offset`.
+         */
+        next_cursor?: string;
+    };
+};
+
+export type SearchInstagramHashtagsResponse = SearchInstagramHashtagsResponses[keyof SearchInstagramHashtagsResponses];
 
 export type GetEmailCategoriesData = {
     body?: never;
@@ -75834,7 +83384,7 @@ export type StartAuthIntentData = {
              */
             premium_access_token?: string;
             /**
-             * The exact user agent of the browser on which the session has been started. You can easily get it in the browser's console with this command : `console.log(navigator.userAgent)`
+             * The exact user agent of the browser on which the session has been started. When reconnecting an Account, the user agent it already uses is kept. You can get it with `console.log(navigator.userAgent)`.
              */
             user_agent: string;
         };
@@ -76137,7 +83687,7 @@ export type StartAuthIntentData = {
              */
             password: string;
             /**
-             * A custom user agent if you need the session to be started from a specific desktop browser. You can get it in the browser's console with `console.log(navigator.userAgent)`. In Hosted Auth, this is collected automatically from the user's browser. When reconnecting an Account, the user agent it already uses is kept.
+             * A custom user agent if you need the session to be started from a specific desktop browser. You can get it in the browser's console with `console.log(navigator.userAgent)`. In Hosted Auth, this is collected automatically from the user's browser or replaced by the custom value when linking a new account and the link allows it. When reconnecting an Account, the user agent it already uses is kept.
              */
             user_agent?: string;
         } | {
@@ -76146,7 +83696,7 @@ export type StartAuthIntentData = {
              */
             sessionid: string;
             /**
-             * The exact user agent of the browser on which the session has been started. You can get it in the browser's console with `console.log(navigator.userAgent)`. In Hosted Auth, this is collected automatically from the user's browser. When reconnecting an Account, the user agent it already uses is kept.
+             * The exact user agent of the browser on which the session has been started. You can get it in the browser's console with `console.log(navigator.userAgent)`. In Hosted Auth, this is collected automatically from the user's browser or replaced by the custom value when linking a new account and the link allows it. When reconnecting an Account, the user agent it already uses is kept.
              */
             user_agent?: string;
         };
@@ -76258,7 +83808,7 @@ export type StartAuthIntentData = {
          */
         provider: 'facebook';
         /**
-         * The exact user agent of the browser used to retrieve the cookies. You can get it in the browser's console with `console.log(navigator.userAgent)`. In Hosted Auth, this is collected automatically from the user's browser. When reconnecting an Account, the user agent it already uses is kept.
+         * The exact user agent of the browser used to retrieve the cookies. You can get it in the browser's console with `console.log(navigator.userAgent)`. In Hosted Auth, this is collected automatically from the user's browser or replaced by the custom value when linking a new account and the link allows it. When reconnecting an Account, the user agent it already uses is kept.
          */
         user_agent?: string;
         /**
@@ -77645,6 +85195,10 @@ export type CreateAuthLinkData = {
                  */
                 login_hint?: string;
                 /**
+                 * If true, users can optionally enter a custom browser user agent in Hosted Auth when linking a new account with a supported provider using password or cookie authentication. This option has no effect on reconnection links and is not available with UniLogin. A supplied value replaces the usual browser user agent. Leaving the field empty preserves the existing behavior.
+                 */
+                allow_user_agent_override?: boolean;
+                /**
                  * If true, the Hosted Auth UI will show a field where the user can provide their own proxy settings. When filled, the user-defined proxy takes precedence over any custom_proxy defined in the configuration and over automatic proxy detection (if the provider supports it).
                  */
                 allow_user_proxy_override?: boolean;
@@ -78323,6 +85877,10 @@ export type CreateAuthLinkData = {
                  * If your application knows which user is trying to authenticate, it can use this parameter to provide a hint to the Hosted Auth. It uses the hint to simplify the login flow either by prefilling the email / username / phone number field in the authentication forms.
                  */
                 login_hint?: string;
+                /**
+                 * If true, users can optionally enter a custom browser user agent in Hosted Auth when linking a new account with a supported provider using password or cookie authentication. This option has no effect on reconnection links and is not available with UniLogin. A supplied value replaces the usual browser user agent. Leaving the field empty preserves the existing behavior.
+                 */
+                allow_user_agent_override?: boolean;
                 /**
                  * If true, the Hosted Auth UI will show a field where the user can provide their own proxy settings. When filled, the user-defined proxy takes precedence over any custom_proxy defined in the configuration and over automatic proxy detection (if the provider supports it).
                  */
