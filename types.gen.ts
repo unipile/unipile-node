@@ -18951,7 +18951,7 @@ export type GetEmailsListData = {
          */
         q?: string;
         /**
-         * Speed up the response by only returning the email metadata. body and body_plain are empty strings, and attachments metadata is excluded.
+         * Speed up the response by only returning the email metadata. body, body_plain, and snippet are empty strings, and attachments metadata is excluded.
          */
         meta_only?: boolean;
         /**
@@ -19034,7 +19034,7 @@ export type GetEmailsListResponses = {
              */
             body_plain: string;
             /**
-             * A short preview of the email, not its complete plain-text body. Use body_plain for the full text.
+             * A short preview of the email, not its complete plain-text body. Use body_plain for the full text. An empty string when meta_only=true.
              */
             snippet: string;
             /**
@@ -19493,7 +19493,7 @@ export type GetFolderEmailsListData = {
          */
         q?: string;
         /**
-         * Speed up the response by only returning the email metadata. body and body_plain are empty strings, and attachments metadata is excluded.
+         * Speed up the response by only returning the email metadata. body, body_plain, and snippet are empty strings, and attachments metadata is excluded.
          */
         meta_only?: boolean;
         /**
@@ -19576,7 +19576,7 @@ export type GetFolderEmailsListResponses = {
              */
             body_plain: string;
             /**
-             * A short preview of the email, not its complete plain-text body. Use body_plain for the full text.
+             * A short preview of the email, not its complete plain-text body. Use body_plain for the full text. An empty string when meta_only=true.
              */
             snippet: string;
             /**
@@ -20031,7 +20031,7 @@ export type GetThreadData = {
     };
     query?: {
         /**
-         * Speed up the response by only returning the email metadata. body and body_plain are empty strings, and attachments metadata is excluded.
+         * Speed up the response by only returning the email metadata. body, body_plain, and snippet are empty strings, and attachments metadata is excluded.
          */
         meta_only?: boolean;
     };
@@ -20071,7 +20071,7 @@ export type GetThreadResponses = {
              */
             body_plain: string;
             /**
-             * A short preview of the email, not its complete plain-text body. Use body_plain for the full text.
+             * A short preview of the email, not its complete plain-text body. Use body_plain for the full text. An empty string when meta_only=true.
              */
             snippet: string;
             /**
@@ -20545,7 +20545,7 @@ export type GetEmailData = {
     };
     query?: {
         /**
-         * Speed up the response by only returning the email metadata. body and body_plain are empty strings, and attachments metadata is excluded.
+         * Speed up the response by only returning the email metadata. body, body_plain, and snippet are empty strings, and attachments metadata is excluded.
          */
         meta_only?: boolean;
     };
@@ -20579,7 +20579,7 @@ export type GetEmailResponses = {
          */
         body_plain: string;
         /**
-         * A short preview of the email, not its complete plain-text body. Use body_plain for the full text.
+         * A short preview of the email, not its complete plain-text body. Use body_plain for the full text. An empty string when meta_only=true.
          */
         snippet: string;
         /**
@@ -21097,7 +21097,7 @@ export type ModifyEmailResponses = {
          */
         body_plain: string;
         /**
-         * A short preview of the email, not its complete plain-text body. Use body_plain for the full text.
+         * A short preview of the email, not its complete plain-text body. Use body_plain for the full text. An empty string when meta_only=true.
          */
         snippet: string;
         /**
@@ -81639,7 +81639,7 @@ export type GetCategoryEmailsListData = {
          */
         q?: string;
         /**
-         * Speed up the response by only returning the email metadata. body and body_plain are empty strings, and attachments metadata is excluded.
+         * Speed up the response by only returning the email metadata. body, body_plain, and snippet are empty strings, and attachments metadata is excluded.
          */
         meta_only?: boolean;
         /**
@@ -81722,7 +81722,7 @@ export type GetCategoryEmailsListResponses = {
              */
             body_plain: string;
             /**
-             * A short preview of the email, not its complete plain-text body. Use body_plain for the full text.
+             * A short preview of the email, not its complete plain-text body. Use body_plain for the full text. An empty string when meta_only=true.
              */
             snippet: string;
             /**
