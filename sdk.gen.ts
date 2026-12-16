@@ -4352,7 +4352,7 @@ export class UnipileAccounts extends HeyApiClient {
     /**
      * Synchronize an Account
      *
-     * Request a full history synchronization for an Account, including after an earlier synchronization completed. Currently supported for WhatsApp accounts. The response confirms that the request was sent; completion is asynchronous and the history returned depends on the provider. An active synchronization prevents another request until it completes or an error is detected.
+     * Request a full history synchronization for an Account, including after an earlier synchronization completed. Currently supported for WhatsApp and Google Messages accounts. The response confirms that the request was sent; completion is asynchronous and the history returned depends on the provider. An active synchronization prevents another request until it completes or an error is detected.
      */
     public syncAccount<ThrowOnError extends boolean = false>(options: Options<SyncAccountData, ThrowOnError>) {
         return (options.client ?? this.client).post<SyncAccountResponses, unknown, ThrowOnError>({
