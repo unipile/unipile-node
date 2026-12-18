@@ -206,6 +206,48 @@ export type GetChatsListResponses = {
                  */
                 text?: string;
                 /**
+                 * Location shared in the message.
+                 */
+                location?: {
+                    /**
+                     * Latitude of the shared position, in degrees.
+                     */
+                    latitude: number;
+                    /**
+                     * Longitude of the shared position, in degrees.
+                     */
+                    longitude: number;
+                    /**
+                     * Name of the shared place, when available.
+                     */
+                    name?: string;
+                    /**
+                     * Address of the shared place, when available.
+                     */
+                    address?: string;
+                    /**
+                     * Whether the position was shared as a live location.
+                     */
+                    is_live: boolean;
+                };
+                /**
+                 * Poll created by the message. Votes are not included.
+                 */
+                poll?: {
+                    /**
+                     * Question asked by the poll.
+                     */
+                    question: string;
+                    /**
+                     * Options offered by the poll, in order.
+                     */
+                    options: Array<string>;
+                    /**
+                     * Maximum number of options a participant can select. 0 means there is no limit.
+                     */
+                    selectable_count: number;
+                };
+                /**
                  * The ID of the user who sent the message.
                  */
                 sender_id: string;
@@ -598,12 +640,13 @@ export type GetChatsListResponses = {
                  * - `linkedin` is LinkedIn.
                  * - `instagram` is Instagram.
                  * - `facebook` is Facebook.
+                 * - `google_messages` is Google Messages.
                  * - `google` is Google.
                  * - `outlook` is Outlook.
                  * - `telegram` is Telegram.
                  * - `imap` is IMAP.
                  */
-                provider: 'mock' | 'whatsapp' | 'linkedin' | 'google' | 'outlook' | 'imap' | 'telegram' | 'instagram' | 'facebook';
+                provider: 'mock' | 'whatsapp' | 'linkedin' | 'google_messages' | 'google' | 'outlook' | 'imap' | 'telegram' | 'instagram' | 'facebook';
                 /**
                  * List of message attachments.
                  */
@@ -1763,12 +1806,13 @@ export type GetChatsListResponses = {
              * - `linkedin` is LinkedIn.
              * - `instagram` is Instagram.
              * - `facebook` is Facebook.
+             * - `google_messages` is Google Messages.
              * - `google` is Google.
              * - `outlook` is Outlook.
              * - `telegram` is Telegram.
              * - `imap` is IMAP.
              */
-            provider: 'mock' | 'whatsapp' | 'linkedin' | 'google' | 'outlook' | 'imap' | 'telegram' | 'instagram' | 'facebook';
+            provider: 'mock' | 'whatsapp' | 'linkedin' | 'google_messages' | 'google' | 'outlook' | 'imap' | 'telegram' | 'instagram' | 'facebook';
             specifics?: unknown;
             /**
              * The other participant if 1to1 chat.
@@ -2398,6 +2442,48 @@ export type GetInboxChatsListResponses = {
                  */
                 text?: string;
                 /**
+                 * Location shared in the message.
+                 */
+                location?: {
+                    /**
+                     * Latitude of the shared position, in degrees.
+                     */
+                    latitude: number;
+                    /**
+                     * Longitude of the shared position, in degrees.
+                     */
+                    longitude: number;
+                    /**
+                     * Name of the shared place, when available.
+                     */
+                    name?: string;
+                    /**
+                     * Address of the shared place, when available.
+                     */
+                    address?: string;
+                    /**
+                     * Whether the position was shared as a live location.
+                     */
+                    is_live: boolean;
+                };
+                /**
+                 * Poll created by the message. Votes are not included.
+                 */
+                poll?: {
+                    /**
+                     * Question asked by the poll.
+                     */
+                    question: string;
+                    /**
+                     * Options offered by the poll, in order.
+                     */
+                    options: Array<string>;
+                    /**
+                     * Maximum number of options a participant can select. 0 means there is no limit.
+                     */
+                    selectable_count: number;
+                };
+                /**
                  * The ID of the user who sent the message.
                  */
                 sender_id: string;
@@ -2790,12 +2876,13 @@ export type GetInboxChatsListResponses = {
                  * - `linkedin` is LinkedIn.
                  * - `instagram` is Instagram.
                  * - `facebook` is Facebook.
+                 * - `google_messages` is Google Messages.
                  * - `google` is Google.
                  * - `outlook` is Outlook.
                  * - `telegram` is Telegram.
                  * - `imap` is IMAP.
                  */
-                provider: 'mock' | 'whatsapp' | 'linkedin' | 'google' | 'outlook' | 'imap' | 'telegram' | 'instagram' | 'facebook';
+                provider: 'mock' | 'whatsapp' | 'linkedin' | 'google_messages' | 'google' | 'outlook' | 'imap' | 'telegram' | 'instagram' | 'facebook';
                 /**
                  * List of message attachments.
                  */
@@ -3955,12 +4042,13 @@ export type GetInboxChatsListResponses = {
              * - `linkedin` is LinkedIn.
              * - `instagram` is Instagram.
              * - `facebook` is Facebook.
+             * - `google_messages` is Google Messages.
              * - `google` is Google.
              * - `outlook` is Outlook.
              * - `telegram` is Telegram.
              * - `imap` is IMAP.
              */
-            provider: 'mock' | 'whatsapp' | 'linkedin' | 'google' | 'outlook' | 'imap' | 'telegram' | 'instagram' | 'facebook';
+            provider: 'mock' | 'whatsapp' | 'linkedin' | 'google_messages' | 'google' | 'outlook' | 'imap' | 'telegram' | 'instagram' | 'facebook';
             specifics?: unknown;
             /**
              * The other participant if 1to1 chat.
@@ -4415,6 +4503,48 @@ export type GetChatResponses = {
              */
             text?: string;
             /**
+             * Location shared in the message.
+             */
+            location?: {
+                /**
+                 * Latitude of the shared position, in degrees.
+                 */
+                latitude: number;
+                /**
+                 * Longitude of the shared position, in degrees.
+                 */
+                longitude: number;
+                /**
+                 * Name of the shared place, when available.
+                 */
+                name?: string;
+                /**
+                 * Address of the shared place, when available.
+                 */
+                address?: string;
+                /**
+                 * Whether the position was shared as a live location.
+                 */
+                is_live: boolean;
+            };
+            /**
+             * Poll created by the message. Votes are not included.
+             */
+            poll?: {
+                /**
+                 * Question asked by the poll.
+                 */
+                question: string;
+                /**
+                 * Options offered by the poll, in order.
+                 */
+                options: Array<string>;
+                /**
+                 * Maximum number of options a participant can select. 0 means there is no limit.
+                 */
+                selectable_count: number;
+            };
+            /**
              * The ID of the user who sent the message.
              */
             sender_id: string;
@@ -4807,12 +4937,13 @@ export type GetChatResponses = {
              * - `linkedin` is LinkedIn.
              * - `instagram` is Instagram.
              * - `facebook` is Facebook.
+             * - `google_messages` is Google Messages.
              * - `google` is Google.
              * - `outlook` is Outlook.
              * - `telegram` is Telegram.
              * - `imap` is IMAP.
              */
-            provider: 'mock' | 'whatsapp' | 'linkedin' | 'google' | 'outlook' | 'imap' | 'telegram' | 'instagram' | 'facebook';
+            provider: 'mock' | 'whatsapp' | 'linkedin' | 'google_messages' | 'google' | 'outlook' | 'imap' | 'telegram' | 'instagram' | 'facebook';
             /**
              * List of message attachments.
              */
@@ -5972,12 +6103,13 @@ export type GetChatResponses = {
          * - `linkedin` is LinkedIn.
          * - `instagram` is Instagram.
          * - `facebook` is Facebook.
+         * - `google_messages` is Google Messages.
          * - `google` is Google.
          * - `outlook` is Outlook.
          * - `telegram` is Telegram.
          * - `imap` is IMAP.
          */
-        provider: 'mock' | 'whatsapp' | 'linkedin' | 'google' | 'outlook' | 'imap' | 'telegram' | 'instagram' | 'facebook';
+        provider: 'mock' | 'whatsapp' | 'linkedin' | 'google_messages' | 'google' | 'outlook' | 'imap' | 'telegram' | 'instagram' | 'facebook';
         specifics?: unknown;
         /**
          * The other participant if 1to1 chat.
@@ -6529,6 +6661,48 @@ export type UpdateChatResponses = {
              */
             text?: string;
             /**
+             * Location shared in the message.
+             */
+            location?: {
+                /**
+                 * Latitude of the shared position, in degrees.
+                 */
+                latitude: number;
+                /**
+                 * Longitude of the shared position, in degrees.
+                 */
+                longitude: number;
+                /**
+                 * Name of the shared place, when available.
+                 */
+                name?: string;
+                /**
+                 * Address of the shared place, when available.
+                 */
+                address?: string;
+                /**
+                 * Whether the position was shared as a live location.
+                 */
+                is_live: boolean;
+            };
+            /**
+             * Poll created by the message. Votes are not included.
+             */
+            poll?: {
+                /**
+                 * Question asked by the poll.
+                 */
+                question: string;
+                /**
+                 * Options offered by the poll, in order.
+                 */
+                options: Array<string>;
+                /**
+                 * Maximum number of options a participant can select. 0 means there is no limit.
+                 */
+                selectable_count: number;
+            };
+            /**
              * The ID of the user who sent the message.
              */
             sender_id: string;
@@ -6921,12 +7095,13 @@ export type UpdateChatResponses = {
              * - `linkedin` is LinkedIn.
              * - `instagram` is Instagram.
              * - `facebook` is Facebook.
+             * - `google_messages` is Google Messages.
              * - `google` is Google.
              * - `outlook` is Outlook.
              * - `telegram` is Telegram.
              * - `imap` is IMAP.
              */
-            provider: 'mock' | 'whatsapp' | 'linkedin' | 'google' | 'outlook' | 'imap' | 'telegram' | 'instagram' | 'facebook';
+            provider: 'mock' | 'whatsapp' | 'linkedin' | 'google_messages' | 'google' | 'outlook' | 'imap' | 'telegram' | 'instagram' | 'facebook';
             /**
              * List of message attachments.
              */
@@ -8139,12 +8314,13 @@ export type UpdateChatResponses = {
          * - `linkedin` is LinkedIn.
          * - `instagram` is Instagram.
          * - `facebook` is Facebook.
+         * - `google_messages` is Google Messages.
          * - `google` is Google.
          * - `outlook` is Outlook.
          * - `telegram` is Telegram.
          * - `imap` is IMAP.
          */
-        provider: 'mock' | 'whatsapp' | 'linkedin' | 'google' | 'outlook' | 'imap' | 'telegram' | 'instagram' | 'facebook';
+        provider: 'mock' | 'whatsapp' | 'linkedin' | 'google_messages' | 'google' | 'outlook' | 'imap' | 'telegram' | 'instagram' | 'facebook';
         specifics?: unknown;
     };
 };
@@ -8998,6 +9174,48 @@ export type AcceptChatRequestResponses = {
              */
             text?: string;
             /**
+             * Location shared in the message.
+             */
+            location?: {
+                /**
+                 * Latitude of the shared position, in degrees.
+                 */
+                latitude: number;
+                /**
+                 * Longitude of the shared position, in degrees.
+                 */
+                longitude: number;
+                /**
+                 * Name of the shared place, when available.
+                 */
+                name?: string;
+                /**
+                 * Address of the shared place, when available.
+                 */
+                address?: string;
+                /**
+                 * Whether the position was shared as a live location.
+                 */
+                is_live: boolean;
+            };
+            /**
+             * Poll created by the message. Votes are not included.
+             */
+            poll?: {
+                /**
+                 * Question asked by the poll.
+                 */
+                question: string;
+                /**
+                 * Options offered by the poll, in order.
+                 */
+                options: Array<string>;
+                /**
+                 * Maximum number of options a participant can select. 0 means there is no limit.
+                 */
+                selectable_count: number;
+            };
+            /**
              * The ID of the user who sent the message.
              */
             sender_id: string;
@@ -9390,12 +9608,13 @@ export type AcceptChatRequestResponses = {
              * - `linkedin` is LinkedIn.
              * - `instagram` is Instagram.
              * - `facebook` is Facebook.
+             * - `google_messages` is Google Messages.
              * - `google` is Google.
              * - `outlook` is Outlook.
              * - `telegram` is Telegram.
              * - `imap` is IMAP.
              */
-            provider: 'mock' | 'whatsapp' | 'linkedin' | 'google' | 'outlook' | 'imap' | 'telegram' | 'instagram' | 'facebook';
+            provider: 'mock' | 'whatsapp' | 'linkedin' | 'google_messages' | 'google' | 'outlook' | 'imap' | 'telegram' | 'instagram' | 'facebook';
             /**
              * List of message attachments.
              */
@@ -10608,12 +10827,13 @@ export type AcceptChatRequestResponses = {
          * - `linkedin` is LinkedIn.
          * - `instagram` is Instagram.
          * - `facebook` is Facebook.
+         * - `google_messages` is Google Messages.
          * - `google` is Google.
          * - `outlook` is Outlook.
          * - `telegram` is Telegram.
          * - `imap` is IMAP.
          */
-        provider: 'mock' | 'whatsapp' | 'linkedin' | 'google' | 'outlook' | 'imap' | 'telegram' | 'instagram' | 'facebook';
+        provider: 'mock' | 'whatsapp' | 'linkedin' | 'google_messages' | 'google' | 'outlook' | 'imap' | 'telegram' | 'instagram' | 'facebook';
         specifics?: unknown;
     };
 };
@@ -10676,6 +10896,48 @@ export type GetMessagesListResponses = {
              * The text content of the message.
              */
             text?: string;
+            /**
+             * Location shared in the message.
+             */
+            location?: {
+                /**
+                 * Latitude of the shared position, in degrees.
+                 */
+                latitude: number;
+                /**
+                 * Longitude of the shared position, in degrees.
+                 */
+                longitude: number;
+                /**
+                 * Name of the shared place, when available.
+                 */
+                name?: string;
+                /**
+                 * Address of the shared place, when available.
+                 */
+                address?: string;
+                /**
+                 * Whether the position was shared as a live location.
+                 */
+                is_live: boolean;
+            };
+            /**
+             * Poll created by the message. Votes are not included.
+             */
+            poll?: {
+                /**
+                 * Question asked by the poll.
+                 */
+                question: string;
+                /**
+                 * Options offered by the poll, in order.
+                 */
+                options: Array<string>;
+                /**
+                 * Maximum number of options a participant can select. 0 means there is no limit.
+                 */
+                selectable_count: number;
+            };
             /**
              * The ID of the user who sent the message.
              */
@@ -11016,12 +11278,13 @@ export type GetMessagesListResponses = {
              * - `linkedin` is LinkedIn.
              * - `instagram` is Instagram.
              * - `facebook` is Facebook.
+             * - `google_messages` is Google Messages.
              * - `google` is Google.
              * - `outlook` is Outlook.
              * - `telegram` is Telegram.
              * - `imap` is IMAP.
              */
-            provider: 'mock' | 'whatsapp' | 'linkedin' | 'google' | 'outlook' | 'imap' | 'telegram' | 'instagram' | 'facebook';
+            provider: 'mock' | 'whatsapp' | 'linkedin' | 'google_messages' | 'google' | 'outlook' | 'imap' | 'telegram' | 'instagram' | 'facebook';
             /**
              * List of message attachments.
              */
@@ -11443,6 +11706,10 @@ export type GetMessagesListResponses = {
                         name?: string;
                     };
                 };
+                /**
+                 * True when WhatsApp displays “Open WhatsApp on your phone to view this message.” The message content is only available on the primary phone and cannot be retrieved through the API.
+                 */
+                unavailable_on_linked_devices?: boolean;
                 /**
                  * Identifier of the media album the message belongs to. Messages sent together as one album share the same value. Can be used as `quote_id` to reply to the whole album. Absent when the message is not part of an album.
                  */
@@ -12068,6 +12335,10 @@ export type GetMessagesListResponses = {
                         };
                     };
                     /**
+                     * True when WhatsApp displays “Open WhatsApp on your phone to view this message.” The message content is only available on the primary phone and cannot be retrieved through the API.
+                     */
+                    unavailable_on_linked_devices?: boolean;
+                    /**
                      * Identifier of the media album the message belongs to. Messages sent together as one album share the same value. Can be used as `quote_id` to reply to the whole album. Absent when the message is not part of an album.
                      */
                     album_id?: string;
@@ -12574,6 +12845,10 @@ export type GetMessagesListResponses = {
                         };
                     };
                     /**
+                     * True when WhatsApp displays “Open WhatsApp on your phone to view this message.” The message content is only available on the primary phone and cannot be retrieved through the API.
+                     */
+                    unavailable_on_linked_devices?: boolean;
+                    /**
                      * Identifier of the media album the message belongs to. Messages sent together as one album share the same value. Can be used as `quote_id` to reply to the whole album. Absent when the message is not part of an album.
                      */
                     album_id?: string;
@@ -12656,6 +12931,48 @@ export type GetMessageResponses = {
          * The text content of the message.
          */
         text?: string;
+        /**
+         * Location shared in the message.
+         */
+        location?: {
+            /**
+             * Latitude of the shared position, in degrees.
+             */
+            latitude: number;
+            /**
+             * Longitude of the shared position, in degrees.
+             */
+            longitude: number;
+            /**
+             * Name of the shared place, when available.
+             */
+            name?: string;
+            /**
+             * Address of the shared place, when available.
+             */
+            address?: string;
+            /**
+             * Whether the position was shared as a live location.
+             */
+            is_live: boolean;
+        };
+        /**
+         * Poll created by the message. Votes are not included.
+         */
+        poll?: {
+            /**
+             * Question asked by the poll.
+             */
+            question: string;
+            /**
+             * Options offered by the poll, in order.
+             */
+            options: Array<string>;
+            /**
+             * Maximum number of options a participant can select. 0 means there is no limit.
+             */
+            selectable_count: number;
+        };
         /**
          * The ID of the user who sent the message.
          */
@@ -12996,12 +13313,13 @@ export type GetMessageResponses = {
          * - `linkedin` is LinkedIn.
          * - `instagram` is Instagram.
          * - `facebook` is Facebook.
+         * - `google_messages` is Google Messages.
          * - `google` is Google.
          * - `outlook` is Outlook.
          * - `telegram` is Telegram.
          * - `imap` is IMAP.
          */
-        provider: 'mock' | 'whatsapp' | 'linkedin' | 'google' | 'outlook' | 'imap' | 'telegram' | 'instagram' | 'facebook';
+        provider: 'mock' | 'whatsapp' | 'linkedin' | 'google_messages' | 'google' | 'outlook' | 'imap' | 'telegram' | 'instagram' | 'facebook';
         /**
          * List of message attachments.
          */
@@ -13423,6 +13741,10 @@ export type GetMessageResponses = {
                     name?: string;
                 };
             };
+            /**
+             * True when WhatsApp displays “Open WhatsApp on your phone to view this message.” The message content is only available on the primary phone and cannot be retrieved through the API.
+             */
+            unavailable_on_linked_devices?: boolean;
             /**
              * Identifier of the media album the message belongs to. Messages sent together as one album share the same value. Can be used as `quote_id` to reply to the whole album. Absent when the message is not part of an album.
              */
@@ -14048,6 +14370,10 @@ export type GetMessageResponses = {
                     };
                 };
                 /**
+                 * True when WhatsApp displays “Open WhatsApp on your phone to view this message.” The message content is only available on the primary phone and cannot be retrieved through the API.
+                 */
+                unavailable_on_linked_devices?: boolean;
+                /**
                  * Identifier of the media album the message belongs to. Messages sent together as one album share the same value. Can be used as `quote_id` to reply to the whole album. Absent when the message is not part of an album.
                  */
                 album_id?: string;
@@ -14554,6 +14880,10 @@ export type GetMessageResponses = {
                     };
                 };
                 /**
+                 * True when WhatsApp displays “Open WhatsApp on your phone to view this message.” The message content is only available on the primary phone and cannot be retrieved through the API.
+                 */
+                unavailable_on_linked_devices?: boolean;
+                /**
                  * Identifier of the media album the message belongs to. Messages sent together as one album share the same value. Can be used as `quote_id` to reply to the whole album. Absent when the message is not part of an album.
                  */
                 album_id?: string;
@@ -14765,6 +15095,48 @@ export type ModifyMessageResponses = {
          * The text content of the message.
          */
         text?: string;
+        /**
+         * Location shared in the message.
+         */
+        location?: {
+            /**
+             * Latitude of the shared position, in degrees.
+             */
+            latitude: number;
+            /**
+             * Longitude of the shared position, in degrees.
+             */
+            longitude: number;
+            /**
+             * Name of the shared place, when available.
+             */
+            name?: string;
+            /**
+             * Address of the shared place, when available.
+             */
+            address?: string;
+            /**
+             * Whether the position was shared as a live location.
+             */
+            is_live: boolean;
+        };
+        /**
+         * Poll created by the message. Votes are not included.
+         */
+        poll?: {
+            /**
+             * Question asked by the poll.
+             */
+            question: string;
+            /**
+             * Options offered by the poll, in order.
+             */
+            options: Array<string>;
+            /**
+             * Maximum number of options a participant can select. 0 means there is no limit.
+             */
+            selectable_count: number;
+        };
         /**
          * The ID of the user who sent the message.
          */
@@ -15158,12 +15530,13 @@ export type ModifyMessageResponses = {
          * - `linkedin` is LinkedIn.
          * - `instagram` is Instagram.
          * - `facebook` is Facebook.
+         * - `google_messages` is Google Messages.
          * - `google` is Google.
          * - `outlook` is Outlook.
          * - `telegram` is Telegram.
          * - `imap` is IMAP.
          */
-        provider: 'mock' | 'whatsapp' | 'linkedin' | 'google' | 'outlook' | 'imap' | 'telegram' | 'instagram' | 'facebook';
+        provider: 'mock' | 'whatsapp' | 'linkedin' | 'google_messages' | 'google' | 'outlook' | 'imap' | 'telegram' | 'instagram' | 'facebook';
         /**
          * List of message attachments.
          */
@@ -16362,6 +16735,48 @@ export type StarMessageResponses = {
          */
         text?: string;
         /**
+         * Location shared in the message.
+         */
+        location?: {
+            /**
+             * Latitude of the shared position, in degrees.
+             */
+            latitude: number;
+            /**
+             * Longitude of the shared position, in degrees.
+             */
+            longitude: number;
+            /**
+             * Name of the shared place, when available.
+             */
+            name?: string;
+            /**
+             * Address of the shared place, when available.
+             */
+            address?: string;
+            /**
+             * Whether the position was shared as a live location.
+             */
+            is_live: boolean;
+        };
+        /**
+         * Poll created by the message. Votes are not included.
+         */
+        poll?: {
+            /**
+             * Question asked by the poll.
+             */
+            question: string;
+            /**
+             * Options offered by the poll, in order.
+             */
+            options: Array<string>;
+            /**
+             * Maximum number of options a participant can select. 0 means there is no limit.
+             */
+            selectable_count: number;
+        };
+        /**
          * The ID of the user who sent the message.
          */
         sender_id: string;
@@ -16701,12 +17116,13 @@ export type StarMessageResponses = {
          * - `linkedin` is LinkedIn.
          * - `instagram` is Instagram.
          * - `facebook` is Facebook.
+         * - `google_messages` is Google Messages.
          * - `google` is Google.
          * - `outlook` is Outlook.
          * - `telegram` is Telegram.
          * - `imap` is IMAP.
          */
-        provider: 'mock' | 'whatsapp' | 'linkedin' | 'google' | 'outlook' | 'imap' | 'telegram' | 'instagram' | 'facebook';
+        provider: 'mock' | 'whatsapp' | 'linkedin' | 'google_messages' | 'google' | 'outlook' | 'imap' | 'telegram' | 'instagram' | 'facebook';
         /**
          * List of message attachments.
          */
@@ -17128,6 +17544,10 @@ export type StarMessageResponses = {
                     name?: string;
                 };
             };
+            /**
+             * True when WhatsApp displays “Open WhatsApp on your phone to view this message.” The message content is only available on the primary phone and cannot be retrieved through the API.
+             */
+            unavailable_on_linked_devices?: boolean;
             /**
              * Identifier of the media album the message belongs to. Messages sent together as one album share the same value. Can be used as `quote_id` to reply to the whole album. Absent when the message is not part of an album.
              */
@@ -17753,6 +18173,10 @@ export type StarMessageResponses = {
                     };
                 };
                 /**
+                 * True when WhatsApp displays “Open WhatsApp on your phone to view this message.” The message content is only available on the primary phone and cannot be retrieved through the API.
+                 */
+                unavailable_on_linked_devices?: boolean;
+                /**
                  * Identifier of the media album the message belongs to. Messages sent together as one album share the same value. Can be used as `quote_id` to reply to the whole album. Absent when the message is not part of an album.
                  */
                 album_id?: string;
@@ -18258,6 +18682,10 @@ export type StarMessageResponses = {
                         name?: string;
                     };
                 };
+                /**
+                 * True when WhatsApp displays “Open WhatsApp on your phone to view this message.” The message content is only available on the primary phone and cannot be retrieved through the API.
+                 */
+                unavailable_on_linked_devices?: boolean;
                 /**
                  * Identifier of the media album the message belongs to. Messages sent together as one album share the same value. Can be used as `quote_id` to reply to the whole album. Absent when the message is not part of an album.
                  */
@@ -18951,7 +19379,7 @@ export type GetEmailsListData = {
          */
         q?: string;
         /**
-         * Speed up the response by only returning the email metadata. body and body_plain are empty strings, and attachments metadata is excluded.
+         * Speed up the response by only returning the email metadata. body, body_plain, and snippet are empty strings, and attachments metadata is excluded.
          */
         meta_only?: boolean;
         /**
@@ -19034,7 +19462,7 @@ export type GetEmailsListResponses = {
              */
             body_plain: string;
             /**
-             * A short preview of the email, not its complete plain-text body. Use body_plain for the full text.
+             * A short preview of the email, not its complete plain-text body. Use body_plain for the full text. An empty string when meta_only=true.
              */
             snippet: string;
             /**
@@ -19493,7 +19921,7 @@ export type GetFolderEmailsListData = {
          */
         q?: string;
         /**
-         * Speed up the response by only returning the email metadata. body and body_plain are empty strings, and attachments metadata is excluded.
+         * Speed up the response by only returning the email metadata. body, body_plain, and snippet are empty strings, and attachments metadata is excluded.
          */
         meta_only?: boolean;
         /**
@@ -19576,7 +20004,7 @@ export type GetFolderEmailsListResponses = {
              */
             body_plain: string;
             /**
-             * A short preview of the email, not its complete plain-text body. Use body_plain for the full text.
+             * A short preview of the email, not its complete plain-text body. Use body_plain for the full text. An empty string when meta_only=true.
              */
             snippet: string;
             /**
@@ -20031,7 +20459,7 @@ export type GetThreadData = {
     };
     query?: {
         /**
-         * Speed up the response by only returning the email metadata. body and body_plain are empty strings, and attachments metadata is excluded.
+         * Speed up the response by only returning the email metadata. body, body_plain, and snippet are empty strings, and attachments metadata is excluded.
          */
         meta_only?: boolean;
     };
@@ -20071,7 +20499,7 @@ export type GetThreadResponses = {
              */
             body_plain: string;
             /**
-             * A short preview of the email, not its complete plain-text body. Use body_plain for the full text.
+             * A short preview of the email, not its complete plain-text body. Use body_plain for the full text. An empty string when meta_only=true.
              */
             snippet: string;
             /**
@@ -20545,7 +20973,7 @@ export type GetEmailData = {
     };
     query?: {
         /**
-         * Speed up the response by only returning the email metadata. body and body_plain are empty strings, and attachments metadata is excluded.
+         * Speed up the response by only returning the email metadata. body, body_plain, and snippet are empty strings, and attachments metadata is excluded.
          */
         meta_only?: boolean;
     };
@@ -20579,7 +21007,7 @@ export type GetEmailResponses = {
          */
         body_plain: string;
         /**
-         * A short preview of the email, not its complete plain-text body. Use body_plain for the full text.
+         * A short preview of the email, not its complete plain-text body. Use body_plain for the full text. An empty string when meta_only=true.
          */
         snippet: string;
         /**
@@ -21097,7 +21525,7 @@ export type ModifyEmailResponses = {
          */
         body_plain: string;
         /**
-         * A short preview of the email, not its complete plain-text body. Use body_plain for the full text.
+         * A short preview of the email, not its complete plain-text body. Use body_plain for the full text. An empty string when meta_only=true.
          */
         snippet: string;
         /**
@@ -25796,6 +26224,10 @@ export type GetUserProfileResponses = {
              * A list of sections that are temporary unavailable due to LinkedIn rate limiting.
              */
             throttled_sections?: Array<'experience' | 'education' | 'languages' | 'skills' | 'certifications' | 'volunteer_experience' | 'projects' | 'recommendations' | 'interests'>;
+            /**
+             * The full Sales Navigator profile ID, including the token used for profile lookups and InMail.
+             */
+            sales_profile_id?: string;
             recruiting_profile?: {
                 /**
                  * A list of events related to the user.
@@ -27001,12 +27433,13 @@ export type GetUserProfileResponses = {
          * - `linkedin` is LinkedIn.
          * - `instagram` is Instagram.
          * - `facebook` is Facebook.
+         * - `google_messages` is Google Messages.
          * - `google` is Google.
          * - `outlook` is Outlook.
          * - `telegram` is Telegram.
          * - `imap` is IMAP.
          */
-        provider: 'mock' | 'whatsapp' | 'linkedin' | 'google' | 'outlook' | 'imap' | 'telegram' | 'instagram' | 'facebook';
+        provider: 'mock' | 'whatsapp' | 'linkedin' | 'google_messages' | 'google' | 'outlook' | 'imap' | 'telegram' | 'instagram' | 'facebook';
         /**
          * List of user social handles.
          */
@@ -28319,12 +28752,13 @@ export type GetUserPresenceResponses = {
          * - `linkedin` is LinkedIn.
          * - `instagram` is Instagram.
          * - `facebook` is Facebook.
+         * - `google_messages` is Google Messages.
          * - `google` is Google.
          * - `outlook` is Outlook.
          * - `telegram` is Telegram.
          * - `imap` is IMAP.
          */
-        provider: 'mock' | 'whatsapp' | 'linkedin' | 'google' | 'outlook' | 'imap' | 'telegram' | 'instagram' | 'facebook';
+        provider: 'mock' | 'whatsapp' | 'linkedin' | 'google_messages' | 'google' | 'outlook' | 'imap' | 'telegram' | 'instagram' | 'facebook';
     };
 };
 
@@ -34054,6 +34488,10 @@ export type CreatePostData = {
                  * The ID of the location to tag the post with.
                  */
                 location_id?: string;
+                /**
+                 * Whether to label the post as AI-generated content. The label cannot be added or removed after publication. Defaults to false.
+                 */
+                is_ai_generated?: boolean;
             };
             /**
              * Specific options to apply if the provider of the targeted account is LinkedIn.
@@ -55100,12 +55538,13 @@ export type GetCommunityChatsListResponses = {
              * - `linkedin` is LinkedIn.
              * - `instagram` is Instagram.
              * - `facebook` is Facebook.
+             * - `google_messages` is Google Messages.
              * - `google` is Google.
              * - `outlook` is Outlook.
              * - `telegram` is Telegram.
              * - `imap` is IMAP.
              */
-            provider: 'mock' | 'whatsapp' | 'linkedin' | 'google' | 'outlook' | 'imap' | 'telegram' | 'instagram' | 'facebook';
+            provider: 'mock' | 'whatsapp' | 'linkedin' | 'google_messages' | 'google' | 'outlook' | 'imap' | 'telegram' | 'instagram' | 'facebook';
             /**
              * The number of participants in the chat if the chat is a group.
              */
@@ -55189,12 +55628,13 @@ export type AddCommunityChatResponses = {
          * - `linkedin` is LinkedIn.
          * - `instagram` is Instagram.
          * - `facebook` is Facebook.
+         * - `google_messages` is Google Messages.
          * - `google` is Google.
          * - `outlook` is Outlook.
          * - `telegram` is Telegram.
          * - `imap` is IMAP.
          */
-        provider: 'mock' | 'whatsapp' | 'linkedin' | 'google' | 'outlook' | 'imap' | 'telegram' | 'instagram' | 'facebook';
+        provider: 'mock' | 'whatsapp' | 'linkedin' | 'google_messages' | 'google' | 'outlook' | 'imap' | 'telegram' | 'instagram' | 'facebook';
         /**
          * The number of participants in the chat if the chat is a group.
          */
@@ -60772,6 +61212,10 @@ export type GetClassicSearchParametersData = {
          * The limit of items to be returned. The maximum allowed value depends on the provider. This is a ceiling, not a guarantee: some providers can return fewer items than requested for a given page.
          */
         limit?: number;
+        /**
+         * A cursor used for pagination. Use `next_cursor` given by the previous page of the list.
+         */
+        cursor?: string;
     };
     url: '/v2/{account_id}/linkedin/search/parameters';
 };
@@ -60844,7 +61288,7 @@ export type PerformClassicSearchFromUrlData = {
          */
         offset?: number;
         /**
-         * The maximum number of items to return. Sales Navigator and Recruiter support up to 100 results. For Classic searches, People and Companies are limited to 10 results per page, while Jobs are limited to 50. Post searches default to 3 results, matching LinkedIn's UI, but the limit can technically be increased up to 49.
+         * The maximum number of items to return. People and Companies searches are limited to 10 results per page, while Jobs are limited to 100. Post searches default to 3 results, matching LinkedIn's UI, but the limit can technically be increased up to 49.
          */
         limit?: number;
         /**
@@ -64215,6 +64659,10 @@ export type PerformClassicJobsSearchData = {
          * The limit of items to be returned. The maximum allowed value depends on the provider. This is a ceiling, not a guarantee: some providers can return fewer items than requested for a given page.
          */
         limit?: number;
+        /**
+         * A cursor used for pagination. Use `next_cursor` given by the previous page of the list.
+         */
+        cursor?: string;
     };
     url: '/v2/{account_id}/linkedin/search/jobs';
 };
@@ -64332,6 +64780,10 @@ export type ListClassicUserJobPostingsData = {
          * The limit of items to be returned. The maximum allowed value depends on the provider. This is a ceiling, not a guarantee: some providers can return fewer items than requested for a given page.
          */
         limit?: number;
+        /**
+         * A cursor used for pagination. Use `next_cursor` given by the previous page of the list.
+         */
+        cursor?: string;
     };
     url: '/v2/{account_id}/linkedin/jobs';
 };
@@ -65147,6 +65599,10 @@ export type GetClassicApplicantsData = {
          * The limit of items to be returned. The maximum allowed value depends on the provider. This is a ceiling, not a guarantee: some providers can return fewer items than requested for a given page.
          */
         limit?: number;
+        /**
+         * A cursor used for pagination. Use `next_cursor` given by the previous page of the list.
+         */
+        cursor?: string;
     };
     url: '/v2/{account_id}/linkedin/jobs/{job_id}/applicants';
 };
@@ -65839,6 +66295,10 @@ export type GetRecruiterHiringProjectListData = {
          * The limit of items to be returned. The maximum allowed value depends on the provider. This is a ceiling, not a guarantee: some providers can return fewer items than requested for a given page.
          */
         limit?: number;
+        /**
+         * A cursor used for pagination. Use `next_cursor` given by the previous page of the list.
+         */
+        cursor?: string;
     };
     url: '/v2/{account_id}/linkedin/recruiter/projects';
 };
@@ -71850,6 +72310,10 @@ export type GetRecruiterJobPostingListData = {
          * The limit of items to be returned. The maximum allowed value depends on the provider. This is a ceiling, not a guarantee: some providers can return fewer items than requested for a given page.
          */
         limit?: number;
+        /**
+         * A cursor used for pagination. Use `next_cursor` given by the previous page of the list.
+         */
+        cursor?: string;
     };
     url: '/v2/{account_id}/linkedin/recruiter/jobs';
 };
@@ -74874,6 +75338,10 @@ export type GetRecruiterSearchParametersData = {
          * The limit of items to be returned. The maximum allowed value depends on the provider. This is a ceiling, not a guarantee: some providers can return fewer items than requested for a given page.
          */
         limit?: number;
+        /**
+         * A cursor used for pagination. Use `next_cursor` given by the previous page of the list.
+         */
+        cursor?: string;
     };
     url: '/v2/{account_id}/linkedin/recruiter/search/parameters';
 };
@@ -76320,6 +76788,10 @@ export type PerformSalesSearchFromUrlData = {
          * The limit of items to be returned. The maximum allowed value depends on the provider. This is a ceiling, not a guarantee: some providers can return fewer items than requested for a given page.
          */
         limit?: number;
+        /**
+         * A cursor used for pagination. Use `next_cursor` given by the previous page of the list.
+         */
+        cursor?: string;
     };
     url: '/v2/{account_id}/linkedin/sales-navigator/search';
 };
@@ -76377,6 +76849,10 @@ export type PerformSalesSearchFromUrlResponses = {
              */
             can_send_inmail?: boolean;
             product: 'sales_navigator';
+            /**
+             * The full Sales Navigator profile ID, including the token used for profile lookups and InMail.
+             */
+            sales_profile_id?: string;
             /**
              * The number of relations that you share with the User.
              */
@@ -76853,6 +77329,10 @@ export type PerformSalesSearchFromUrlResponses = {
              * Whether it is possible to send an inMail to this User.
              */
             can_send_inmail?: boolean;
+            /**
+             * The full Sales Navigator profile ID, including the token used for profile lookups and InMail.
+             */
+            sales_profile_id?: string;
             /**
              * The number of relations that you share with the User.
              */
@@ -77351,6 +77831,10 @@ export type PerformSalesSearchFromUrlResponses = {
                  */
                 can_send_inmail?: boolean;
                 /**
+                 * The full Sales Navigator profile ID, including the token used for profile lookups and InMail.
+                 */
+                sales_profile_id?: string;
+                /**
                  * The number of relations that you share with the User.
                  */
                 shared_relations_count?: number;
@@ -77697,6 +78181,10 @@ export type GetSalesSearchParametersData = {
          * The limit of items to be returned. The maximum allowed value depends on the provider. This is a ceiling, not a guarantee: some providers can return fewer items than requested for a given page.
          */
         limit?: number;
+        /**
+         * A cursor used for pagination. Use `next_cursor` given by the previous page of the list.
+         */
+        cursor?: string;
     };
     url: '/v2/{account_id}/linkedin/sales-navigator/search/parameters';
 };
@@ -78189,6 +78677,10 @@ export type PerformSalesPeopleSearchData = {
          * The limit of items to be returned. The maximum allowed value depends on the provider. This is a ceiling, not a guarantee: some providers can return fewer items than requested for a given page.
          */
         limit?: number;
+        /**
+         * A cursor used for pagination. Use `next_cursor` given by the previous page of the list.
+         */
+        cursor?: string;
     };
     url: '/v2/{account_id}/linkedin/sales-navigator/search/people';
 };
@@ -78248,6 +78740,10 @@ export type PerformSalesPeopleSearchResponses = {
              */
             can_send_inmail?: boolean;
             product: 'sales_navigator';
+            /**
+             * The full Sales Navigator profile ID, including the token used for profile lookups and InMail.
+             */
+            sales_profile_id?: string;
             /**
              * The number of relations that you share with the User.
              */
@@ -78780,6 +79276,10 @@ export type PerformSalesCompaniesSearchData = {
          * The limit of items to be returned. The maximum allowed value depends on the provider. This is a ceiling, not a guarantee: some providers can return fewer items than requested for a given page.
          */
         limit?: number;
+        /**
+         * A cursor used for pagination. Use `next_cursor` given by the previous page of the list.
+         */
+        cursor?: string;
     };
     url: '/v2/{account_id}/linkedin/sales-navigator/search/companies';
 };
@@ -78918,6 +79418,10 @@ export type GetSalesLeadListsData = {
          * The limit of items to be returned. The maximum allowed value depends on the provider. This is a ceiling, not a guarantee: some providers can return fewer items than requested for a given page.
          */
         limit?: number;
+        /**
+         * A cursor used for pagination. Use `next_cursor` given by the previous page of the list.
+         */
+        cursor?: string;
     };
     url: '/v2/{account_id}/linkedin/sales-navigator/lead-lists';
 };
@@ -79001,6 +79505,10 @@ export type BrowseSalesLeadListData = {
          * The limit of items to be returned. The maximum allowed value depends on the provider. This is a ceiling, not a guarantee: some providers can return fewer items than requested for a given page.
          */
         limit?: number;
+        /**
+         * A cursor used for pagination. Use `next_cursor` given by the previous page of the list.
+         */
+        cursor?: string;
     };
     url: '/v2/{account_id}/linkedin/sales-navigator/lead-lists/{list_id}';
 };
@@ -79058,6 +79566,10 @@ export type BrowseSalesLeadListResponses = {
              * Whether it is possible to send an inMail to this User.
              */
             can_send_inmail?: boolean;
+            /**
+             * The full Sales Navigator profile ID, including the token used for profile lookups and InMail.
+             */
+            sales_profile_id?: string;
             /**
              * The number of relations that you share with the User.
              */
@@ -79468,6 +79980,10 @@ export type GetSalesAccountListsData = {
          * The limit of items to be returned. The maximum allowed value depends on the provider. This is a ceiling, not a guarantee: some providers can return fewer items than requested for a given page.
          */
         limit?: number;
+        /**
+         * A cursor used for pagination. Use `next_cursor` given by the previous page of the list.
+         */
+        cursor?: string;
     };
     url: '/v2/{account_id}/linkedin/sales-navigator/account-lists';
 };
@@ -79561,6 +80077,10 @@ export type BrowseSalesAccountListData = {
          * The limit of items to be returned. The maximum allowed value depends on the provider. This is a ceiling, not a guarantee: some providers can return fewer items than requested for a given page.
          */
         limit?: number;
+        /**
+         * A cursor used for pagination. Use `next_cursor` given by the previous page of the list.
+         */
+        cursor?: string;
     };
     url: '/v2/{account_id}/linkedin/sales-navigator/account-lists/{list_id}';
 };
@@ -79712,6 +80232,10 @@ export type BrowseSalesAccountListResponses = {
                  * Whether it is possible to send an inMail to this User.
                  */
                 can_send_inmail?: boolean;
+                /**
+                 * The full Sales Navigator profile ID, including the token used for profile lookups and InMail.
+                 */
+                sales_profile_id?: string;
                 /**
                  * The number of relations that you share with the User.
                  */
@@ -81639,7 +82163,7 @@ export type GetCategoryEmailsListData = {
          */
         q?: string;
         /**
-         * Speed up the response by only returning the email metadata. body and body_plain are empty strings, and attachments metadata is excluded.
+         * Speed up the response by only returning the email metadata. body, body_plain, and snippet are empty strings, and attachments metadata is excluded.
          */
         meta_only?: boolean;
         /**
@@ -81722,7 +82246,7 @@ export type GetCategoryEmailsListResponses = {
              */
             body_plain: string;
             /**
-             * A short preview of the email, not its complete plain-text body. Use body_plain for the full text.
+             * A short preview of the email, not its complete plain-text body. Use body_plain for the full text. An empty string when meta_only=true.
              */
             snippet: string;
             /**
@@ -82256,6 +82780,8 @@ export type SolveCheckpointResponses = {
              */
             channel?: 'EMAIL' | 'SMS' | 'WHATSAPP';
         } | {
+            type: 'EMOJI_CONFIRMATION';
+        } | {
             type: 'CONTRACT_SELECTION';
             /**
              * A list of contracts to choose from.
@@ -82590,12 +83116,13 @@ export type SolveCheckpointResponses = {
          * - `linkedin` is LinkedIn.
          * - `instagram` is Instagram.
          * - `facebook` is Facebook.
+         * - `google_messages` is Google Messages.
          * - `google` is Google.
          * - `outlook` is Outlook.
          * - `telegram` is Telegram.
          * - `imap` is IMAP.
          */
-        provider: 'mock' | 'whatsapp' | 'linkedin' | 'google' | 'outlook' | 'imap' | 'telegram' | 'instagram' | 'facebook';
+        provider: 'mock' | 'whatsapp' | 'linkedin' | 'google_messages' | 'google' | 'outlook' | 'imap' | 'telegram' | 'instagram' | 'facebook';
         /**
          * If the provider is OAuth, this is the scope of comma-separated permissions granted to the account.
          */
@@ -82769,6 +83296,8 @@ export type RequestCheckpointResponses = {
              * The channel the one-time password was sent through, when known.
              */
             channel?: 'EMAIL' | 'SMS' | 'WHATSAPP';
+        } | {
+            type: 'EMOJI_CONFIRMATION';
         } | {
             type: 'CONTRACT_SELECTION';
             /**
@@ -83219,6 +83748,226 @@ export type StartAuthIntentData = {
                  */
                 protocol?: 'https' | 'http' | 'socks5' | 'socks4';
             } | boolean | undefined;
+        };
+    } | {
+        /**
+         * The provider to authenticate with.
+         */
+        provider: 'google_messages';
+        /**
+         * The user agent of the browser used during Hosted Auth. It can be collected with `navigator.userAgent`.
+         */
+        user_agent?: string;
+        /**
+         * Cookie Authentication
+         *
+         * Authenticate using the Google session cookies (SID, HSID, SSID, OSID, APISID, SAPISID, __Secure-1PSIDTS), then confirm the emoji displayed on the phone.
+         */
+        credentials: {
+            /**
+             * Cookie SID.
+             */
+            SID: string;
+            /**
+             * Cookie HSID.
+             */
+            HSID: string;
+            /**
+             * Cookie SSID.
+             */
+            SSID: string;
+            /**
+             * Cookie OSID.
+             */
+            OSID: string;
+            /**
+             * Cookie APISID.
+             */
+            APISID: string;
+            /**
+             * Cookie SAPISID.
+             */
+            SAPISID: string;
+            /**
+             * Cookie __Secure-1PSIDTS. It is renewed by the browser, so it must be collected right before authenticating.
+             */
+            __Secure_1PSIDTS: string;
+            /**
+             * Cookie __Secure-1PSID (long-lived rotation parent).
+             */
+            __Secure_1PSID?: string;
+            /**
+             * Cookie __Secure-3PSID.
+             */
+            __Secure_3PSID?: string;
+            /**
+             * Cookie __Secure-3PSIDTS.
+             */
+            __Secure_3PSIDTS?: string;
+            /**
+             * Cookie SIDCC.
+             */
+            SIDCC?: string;
+            /**
+             * Cookie __Secure-1PSIDCC.
+             */
+            __Secure_1PSIDCC?: string;
+            /**
+             * Cookie __Secure-3PSIDCC.
+             */
+            __Secure_3PSIDCC?: string;
+        };
+        /**
+         * Browser device session
+         *
+         * The Google Messages web device a browser already registered (its key pair and tachyon token), captured by the UniLogin extension. Lets Unipile maintain the session without registering a new device, which Google now refuses without a browser attestation. Google builds the device records (mobile/browser) from the account on connect, so they are not part of this input.
+         */
+        device_session?: {
+            /**
+             * Base64 of the 32-byte P-256 private key the browser registered (localStorage crypto_priv_key).
+             */
+            crypto_priv_key: string;
+            /**
+             * Base64 of the 65-byte uncompressed public key (localStorage crypto_pub_key).
+             */
+            crypto_pub_key: string;
+            /**
+             * Base64 of the message AES key (g_crypto_msg_enc_key).
+             */
+            aes_key: string;
+            /**
+             * Base64 of the message HMAC key (g_crypto_msg_hmac).
+             */
+            hmac_key: string;
+            /**
+             * Base64 of the tachyon auth token (bg_tachyon_auth_token).
+             */
+            tachyon_token: string;
+            /**
+             * The phone's registration UUID (bg_tachyon_dest_registration_id).
+             */
+            dest_reg_id: string;
+            /**
+             * The device registration UUID (bg_tachyon_registration_id).
+             */
+            pairing_id: string;
+            /**
+             * The bugle session UUID (last_bugle_session_id).
+             */
+            session_id?: string;
+        };
+        /**
+         * Index of the Google account to connect when the browser session holds several Google accounts: the N of `messages.google.com/web/u/N`. Without it (nor `google_account_email`), the first account of the session with a Google Messages phone is used.
+         */
+        google_account_index?: number;
+        /**
+         * Email of the Google account to connect, when the browser session holds several Google accounts and its index is unknown. The account is looked up among the session's accounts.
+         */
+        google_account_email?: string;
+        /**
+         * Google Messages specific configuration.
+         */
+        config?: {
+            /**
+             * Custom proxy
+             *
+             * A custom proxy used to connect to the account provider. When Automatic Proxy Protection applies to the provider, Unipile manages the proxy by default. A custom proxy overrides Automatic Proxy Protection. Read more in the Proxy documentation.
+             */
+            custom_proxy?: {
+                /**
+                 * The hostname or IP address of the proxy, without a scheme, port, path or credentials. Enclose IPv6 addresses in brackets.
+                 */
+                host: string;
+                /**
+                 * The port of the proxy, between 1 and 65535.
+                 */
+                port: number;
+                /**
+                 * The username to connect to the proxy. Omitted, null or empty credentials select unauthenticated access when both credentials are absent. SOCKS5 requires both a non-empty username and password for authentication, each at most 255 bytes.
+                 */
+                username?: string | null;
+                /**
+                 * The password to connect to the proxy. Omitted, null or empty credentials select unauthenticated access when both credentials are absent. SOCKS5 requires both a non-empty username and password for authentication, each at most 255 bytes. HTTP Basic authentication permits an empty username or password.
+                 */
+                password?: string | null;
+                /**
+                 * The protocol of the proxy. Defaults to `https`.
+                 * - `https` is HTTPS.
+                 * - `http` is HTTP.
+                 * - `socks5` is SOCKS5.
+                 * - `socks4` is SOCKS4.
+                 */
+                protocol?: 'https' | 'http' | 'socks5' | 'socks4';
+            };
+            /**
+             * Automatic proxy configuration
+             *
+             * Country preferences for automatic proxy assignment. Explicitly selected countries must be part of Unipile’s proxy offering for the provider. If omitted, Unipile determines the preferred country automatically. The fallback setting determines whether an available proxy from another country may be used when no proxy is available in the preferred country.
+             */
+            auto_proxy_config?: {
+                /**
+                 * An ISO 3166-1 alpha-2 country code for the automatic proxy location, normalized to uppercase. Choose from the <a href="https://developer.unipile.com/v2.0/docs/proxys#countries">countries where Unipile offers automatic proxies</a>. A proxy may be temporarily unavailable even in a country included in the offering.
+                 */
+                country?: string;
+                /**
+                 * An IPv4 address used to infer the automatic proxy location. If Unipile does not offer proxies in the inferred country, or no proxy is currently available there, allow_country_fallback controls whether an available proxy from another country may be used.
+                 */
+                ip?: string;
+                /**
+                 * Whether an available proxy from another country may be used when none is available in the rotation country, during authentication and throughout the account lifetime. Defaults to true. An explicitly selected country must be part of Unipile’s proxy offering for the provider, even when fallback is allowed. A proxy may be temporarily unavailable in a country included in the offering. Authentication fails if no proxy is available in any allowed country. If false, authentication fails when no proxy is available in the rotation country. If the selected proxy later fails and no replacement is available there, the account enters Service interruption. Rotation to another available proxy in that country remains allowed.
+                 */
+                allow_country_fallback?: boolean;
+            };
+            /**
+             * The authentication methods to show in the hosted auth, in this order.
+             * `unilogin` : Connect the active browser session through the UniLogin extension
+             * `cookies` : Cookies Authentication
+             *
+             */
+            allow_methods?: Array<'cookies' | 'unilogin'>;
+            /**
+             * Name of the connection in the phone's Google Messages device list. Defaults to the name of the application connecting the account.
+             */
+            device_name?: string;
+            [key: string]: unknown | {
+                /**
+                 * The hostname or IP address of the proxy, without a scheme, port, path or credentials. Enclose IPv6 addresses in brackets.
+                 */
+                host: string;
+                /**
+                 * The port of the proxy, between 1 and 65535.
+                 */
+                port: number;
+                /**
+                 * The username to connect to the proxy. Omitted, null or empty credentials select unauthenticated access when both credentials are absent. SOCKS5 requires both a non-empty username and password for authentication, each at most 255 bytes.
+                 */
+                username?: string | null;
+                /**
+                 * The password to connect to the proxy. Omitted, null or empty credentials select unauthenticated access when both credentials are absent. SOCKS5 requires both a non-empty username and password for authentication, each at most 255 bytes. HTTP Basic authentication permits an empty username or password.
+                 */
+                password?: string | null;
+                /**
+                 * The protocol of the proxy. Defaults to `https`.
+                 * - `https` is HTTPS.
+                 * - `http` is HTTP.
+                 * - `socks5` is SOCKS5.
+                 * - `socks4` is SOCKS4.
+                 */
+                protocol?: 'https' | 'http' | 'socks5' | 'socks4';
+            } | {
+                /**
+                 * An ISO 3166-1 alpha-2 country code for the automatic proxy location, normalized to uppercase. Choose from the <a href="https://developer.unipile.com/v2.0/docs/proxys#countries">countries where Unipile offers automatic proxies</a>. A proxy may be temporarily unavailable even in a country included in the offering.
+                 */
+                country?: string;
+                /**
+                 * An IPv4 address used to infer the automatic proxy location. If Unipile does not offer proxies in the inferred country, or no proxy is currently available there, allow_country_fallback controls whether an available proxy from another country may be used.
+                 */
+                ip?: string;
+                /**
+                 * Whether an available proxy from another country may be used when none is available in the rotation country, during authentication and throughout the account lifetime. Defaults to true. An explicitly selected country must be part of Unipile’s proxy offering for the provider, even when fallback is allowed. A proxy may be temporarily unavailable in a country included in the offering. Authentication fails if no proxy is available in any allowed country. If false, authentication fails when no proxy is available in the rotation country. If the selected proxy later fails and no replacement is available there, the account enters Service interruption. Rotation to another available proxy in that country remains allowed.
+                 */
+                allow_country_fallback?: boolean;
+            } | Array<'cookies' | 'unilogin'> | string | undefined;
         };
     } | {
         /**
@@ -83989,9 +84738,9 @@ export type StartAuthIntentData = {
         /**
          * The provider to connect with UniLogin.
          */
-        provider: 'linkedin' | 'instagram' | 'facebook';
+        provider: 'linkedin' | 'instagram' | 'facebook' | 'google_messages';
         /**
-         * The existing LinkedIn, Instagram or Facebook Account to reconnect. Omit it to link a new Account.
+         * The existing LinkedIn, Instagram, Facebook or Google Messages Account to reconnect. Omit it to link a new Account.
          */
         account_id?: string;
         /**
@@ -84095,6 +84844,8 @@ export type StartAuthIntentResponses = {
              * The channel the one-time password was sent through, when known.
              */
             channel?: 'EMAIL' | 'SMS' | 'WHATSAPP';
+        } | {
+            type: 'EMOJI_CONFIRMATION';
         } | {
             type: 'CONTRACT_SELECTION';
             /**
@@ -84430,12 +85181,13 @@ export type StartAuthIntentResponses = {
          * - `linkedin` is LinkedIn.
          * - `instagram` is Instagram.
          * - `facebook` is Facebook.
+         * - `google_messages` is Google Messages.
          * - `google` is Google.
          * - `outlook` is Outlook.
          * - `telegram` is Telegram.
          * - `imap` is IMAP.
          */
-        provider: 'mock' | 'whatsapp' | 'linkedin' | 'google' | 'outlook' | 'imap' | 'telegram' | 'instagram' | 'facebook';
+        provider: 'mock' | 'whatsapp' | 'linkedin' | 'google_messages' | 'google' | 'outlook' | 'imap' | 'telegram' | 'instagram' | 'facebook';
         /**
          * If the provider is OAuth, this is the scope of comma-separated permissions granted to the account.
          */
@@ -84828,6 +85580,111 @@ export type CreateAuthLinkData = {
                 allow_methods?: Array<'qr' | 'pairing'>;
             };
             /**
+             * Google Messages specific configuration.
+             */
+            google_messages?: {
+                /**
+                 * Custom proxy
+                 *
+                 * A custom proxy used to connect to the account provider. When Automatic Proxy Protection applies to the provider, Unipile manages the proxy by default. A custom proxy overrides Automatic Proxy Protection. Read more in the Proxy documentation.
+                 */
+                custom_proxy?: {
+                    /**
+                     * The hostname or IP address of the proxy, without a scheme, port, path or credentials. Enclose IPv6 addresses in brackets.
+                     */
+                    host: string;
+                    /**
+                     * The port of the proxy, between 1 and 65535.
+                     */
+                    port: number;
+                    /**
+                     * The username to connect to the proxy. Omitted, null or empty credentials select unauthenticated access when both credentials are absent. SOCKS5 requires both a non-empty username and password for authentication, each at most 255 bytes.
+                     */
+                    username?: string | null;
+                    /**
+                     * The password to connect to the proxy. Omitted, null or empty credentials select unauthenticated access when both credentials are absent. SOCKS5 requires both a non-empty username and password for authentication, each at most 255 bytes. HTTP Basic authentication permits an empty username or password.
+                     */
+                    password?: string | null;
+                    /**
+                     * The protocol of the proxy. Defaults to `https`.
+                     * - `https` is HTTPS.
+                     * - `http` is HTTP.
+                     * - `socks5` is SOCKS5.
+                     * - `socks4` is SOCKS4.
+                     */
+                    protocol?: 'https' | 'http' | 'socks5' | 'socks4';
+                };
+                /**
+                 * Automatic proxy configuration
+                 *
+                 * Country preferences for automatic proxy assignment. Explicitly selected countries must be part of Unipile’s proxy offering for the provider. If omitted, Unipile determines the preferred country automatically. The fallback setting determines whether an available proxy from another country may be used when no proxy is available in the preferred country.
+                 */
+                auto_proxy_config?: {
+                    /**
+                     * An ISO 3166-1 alpha-2 country code for the automatic proxy location, normalized to uppercase. Choose from the <a href="https://developer.unipile.com/v2.0/docs/proxys#countries">countries where Unipile offers automatic proxies</a>. A proxy may be temporarily unavailable even in a country included in the offering.
+                     */
+                    country?: string;
+                    /**
+                     * An IPv4 address used to infer the automatic proxy location. If Unipile does not offer proxies in the inferred country, or no proxy is currently available there, allow_country_fallback controls whether an available proxy from another country may be used.
+                     */
+                    ip?: string;
+                    /**
+                     * Whether an available proxy from another country may be used when none is available in the rotation country, during authentication and throughout the account lifetime. Defaults to true. An explicitly selected country must be part of Unipile’s proxy offering for the provider, even when fallback is allowed. A proxy may be temporarily unavailable in a country included in the offering. Authentication fails if no proxy is available in any allowed country. If false, authentication fails when no proxy is available in the rotation country. If the selected proxy later fails and no replacement is available there, the account enters Service interruption. Rotation to another available proxy in that country remains allowed.
+                     */
+                    allow_country_fallback?: boolean;
+                };
+                /**
+                 * The authentication methods to show in the hosted auth, in this order.
+                 * `unilogin` : Connect the active browser session through the UniLogin extension
+                 * `cookies` : Cookies Authentication
+                 *
+                 */
+                allow_methods?: Array<'cookies' | 'unilogin'>;
+                /**
+                 * Name of the connection in the phone's Google Messages device list. Defaults to the name of the application connecting the account.
+                 */
+                device_name?: string;
+                [key: string]: unknown | {
+                    /**
+                     * The hostname or IP address of the proxy, without a scheme, port, path or credentials. Enclose IPv6 addresses in brackets.
+                     */
+                    host: string;
+                    /**
+                     * The port of the proxy, between 1 and 65535.
+                     */
+                    port: number;
+                    /**
+                     * The username to connect to the proxy. Omitted, null or empty credentials select unauthenticated access when both credentials are absent. SOCKS5 requires both a non-empty username and password for authentication, each at most 255 bytes.
+                     */
+                    username?: string | null;
+                    /**
+                     * The password to connect to the proxy. Omitted, null or empty credentials select unauthenticated access when both credentials are absent. SOCKS5 requires both a non-empty username and password for authentication, each at most 255 bytes. HTTP Basic authentication permits an empty username or password.
+                     */
+                    password?: string | null;
+                    /**
+                     * The protocol of the proxy. Defaults to `https`.
+                     * - `https` is HTTPS.
+                     * - `http` is HTTP.
+                     * - `socks5` is SOCKS5.
+                     * - `socks4` is SOCKS4.
+                     */
+                    protocol?: 'https' | 'http' | 'socks5' | 'socks4';
+                } | {
+                    /**
+                     * An ISO 3166-1 alpha-2 country code for the automatic proxy location, normalized to uppercase. Choose from the <a href="https://developer.unipile.com/v2.0/docs/proxys#countries">countries where Unipile offers automatic proxies</a>. A proxy may be temporarily unavailable even in a country included in the offering.
+                     */
+                    country?: string;
+                    /**
+                     * An IPv4 address used to infer the automatic proxy location. If Unipile does not offer proxies in the inferred country, or no proxy is currently available there, allow_country_fallback controls whether an available proxy from another country may be used.
+                     */
+                    ip?: string;
+                    /**
+                     * Whether an available proxy from another country may be used when none is available in the rotation country, during authentication and throughout the account lifetime. Defaults to true. An explicitly selected country must be part of Unipile’s proxy offering for the provider, even when fallback is allowed. A proxy may be temporarily unavailable in a country included in the offering. Authentication fails if no proxy is available in any allowed country. If false, authentication fails when no proxy is available in the rotation country. If the selected proxy later fails and no replacement is available there, the account enters Service interruption. Rotation to another available proxy in that country remains allowed.
+                     */
+                    allow_country_fallback?: boolean;
+                } | Array<'cookies' | 'unilogin'> | string | undefined;
+            };
+            /**
              * Instagram specific configuration.
              */
             instagram?: {
@@ -85214,7 +86071,7 @@ export type CreateAuthLinkData = {
          * - a specific provider to list only that provider.
          * - give an array of specific providers.
          */
-        providers: '*' | '*:MESSAGING' | '*:EMAILS' | '*:CALENDAR' | '*:SOCIAL' | 'linkedin' | 'mock' | 'whatsapp' | 'google' | 'outlook' | 'imap' | 'telegram' | 'instagram' | 'facebook' | Array<'linkedin' | 'mock' | 'whatsapp' | 'google' | 'outlook' | 'imap' | 'telegram' | 'instagram' | 'facebook'>;
+        providers: '*' | '*:MESSAGING' | '*:EMAILS' | '*:CALENDAR' | '*:SOCIAL' | 'linkedin' | 'mock' | 'whatsapp' | 'google' | 'outlook' | 'imap' | 'telegram' | 'instagram' | 'facebook' | 'google_messages' | Array<'linkedin' | 'mock' | 'whatsapp' | 'google' | 'outlook' | 'imap' | 'telegram' | 'instagram' | 'facebook' | 'google_messages'>;
         /**
          * The Scope assigned to the newly linked account.
          */
@@ -85509,6 +86366,111 @@ export type CreateAuthLinkData = {
                  *
                  */
                 allow_methods?: Array<'qr' | 'pairing'>;
+            };
+            /**
+             * Google Messages specific configuration.
+             */
+            google_messages?: {
+                /**
+                 * Custom proxy
+                 *
+                 * A custom proxy used to connect to the account provider. When Automatic Proxy Protection applies to the provider, Unipile manages the proxy by default. A custom proxy overrides Automatic Proxy Protection. Read more in the Proxy documentation.
+                 */
+                custom_proxy?: {
+                    /**
+                     * The hostname or IP address of the proxy, without a scheme, port, path or credentials. Enclose IPv6 addresses in brackets.
+                     */
+                    host: string;
+                    /**
+                     * The port of the proxy, between 1 and 65535.
+                     */
+                    port: number;
+                    /**
+                     * The username to connect to the proxy. Omitted, null or empty credentials select unauthenticated access when both credentials are absent. SOCKS5 requires both a non-empty username and password for authentication, each at most 255 bytes.
+                     */
+                    username?: string | null;
+                    /**
+                     * The password to connect to the proxy. Omitted, null or empty credentials select unauthenticated access when both credentials are absent. SOCKS5 requires both a non-empty username and password for authentication, each at most 255 bytes. HTTP Basic authentication permits an empty username or password.
+                     */
+                    password?: string | null;
+                    /**
+                     * The protocol of the proxy. Defaults to `https`.
+                     * - `https` is HTTPS.
+                     * - `http` is HTTP.
+                     * - `socks5` is SOCKS5.
+                     * - `socks4` is SOCKS4.
+                     */
+                    protocol?: 'https' | 'http' | 'socks5' | 'socks4';
+                };
+                /**
+                 * Automatic proxy configuration
+                 *
+                 * Country preferences for automatic proxy assignment. Explicitly selected countries must be part of Unipile’s proxy offering for the provider. If omitted, Unipile determines the preferred country automatically. The fallback setting determines whether an available proxy from another country may be used when no proxy is available in the preferred country.
+                 */
+                auto_proxy_config?: {
+                    /**
+                     * An ISO 3166-1 alpha-2 country code for the automatic proxy location, normalized to uppercase. Choose from the <a href="https://developer.unipile.com/v2.0/docs/proxys#countries">countries where Unipile offers automatic proxies</a>. A proxy may be temporarily unavailable even in a country included in the offering.
+                     */
+                    country?: string;
+                    /**
+                     * An IPv4 address used to infer the automatic proxy location. If Unipile does not offer proxies in the inferred country, or no proxy is currently available there, allow_country_fallback controls whether an available proxy from another country may be used.
+                     */
+                    ip?: string;
+                    /**
+                     * Whether an available proxy from another country may be used when none is available in the rotation country, during authentication and throughout the account lifetime. Defaults to true. An explicitly selected country must be part of Unipile’s proxy offering for the provider, even when fallback is allowed. A proxy may be temporarily unavailable in a country included in the offering. Authentication fails if no proxy is available in any allowed country. If false, authentication fails when no proxy is available in the rotation country. If the selected proxy later fails and no replacement is available there, the account enters Service interruption. Rotation to another available proxy in that country remains allowed.
+                     */
+                    allow_country_fallback?: boolean;
+                };
+                /**
+                 * The authentication methods to show in the hosted auth, in this order.
+                 * `unilogin` : Connect the active browser session through the UniLogin extension
+                 * `cookies` : Cookies Authentication
+                 *
+                 */
+                allow_methods?: Array<'cookies' | 'unilogin'>;
+                /**
+                 * Name of the connection in the phone's Google Messages device list. Defaults to the name of the application connecting the account.
+                 */
+                device_name?: string;
+                [key: string]: unknown | {
+                    /**
+                     * The hostname or IP address of the proxy, without a scheme, port, path or credentials. Enclose IPv6 addresses in brackets.
+                     */
+                    host: string;
+                    /**
+                     * The port of the proxy, between 1 and 65535.
+                     */
+                    port: number;
+                    /**
+                     * The username to connect to the proxy. Omitted, null or empty credentials select unauthenticated access when both credentials are absent. SOCKS5 requires both a non-empty username and password for authentication, each at most 255 bytes.
+                     */
+                    username?: string | null;
+                    /**
+                     * The password to connect to the proxy. Omitted, null or empty credentials select unauthenticated access when both credentials are absent. SOCKS5 requires both a non-empty username and password for authentication, each at most 255 bytes. HTTP Basic authentication permits an empty username or password.
+                     */
+                    password?: string | null;
+                    /**
+                     * The protocol of the proxy. Defaults to `https`.
+                     * - `https` is HTTPS.
+                     * - `http` is HTTP.
+                     * - `socks5` is SOCKS5.
+                     * - `socks4` is SOCKS4.
+                     */
+                    protocol?: 'https' | 'http' | 'socks5' | 'socks4';
+                } | {
+                    /**
+                     * An ISO 3166-1 alpha-2 country code for the automatic proxy location, normalized to uppercase. Choose from the <a href="https://developer.unipile.com/v2.0/docs/proxys#countries">countries where Unipile offers automatic proxies</a>. A proxy may be temporarily unavailable even in a country included in the offering.
+                     */
+                    country?: string;
+                    /**
+                     * An IPv4 address used to infer the automatic proxy location. If Unipile does not offer proxies in the inferred country, or no proxy is currently available there, allow_country_fallback controls whether an available proxy from another country may be used.
+                     */
+                    ip?: string;
+                    /**
+                     * Whether an available proxy from another country may be used when none is available in the rotation country, during authentication and throughout the account lifetime. Defaults to true. An explicitly selected country must be part of Unipile’s proxy offering for the provider, even when fallback is allowed. A proxy may be temporarily unavailable in a country included in the offering. Authentication fails if no proxy is available in any allowed country. If false, authentication fails when no proxy is available in the rotation country. If the selected proxy later fails and no replacement is available there, the account enters Service interruption. Rotation to another available proxy in that country remains allowed.
+                     */
+                    allow_country_fallback?: boolean;
+                } | Array<'cookies' | 'unilogin'> | string | undefined;
             };
             /**
              * Instagram specific configuration.
@@ -86000,12 +86962,13 @@ export type GetAccountResponses = {
          * - `linkedin` is LinkedIn.
          * - `instagram` is Instagram.
          * - `facebook` is Facebook.
+         * - `google_messages` is Google Messages.
          * - `google` is Google.
          * - `outlook` is Outlook.
          * - `telegram` is Telegram.
          * - `imap` is IMAP.
          */
-        provider: 'mock' | 'whatsapp' | 'linkedin' | 'google' | 'outlook' | 'imap' | 'telegram' | 'instagram' | 'facebook';
+        provider: 'mock' | 'whatsapp' | 'linkedin' | 'google_messages' | 'google' | 'outlook' | 'imap' | 'telegram' | 'instagram' | 'facebook';
         /**
          * If the provider is OAuth, this is the scope of comma-separated permissions granted to the account.
          */
@@ -86221,12 +87184,13 @@ export type UpdateAccountResponses = {
          * - `linkedin` is LinkedIn.
          * - `instagram` is Instagram.
          * - `facebook` is Facebook.
+         * - `google_messages` is Google Messages.
          * - `google` is Google.
          * - `outlook` is Outlook.
          * - `telegram` is Telegram.
          * - `imap` is IMAP.
          */
-        provider: 'mock' | 'whatsapp' | 'linkedin' | 'google' | 'outlook' | 'imap' | 'telegram' | 'instagram' | 'facebook';
+        provider: 'mock' | 'whatsapp' | 'linkedin' | 'google_messages' | 'google' | 'outlook' | 'imap' | 'telegram' | 'instagram' | 'facebook';
         /**
          * If the provider is OAuth, this is the scope of comma-separated permissions granted to the account.
          */
@@ -86345,12 +87309,13 @@ export type ListAccountsData = {
          * - `linkedin` is LinkedIn.
          * - `instagram` is Instagram.
          * - `facebook` is Facebook.
+         * - `google_messages` is Google Messages.
          * - `google` is Google.
          * - `outlook` is Outlook.
          * - `telegram` is Telegram.
          * - `imap` is IMAP.
          */
-        provider?: 'linkedin' | 'mock' | 'whatsapp' | 'google' | 'outlook' | 'imap' | 'telegram' | 'instagram' | 'facebook';
+        provider?: 'linkedin' | 'mock' | 'whatsapp' | 'google' | 'outlook' | 'imap' | 'telegram' | 'instagram' | 'facebook' | 'google_messages';
         /**
          * Filter to return only accounts matching the given search term on `name` or `id`.
          */
@@ -86423,12 +87388,13 @@ export type ListAccountsResponses = {
              * - `linkedin` is LinkedIn.
              * - `instagram` is Instagram.
              * - `facebook` is Facebook.
+             * - `google_messages` is Google Messages.
              * - `google` is Google.
              * - `outlook` is Outlook.
              * - `telegram` is Telegram.
              * - `imap` is IMAP.
              */
-            provider: 'mock' | 'whatsapp' | 'linkedin' | 'google' | 'outlook' | 'imap' | 'telegram' | 'instagram' | 'facebook';
+            provider: 'mock' | 'whatsapp' | 'linkedin' | 'google_messages' | 'google' | 'outlook' | 'imap' | 'telegram' | 'instagram' | 'facebook';
             /**
              * If the provider is OAuth, this is the scope of comma-separated permissions granted to the account.
              */
@@ -87190,12 +88156,13 @@ export type ListWebhookEndpointsResponses = {
                  * - `linkedin` is LinkedIn.
                  * - `instagram` is Instagram.
                  * - `facebook` is Facebook.
+                 * - `google_messages` is Google Messages.
                  * - `google` is Google.
                  * - `outlook` is Outlook.
                  * - `telegram` is Telegram.
                  * - `imap` is IMAP.
                  */
-                account_provider: 'mock' | 'whatsapp' | 'linkedin' | 'google' | 'outlook' | 'imap' | 'telegram' | 'instagram' | 'facebook';
+                account_provider: 'mock' | 'whatsapp' | 'linkedin' | 'google_messages' | 'google' | 'outlook' | 'imap' | 'telegram' | 'instagram' | 'facebook';
                 object: 'WebhookEndpointAccountTarget';
                 id: string;
                 status: 'active' | 'deleted';
@@ -87255,12 +88222,13 @@ export type CreateWebhookEndpointResponses = {
              * - `linkedin` is LinkedIn.
              * - `instagram` is Instagram.
              * - `facebook` is Facebook.
+             * - `google_messages` is Google Messages.
              * - `google` is Google.
              * - `outlook` is Outlook.
              * - `telegram` is Telegram.
              * - `imap` is IMAP.
              */
-            account_provider: 'mock' | 'whatsapp' | 'linkedin' | 'google' | 'outlook' | 'imap' | 'telegram' | 'instagram' | 'facebook';
+            account_provider: 'mock' | 'whatsapp' | 'linkedin' | 'google_messages' | 'google' | 'outlook' | 'imap' | 'telegram' | 'instagram' | 'facebook';
             object: 'WebhookEndpointAccountTarget';
             id: string;
             status: 'active' | 'deleted';
@@ -87328,12 +88296,13 @@ export type GetWebhookEndpointResponses = {
              * - `linkedin` is LinkedIn.
              * - `instagram` is Instagram.
              * - `facebook` is Facebook.
+             * - `google_messages` is Google Messages.
              * - `google` is Google.
              * - `outlook` is Outlook.
              * - `telegram` is Telegram.
              * - `imap` is IMAP.
              */
-            account_provider: 'mock' | 'whatsapp' | 'linkedin' | 'google' | 'outlook' | 'imap' | 'telegram' | 'instagram' | 'facebook';
+            account_provider: 'mock' | 'whatsapp' | 'linkedin' | 'google_messages' | 'google' | 'outlook' | 'imap' | 'telegram' | 'instagram' | 'facebook';
             object: 'WebhookEndpointAccountTarget';
             id: string;
             status: 'active' | 'deleted';
@@ -87400,12 +88369,13 @@ export type UpdateWebhookEndpointResponses = {
              * - `linkedin` is LinkedIn.
              * - `instagram` is Instagram.
              * - `facebook` is Facebook.
+             * - `google_messages` is Google Messages.
              * - `google` is Google.
              * - `outlook` is Outlook.
              * - `telegram` is Telegram.
              * - `imap` is IMAP.
              */
-            account_provider: 'mock' | 'whatsapp' | 'linkedin' | 'google' | 'outlook' | 'imap' | 'telegram' | 'instagram' | 'facebook';
+            account_provider: 'mock' | 'whatsapp' | 'linkedin' | 'google_messages' | 'google' | 'outlook' | 'imap' | 'telegram' | 'instagram' | 'facebook';
             object: 'WebhookEndpointAccountTarget';
             id: string;
             status: 'active' | 'deleted';
