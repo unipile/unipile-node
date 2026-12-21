@@ -2,7 +2,7 @@
 
 import type { Client, Options as Options2, TDataShape } from './client';
 import { client } from './client.gen';
-import type { AcceptChatRequestData, AcceptChatRequestResponses, AcceptCommunityJoinRequestData, AcceptCommunityJoinRequestResponses, AcceptRelationRequestData, AcceptRelationRequestResponses, AddCommunityChatData, AddCommunityChatResponses, AddCommunityMemberData, AddCommunityMemberResponses, AddEventAttendeeData, AddEventAttendeeResponses, AddGroupMemberData, AddGroupMemberResponses, AddMessageReactionData, AddMessageReactionResponses, AddParticipantData, AddParticipantResponses, AddPostCommentData, AddPostCommentReactionData, AddPostCommentReactionResponses, AddPostCommentResponses, AddPostReactionData, AddPostReactionResponses, BlockUserData, BlockUserResponses, BrowseSalesAccountListData, BrowseSalesAccountListResponses, BrowseSalesLeadListData, BrowseSalesLeadListResponses, CancelCalendarEventData, CancelCalendarEventResponses, CancelCommunityJoinRequestData, CancelCommunityJoinRequestResponses, CancelRelationRequestData, CancelRelationRequestResponses, CloseClassicJobPostingData, CloseClassicJobPostingResponses, CloseRecruiterJobPostingData, CloseRecruiterJobPostingResponses, CreateApiKeyData, CreateApiKeyResponses, CreateAuthLinkData, CreateAuthLinkResponses, CreateCalendarData, CreateCalendarEventData, CreateCalendarEventResponses, CreateCalendarResponses, CreateClassicJobPostingDraftData, CreateClassicJobPostingDraftResponses, CreateCommunityData, CreateCommunityResponses, CreateDraftData, CreateDraftResponses, CreateEmailCategoryData, CreateEmailCategoryResponses, CreateEventData, CreateEventResponses, CreateFolderData, CreateFolderResponses, CreateGroupData, CreateGroupPostData, CreateGroupPostResponses, CreateGroupResponses, CreatePostData, CreatePostResponses, CreateRecruiterHiringProjectData, CreateRecruiterHiringProjectResponses, CreateRecruiterJobPostingDraftInExistingProjectData, CreateRecruiterJobPostingDraftInExistingProjectResponses, CreateRecruiterJobPostingDraftInNewProjectData, CreateRecruiterJobPostingDraftInNewProjectResponses, CreateRelationRequestData, CreateRelationRequestResponses, CreateScopeData, CreateScopeResponses, CreateStoryData, CreateStoryResponses, CreateWebhookEndpointData, CreateWebhookEndpointResponses, DeleteApiKeyData, DeleteApiKeyResponses, DeleteCalendarData, DeleteCalendarEventData, DeleteCalendarEventResponses, DeleteCalendarResponses, DeleteChatData, DeleteChatResponses, DeleteDraftData, DeleteDraftResponses, DeleteEmailCategoryData, DeleteEmailCategoryResponses, DeleteEventData, DeleteEventResponses, DeleteFolderData, DeleteFolderResponses, DeleteMessageData, DeleteMessageResponses, DeletePostCommentData, DeletePostCommentResponses, DeletePostData, DeletePostResponses, DeleteRelationData, DeleteRelationResponses, DeleteScopeData, DeleteScopeResponses, DeleteWebhookEndpointData, DeleteWebhookEndpointResponses, EditClassicJobPostingData, EditClassicJobPostingResponses, EditRecruiterHiringProjectData, EditRecruiterHiringProjectResponses, EditRecruiterJobPostingData, EditRecruiterJobPostingResponses, EndorseClassicMemberSkillData, EndorseClassicMemberSkillResponses, ExploreInstagramPostsAndReelsData, ExploreInstagramPostsAndReelsResponses, FollowUserData, FollowUserResponses, ForwardMessageData, ForwardMessageResponses, GetAccountData, GetAccountResponses, GetAvailableContractsData, GetAvailableContractsResponses, GetCalendarData, GetCalendarEventData, GetCalendarEventListData, GetCalendarEventListResponses, GetCalendarEventResponses, GetCalendarResponses, GetCalendarsListData, GetCalendarsListResponses, GetCategoryEmailsListData, GetCategoryEmailsListResponses, GetChatData, GetChatInviteLinkData, GetChatInviteLinkResponses, GetChatPictureData, GetChatPictureResponses, GetChatResponses, GetChatsListData, GetChatsListResponses, GetClassicApplicantByIdData, GetClassicApplicantByIdResponses, GetClassicApplicantResumeData, GetClassicApplicantResumeResponses, GetClassicApplicantsData, GetClassicApplicantsResponses, GetClassicCompanyProfileData, GetClassicCompanyProfileResponses, GetClassicJobPostingBudgetData, GetClassicJobPostingBudgetResponses, GetClassicJobPostingData, GetClassicJobPostingResponses, GetClassicSearchParametersData, GetClassicSearchParametersResponses, GetCommunityChatsListData, GetCommunityChatsListResponses, GetCommunityData, GetCommunityInviteLinkData, GetCommunityInviteLinkResponses, GetCommunityJoinRequestsListData, GetCommunityJoinRequestsListResponses, GetCommunityMembersListData, GetCommunityMembersListResponses, GetCommunityResponses, GetCompanyFollowInvitationCreditsData, GetCompanyFollowInvitationCreditsResponses, GetContactsListData, GetContactsListResponses, GetDraftData, GetDraftResponses, GetDraftsListData, GetDraftsListResponses, GetEmailAttachmentData, GetEmailAttachmentResponses, GetEmailCategoriesData, GetEmailCategoriesResponses, GetEmailData, GetEmailResponses, GetEmailSendersData, GetEmailSendersResponses, GetEmailsListData, GetEmailsListResponses, GetEventAttendeesListData, GetEventAttendeesListResponses, GetEventData, GetEventResponses, GetFacebookSearchParametersData, GetFacebookSearchParametersResponses, GetFolderData, GetFolderEmailsListData, GetFolderEmailsListResponses, GetFolderResponses, GetFoldersListData, GetFoldersListResponses, GetGroupData, GetGroupEventsListData, GetGroupEventsListResponses, GetGroupMembersListData, GetGroupMembersListResponses, GetGroupPostsListData, GetGroupPostsListResponses, GetGroupResponses, GetInboxChatsListData, GetInboxChatsListResponses, GetInboxesListData, GetInboxesListResponses, GetInmailCreditsData, GetInmailCreditsResponses, GetManagedCompanyPagesData, GetManagedCompanyPagesResponses, GetMessageAttachmentData, GetMessageAttachmentResponses, GetMessageData, GetMessageReactionsListData, GetMessageReactionsListResponses, GetMessageResponses, GetMessagesListData, GetMessagesListResponses, GetParticipantsListData, GetParticipantsListResponses, GetPostCommentReactionsListData, GetPostCommentReactionsListResponses, GetPostCommentRepliesListData, GetPostCommentRepliesListResponses, GetPostCommentsListData, GetPostCommentsListResponses, GetPostData, GetPostReactionsListData, GetPostReactionsListResponses, GetPostRepostsListData, GetPostRepostsListResponses, GetPostResponses, GetPostsListData, GetPostsListResponses, GetProfileViewsData, GetProfileViewsResponses, GetRecruiterApplicantByIdData, GetRecruiterApplicantByIdResponses, GetRecruiterApplicantResumeData, GetRecruiterApplicantResumeResponses, GetRecruiterHiringProjectData, GetRecruiterHiringProjectListData, GetRecruiterHiringProjectListResponses, GetRecruiterHiringProjectResponses, GetRecruiterJobPostingBudgetData, GetRecruiterJobPostingBudgetResponses, GetRecruiterJobPostingByIdData, GetRecruiterJobPostingByIdResponses, GetRecruiterJobPostingByProjectIdData, GetRecruiterJobPostingByProjectIdResponses, GetRecruiterJobPostingListData, GetRecruiterJobPostingListResponses, GetRecruiterJobSlotsCreditsData, GetRecruiterJobSlotsCreditsResponses, GetRecruiterPipelineCandidatesData, GetRecruiterPipelineCandidatesResponses, GetRecruiterSearchParametersData, GetRecruiterSearchParametersResponses, GetRecruiterTalentPoolApplicantsData, GetRecruiterTalentPoolApplicantsResponses, GetRecruiterTalentPoolApplyStartersData, GetRecruiterTalentPoolApplyStartersResponses, GetRelationRequestsListData, GetRelationRequestsListResponses, GetSalesAccountListsData, GetSalesAccountListsResponses, GetSalesLeadListsData, GetSalesLeadListsResponses, GetSalesSearchParametersData, GetSalesSearchParametersResponses, GetScopeData, GetScopeResponses, GetThreadData, GetThreadResponses, GetUserChatData, GetUserChatResponses, GetUserCommentsListData, GetUserCommentsListResponses, GetUserPictureData, GetUserPictureResponses, GetUserPresenceData, GetUserPresenceResponses, GetUserProfileData, GetUserProfileResponses, GetUserReactionsListData, GetUserReactionsListResponses, GetUserRelationsData, GetUserRelationsResponses, GetV2Data, GetV2Responses, GetWebhookEndpointData, GetWebhookEndpointResponses, JoinChatData, JoinChatResponses, JoinCommunityData, JoinCommunityResponses, JoinGroupData, JoinGroupResponses, LeaveCommunityData, LeaveCommunityResponses, ListAccountsData, ListAccountsResponses, ListApiKeysData, ListApiKeysResponses, ListClassicUserJobPostingsData, ListClassicUserJobPostingsResponses, ListPollVotesData, ListPollVotesResponses, ListScopesData, ListScopesResponses, ListUserFollowersData, ListUserFollowersResponses, ListUserFollowingData, ListUserFollowingResponses, ListWebhookConversationsData, ListWebhookConversationsResponses, ListWebhookEndpointsData, ListWebhookEndpointsResponses, ModifyEmailData, ModifyEmailResponses, ModifyMessageData, ModifyMessageResponses, PerformClassicCompaniesSearchData, PerformClassicCompaniesSearchResponses, PerformClassicJobsSearchData, PerformClassicJobsSearchResponses, PerformClassicPeopleSearchData, PerformClassicPeopleSearchResponses, PerformClassicPostsSearchData, PerformClassicPostsSearchResponses, PerformClassicSearchFromUrlData, PerformClassicSearchFromUrlResponses, PerformCommunitiesSearchData, PerformCommunitiesSearchResponses, PerformEventsSearchData, PerformEventsSearchResponses, PerformFacebookPagesSearchData, PerformFacebookPagesSearchResponses, PerformFacebookPeopleSearchData, PerformFacebookPeopleSearchResponses, PerformFacebookPostsSearchData, PerformFacebookPostsSearchResponses, PerformGroupsSearchData, PerformGroupsSearchResponses, PerformRecruiterPeopleSearchData, PerformRecruiterPeopleSearchFromTalentPoolData, PerformRecruiterPeopleSearchFromTalentPoolResponses, PerformRecruiterPeopleSearchResponses, PerformRecruiterSearchFromUrlData, PerformRecruiterSearchFromUrlResponses, PerformSalesCompaniesSearchData, PerformSalesCompaniesSearchResponses, PerformSalesPeopleSearchData, PerformSalesPeopleSearchResponses, PerformSalesSearchFromUrlData, PerformSalesSearchFromUrlResponses, PinMessageData, PinMessageResponses, PinPostCommentData, PinPostCommentResponses, ProxyRequestData, ProxyRequestResponses, PublishClassicJobPostingData, PublishClassicJobPostingResponses, PublishRecruiterJobPostingData, PublishRecruiterJobPostingResponses, ReadEmailData, ReadEmailResponses, ReadMessageData, ReadMessageResponses, RemoveAccountData, RemoveAccountResponses, RemoveCommunityChatData, RemoveCommunityChatResponses, RemoveCommunityMemberData, RemoveCommunityMemberResponses, RemoveMessageReactionData, RemoveMessageReactionResponses, RemoveParticipantData, RemoveParticipantResponses, RemovePostCommentReactionData, RemovePostCommentReactionResponses, RemovePostReactionData, RemovePostReactionResponses, ReplayWebhookEventData, ReplayWebhookEventResponses, ReplyToCommentData, ReplyToCommentResponses, RequestCheckpointData, RequestCheckpointResponses, ResendCheckpointData, ResendCheckpointResponses, ResetChatInviteLinkData, ResetChatInviteLinkResponses, ResetCommunityInviteLinkData, ResetCommunityInviteLinkResponses, ResolvePostDraftData, ResolvePostDraftResponses, RestoreCalendarEventData, RestoreCalendarEventResponses, SaveRecruiterCandidateToPipelineData, SaveRecruiterCandidateToPipelineResponses, SaveSalesAccountToListData, SaveSalesAccountToListResponses, SaveSalesLeadToListData, SaveSalesLeadToListResponses, SearchInstagramHashtagsData, SearchInstagramHashtagsResponses, SearchInstagramUsersData, SearchInstagramUsersResponses, SearchLocationsData, SearchLocationsResponses, SelectContractData, SelectContractResponses, SendCompanyFollowInvitationData, SendCompanyFollowInvitationResponses, SendDraftData, SendDraftResponses, SendEmailData, SendEmailResponses, SendMessageData, SendMessageResponses, SetCalendarEventRsvpData, SetCalendarEventRsvpResponses, SetComposingStatusData, SetComposingStatusResponses, SetEventRsvpData, SetEventRsvpResponses, SetPresenceData, SetPresenceResponses, SignOutOtherRecruiterSessionsData, SignOutOtherRecruiterSessionsResponses, SignOutRecruiterSessionData, SignOutRecruiterSessionResponses, SolveCheckpointData, SolveCheckpointResponses, StarMessageData, StarMessageResponses, StartAuthIntentData, StartAuthIntentResponses, StartChatData, StartChatFromInboxData, StartChatFromInboxResponses, StartChatResponses, SubmitClassicCompanyOtpCodeData, SubmitClassicCompanyOtpCodeResponses, SubmitRecruiterOtpCodeData, SubmitRecruiterOtpCodeResponses, SyncAccountData, SyncAccountResponses, TrashEmailData, TrashEmailResponses, UnblockUserData, UnblockUserResponses, UnfollowUserData, UnfollowUserResponses, UnpinPostCommentData, UnpinPostCommentResponses, UnreadEmailData, UnreadEmailResponses, UpdateAccountData, UpdateAccountResponses, UpdateCalendarData, UpdateCalendarEventData, UpdateCalendarEventResponses, UpdateCalendarResponses, UpdateChatData, UpdateChatResponses, UpdateCommunityData, UpdateCommunityMemberData, UpdateCommunityMemberResponses, UpdateCommunityResponses, UpdateDraftData, UpdateDraftResponses, UpdateFolderData, UpdateFolderResponses, UpdatePostCommentData, UpdatePostCommentResponses, UpdatePostData, UpdatePostResponses, UpdateScopeData, UpdateScopeResponses, UpdateUserProfileData, UpdateUserProfileResponses, UpdateWebhookEndpointData, UpdateWebhookEndpointResponses, VerifyClassicCompanyMemberIdentityData, VerifyClassicCompanyMemberIdentityResponses, VerifyRecruiterCompanyMemberIdentityData, VerifyRecruiterCompanyMemberIdentityResponses, VisitUserProfileData, VisitUserProfileResponses } from './types.gen';
+import type { AcceptChatRequestData, AcceptChatRequestResponses, AcceptCommunityJoinRequestData, AcceptCommunityJoinRequestResponses, AcceptRelationRequestData, AcceptRelationRequestResponses, AddCommunityChatData, AddCommunityChatResponses, AddCommunityMemberData, AddCommunityMemberResponses, AddEventAttendeeData, AddEventAttendeeResponses, AddGroupMemberData, AddGroupMemberResponses, AddMessageReactionData, AddMessageReactionResponses, AddParticipantData, AddParticipantResponses, AddPostCommentData, AddPostCommentReactionData, AddPostCommentReactionResponses, AddPostCommentResponses, AddPostReactionData, AddPostReactionResponses, BlockUserData, BlockUserResponses, BrowseSalesAccountListData, BrowseSalesAccountListResponses, BrowseSalesLeadListData, BrowseSalesLeadListResponses, CancelCalendarEventData, CancelCalendarEventResponses, CancelCommunityJoinRequestData, CancelCommunityJoinRequestResponses, CancelRelationRequestData, CancelRelationRequestResponses, CloseClassicJobPostingData, CloseClassicJobPostingResponses, CloseRecruiterJobPostingData, CloseRecruiterJobPostingResponses, CreateApiKeyData, CreateApiKeyResponses, CreateAuthLinkData, CreateAuthLinkResponses, CreateCalendarData, CreateCalendarEventData, CreateCalendarEventResponses, CreateCalendarResponses, CreateClassicJobPostingDraftData, CreateClassicJobPostingDraftResponses, CreateCommunityData, CreateCommunityResponses, CreateDraftData, CreateDraftResponses, CreateEmailCategoryData, CreateEmailCategoryResponses, CreateEventData, CreateEventResponses, CreateFolderData, CreateFolderResponses, CreateGroupData, CreateGroupPostData, CreateGroupPostResponses, CreateGroupResponses, CreatePostData, CreatePostResponses, CreateRecruiterHiringProjectData, CreateRecruiterHiringProjectResponses, CreateRecruiterJobPostingDraftInExistingProjectData, CreateRecruiterJobPostingDraftInExistingProjectResponses, CreateRecruiterJobPostingDraftInNewProjectData, CreateRecruiterJobPostingDraftInNewProjectResponses, CreateRelationRequestData, CreateRelationRequestResponses, CreateScopeData, CreateScopeResponses, CreateStoryData, CreateStoryResponses, CreateWebhookEndpointData, CreateWebhookEndpointResponses, DeleteApiKeyData, DeleteApiKeyResponses, DeleteCalendarData, DeleteCalendarEventData, DeleteCalendarEventResponses, DeleteCalendarResponses, DeleteChatData, DeleteChatResponses, DeleteDraftData, DeleteDraftResponses, DeleteEmailCategoryData, DeleteEmailCategoryResponses, DeleteEventData, DeleteEventResponses, DeleteFolderData, DeleteFolderResponses, DeleteMessageData, DeleteMessageResponses, DeletePostCommentData, DeletePostCommentResponses, DeletePostData, DeletePostResponses, DeleteRelationData, DeleteRelationResponses, DeleteScopeData, DeleteScopeResponses, DeleteWebhookEndpointData, DeleteWebhookEndpointResponses, EditClassicJobPostingData, EditClassicJobPostingResponses, EditRecruiterHiringProjectData, EditRecruiterHiringProjectResponses, EditRecruiterJobPostingData, EditRecruiterJobPostingResponses, EndorseClassicMemberSkillData, EndorseClassicMemberSkillResponses, ExploreInstagramPostsAndReelsData, ExploreInstagramPostsAndReelsResponses, FollowUserData, FollowUserResponses, ForwardMessageData, ForwardMessageResponses, GetAccountData, GetAccountResponses, GetAvailableContractsData, GetAvailableContractsResponses, GetCalendarData, GetCalendarEventData, GetCalendarEventListData, GetCalendarEventListResponses, GetCalendarEventResponses, GetCalendarResponses, GetCalendarsListData, GetCalendarsListResponses, GetCategoryEmailsListData, GetCategoryEmailsListResponses, GetChatData, GetChatInviteLinkData, GetChatInviteLinkResponses, GetChatPictureData, GetChatPictureResponses, GetChatResponses, GetChatsListData, GetChatsListResponses, GetClassicApplicantByIdData, GetClassicApplicantByIdResponses, GetClassicApplicantResumeData, GetClassicApplicantResumeResponses, GetClassicApplicantsData, GetClassicApplicantsResponses, GetClassicCompanyProfileData, GetClassicCompanyProfileResponses, GetClassicJobPostingBudgetData, GetClassicJobPostingBudgetResponses, GetClassicJobPostingData, GetClassicJobPostingResponses, GetClassicSearchParametersData, GetClassicSearchParametersResponses, GetCommunityChatsListData, GetCommunityChatsListResponses, GetCommunityData, GetCommunityInviteLinkData, GetCommunityInviteLinkResponses, GetCommunityJoinRequestsListData, GetCommunityJoinRequestsListResponses, GetCommunityMembersListData, GetCommunityMembersListResponses, GetCommunityResponses, GetCompanyFollowInvitationCreditsData, GetCompanyFollowInvitationCreditsResponses, GetContactsListData, GetContactsListResponses, GetDraftData, GetDraftResponses, GetDraftsListData, GetDraftsListResponses, GetEmailAttachmentData, GetEmailAttachmentResponses, GetEmailCategoriesData, GetEmailCategoriesResponses, GetEmailData, GetEmailResponses, GetEmailSendersData, GetEmailSendersResponses, GetEmailsListData, GetEmailsListResponses, GetEventAttendeesListData, GetEventAttendeesListResponses, GetEventData, GetEventResponses, GetFacebookSearchParametersData, GetFacebookSearchParametersResponses, GetFolderData, GetFolderEmailsListData, GetFolderEmailsListResponses, GetFolderResponses, GetFoldersListData, GetFoldersListResponses, GetGroupData, GetGroupEventsListData, GetGroupEventsListResponses, GetGroupMembersListData, GetGroupMembersListResponses, GetGroupPostsListData, GetGroupPostsListResponses, GetGroupResponses, GetInboxChatsListData, GetInboxChatsListResponses, GetInboxesListData, GetInboxesListResponses, GetInmailCreditsData, GetInmailCreditsResponses, GetManagedCompanyPagesData, GetManagedCompanyPagesResponses, GetMessageAttachmentData, GetMessageAttachmentResponses, GetMessageData, GetMessageReactionsListData, GetMessageReactionsListResponses, GetMessageResponses, GetMessagesListData, GetMessagesListResponses, GetParticipantsListData, GetParticipantsListResponses, GetPostCommentReactionsListData, GetPostCommentReactionsListResponses, GetPostCommentRepliesListData, GetPostCommentRepliesListResponses, GetPostCommentsListData, GetPostCommentsListResponses, GetPostData, GetPostReactionsListData, GetPostReactionsListResponses, GetPostRepostsListData, GetPostRepostsListResponses, GetPostResponses, GetPostsListData, GetPostsListResponses, GetProfileViewsData, GetProfileViewsResponses, GetRecruiterApplicantByIdData, GetRecruiterApplicantByIdResponses, GetRecruiterApplicantResumeData, GetRecruiterApplicantResumeResponses, GetRecruiterHiringProjectData, GetRecruiterHiringProjectListData, GetRecruiterHiringProjectListResponses, GetRecruiterHiringProjectResponses, GetRecruiterJobPostingBudgetData, GetRecruiterJobPostingBudgetResponses, GetRecruiterJobPostingByIdData, GetRecruiterJobPostingByIdResponses, GetRecruiterJobPostingByProjectIdData, GetRecruiterJobPostingByProjectIdResponses, GetRecruiterJobPostingListData, GetRecruiterJobPostingListResponses, GetRecruiterJobSlotsCreditsData, GetRecruiterJobSlotsCreditsResponses, GetRecruiterPipelineCandidatesData, GetRecruiterPipelineCandidatesResponses, GetRecruiterSearchParametersData, GetRecruiterSearchParametersResponses, GetRecruiterTalentPoolApplicantsData, GetRecruiterTalentPoolApplicantsResponses, GetRecruiterTalentPoolApplyStartersData, GetRecruiterTalentPoolApplyStartersResponses, GetRelationRequestsListData, GetRelationRequestsListResponses, GetSalesAccountListsData, GetSalesAccountListsResponses, GetSalesLeadListsData, GetSalesLeadListsResponses, GetSalesSearchParametersData, GetSalesSearchParametersResponses, GetScopeData, GetScopeResponses, GetThreadData, GetThreadResponses, GetUserChatData, GetUserChatResponses, GetUserCommentsListData, GetUserCommentsListResponses, GetUserPictureData, GetUserPictureResponses, GetUserPresenceData, GetUserPresenceResponses, GetUserProfileData, GetUserProfileResponses, GetUserReactionsListData, GetUserReactionsListResponses, GetUserRelationsData, GetUserRelationsResponses, GetV2Data, GetV2Responses, GetWebhookEndpointData, GetWebhookEndpointResponses, GetWhatsappChannelData, GetWhatsappChannelMessageData, GetWhatsappChannelMessageResponses, GetWhatsappChannelMessagesListData, GetWhatsappChannelMessagesListResponses, GetWhatsappChannelResponses, GetWhatsappChannelsListData, GetWhatsappChannelsListResponses, JoinChatData, JoinChatResponses, JoinCommunityData, JoinCommunityResponses, JoinGroupData, JoinGroupResponses, LeaveCommunityData, LeaveCommunityResponses, ListAccountsData, ListAccountsResponses, ListApiKeysData, ListApiKeysResponses, ListClassicUserJobPostingsData, ListClassicUserJobPostingsResponses, ListPollVotesData, ListPollVotesResponses, ListScopesData, ListScopesResponses, ListUserFollowersData, ListUserFollowersResponses, ListUserFollowingData, ListUserFollowingResponses, ListWebhookConversationsData, ListWebhookConversationsResponses, ListWebhookEndpointsData, ListWebhookEndpointsResponses, ModifyEmailData, ModifyEmailResponses, ModifyMessageData, ModifyMessageResponses, PerformClassicCompaniesSearchData, PerformClassicCompaniesSearchResponses, PerformClassicJobsSearchData, PerformClassicJobsSearchResponses, PerformClassicPeopleSearchData, PerformClassicPeopleSearchResponses, PerformClassicPostsSearchData, PerformClassicPostsSearchResponses, PerformClassicSearchFromUrlData, PerformClassicSearchFromUrlResponses, PerformCommunitiesSearchData, PerformCommunitiesSearchResponses, PerformEventsSearchData, PerformEventsSearchResponses, PerformFacebookPagesSearchData, PerformFacebookPagesSearchResponses, PerformFacebookPeopleSearchData, PerformFacebookPeopleSearchResponses, PerformFacebookPostsSearchData, PerformFacebookPostsSearchResponses, PerformGroupsSearchData, PerformGroupsSearchResponses, PerformRecruiterPeopleSearchData, PerformRecruiterPeopleSearchFromTalentPoolData, PerformRecruiterPeopleSearchFromTalentPoolResponses, PerformRecruiterPeopleSearchResponses, PerformRecruiterSearchFromUrlData, PerformRecruiterSearchFromUrlResponses, PerformSalesCompaniesSearchData, PerformSalesCompaniesSearchResponses, PerformSalesPeopleSearchData, PerformSalesPeopleSearchResponses, PerformSalesSearchFromUrlData, PerformSalesSearchFromUrlResponses, PinMessageData, PinMessageResponses, PinPostCommentData, PinPostCommentResponses, ProxyRequestData, ProxyRequestResponses, PublishClassicJobPostingData, PublishClassicJobPostingResponses, PublishRecruiterJobPostingData, PublishRecruiterJobPostingResponses, ReadEmailData, ReadEmailResponses, ReadMessageData, ReadMessageResponses, RemoveAccountData, RemoveAccountResponses, RemoveCommunityChatData, RemoveCommunityChatResponses, RemoveCommunityMemberData, RemoveCommunityMemberResponses, RemoveMessageReactionData, RemoveMessageReactionResponses, RemoveParticipantData, RemoveParticipantResponses, RemovePostCommentReactionData, RemovePostCommentReactionResponses, RemovePostReactionData, RemovePostReactionResponses, ReplayWebhookEventData, ReplayWebhookEventResponses, ReplyToCommentData, ReplyToCommentResponses, RequestCheckpointData, RequestCheckpointResponses, ResendCheckpointData, ResendCheckpointResponses, ResetChatInviteLinkData, ResetChatInviteLinkResponses, ResetCommunityInviteLinkData, ResetCommunityInviteLinkResponses, ResolvePostDraftData, ResolvePostDraftResponses, RestoreCalendarEventData, RestoreCalendarEventResponses, SaveRecruiterCandidateToPipelineData, SaveRecruiterCandidateToPipelineResponses, SaveSalesAccountToListData, SaveSalesAccountToListResponses, SaveSalesLeadToListData, SaveSalesLeadToListResponses, SearchInstagramHashtagsData, SearchInstagramHashtagsResponses, SearchInstagramUsersData, SearchInstagramUsersResponses, SearchLocationsData, SearchLocationsResponses, SelectContractData, SelectContractResponses, SendCompanyFollowInvitationData, SendCompanyFollowInvitationResponses, SendDraftData, SendDraftResponses, SendEmailData, SendEmailResponses, SendMessageData, SendMessageResponses, SendWhatsappChannelMessageData, SendWhatsappChannelMessageResponses, SetCalendarEventRsvpData, SetCalendarEventRsvpResponses, SetComposingStatusData, SetComposingStatusResponses, SetEventRsvpData, SetEventRsvpResponses, SetPresenceData, SetPresenceResponses, SignOutOtherRecruiterSessionsData, SignOutOtherRecruiterSessionsResponses, SignOutRecruiterSessionData, SignOutRecruiterSessionResponses, SolveCheckpointData, SolveCheckpointResponses, StarMessageData, StarMessageResponses, StartAuthIntentData, StartAuthIntentResponses, StartChatData, StartChatFromInboxData, StartChatFromInboxResponses, StartChatResponses, SubmitClassicCompanyOtpCodeData, SubmitClassicCompanyOtpCodeResponses, SubmitRecruiterOtpCodeData, SubmitRecruiterOtpCodeResponses, SyncAccountData, SyncAccountResponses, TrashEmailData, TrashEmailResponses, UnblockUserData, UnblockUserResponses, UnfollowUserData, UnfollowUserResponses, UnpinPostCommentData, UnpinPostCommentResponses, UnreadEmailData, UnreadEmailResponses, UpdateAccountData, UpdateAccountResponses, UpdateCalendarData, UpdateCalendarEventData, UpdateCalendarEventResponses, UpdateCalendarResponses, UpdateChatData, UpdateChatResponses, UpdateCommunityData, UpdateCommunityMemberData, UpdateCommunityMemberResponses, UpdateCommunityResponses, UpdateDraftData, UpdateDraftResponses, UpdateFolderData, UpdateFolderResponses, UpdatePostCommentData, UpdatePostCommentResponses, UpdatePostData, UpdatePostResponses, UpdateScopeData, UpdateScopeResponses, UpdateUserProfileData, UpdateUserProfileResponses, UpdateWebhookEndpointData, UpdateWebhookEndpointResponses, VerifyClassicCompanyMemberIdentityData, VerifyClassicCompanyMemberIdentityResponses, VerifyRecruiterCompanyMemberIdentityData, VerifyRecruiterCompanyMemberIdentityResponses, VisitUserProfileData, VisitUserProfileResponses } from './types.gen';
 
 export type Options<TData extends TDataShape = TDataShape, ThrowOnError extends boolean = boolean> = Options2<TData, ThrowOnError> & {
     /**
@@ -344,7 +344,7 @@ class HeyApiRegistry12<T> {
     get(key?: string): T {
         const instance = this.instances.get(key ?? this.defaultKey);
         if (!instance) {
-            throw new Error(`No SDK client found. Create one with "new UnipileOutlook()" to fix this error.`);
+            throw new Error(`No SDK client found. Create one with "new UnipileWhatsApp()" to fix this error.`);
         }
         return instance;
     }
@@ -372,7 +372,7 @@ class HeyApiRegistry13<T> {
     get(key?: string): T {
         const instance = this.instances.get(key ?? this.defaultKey);
         if (!instance) {
-            throw new Error(`No SDK client found. Create one with "new UnipileDefault()" to fix this error.`);
+            throw new Error(`No SDK client found. Create one with "new UnipileOutlook()" to fix this error.`);
         }
         return instance;
     }
@@ -400,7 +400,7 @@ class HeyApiRegistry14<T> {
     get(key?: string): T {
         const instance = this.instances.get(key ?? this.defaultKey);
         if (!instance) {
-            throw new Error(`No SDK client found. Create one with "new UnipileCustomAuth()" to fix this error.`);
+            throw new Error(`No SDK client found. Create one with "new UnipileDefault()" to fix this error.`);
         }
         return instance;
     }
@@ -428,7 +428,7 @@ class HeyApiRegistry15<T> {
     get(key?: string): T {
         const instance = this.instances.get(key ?? this.defaultKey);
         if (!instance) {
-            throw new Error(`No SDK client found. Create one with "new UnipileHostedAuth()" to fix this error.`);
+            throw new Error(`No SDK client found. Create one with "new UnipileCustomAuth()" to fix this error.`);
         }
         return instance;
     }
@@ -456,7 +456,7 @@ class HeyApiRegistry16<T> {
     get(key?: string): T {
         const instance = this.instances.get(key ?? this.defaultKey);
         if (!instance) {
-            throw new Error(`No SDK client found. Create one with "new UnipileAccounts()" to fix this error.`);
+            throw new Error(`No SDK client found. Create one with "new UnipileHostedAuth()" to fix this error.`);
         }
         return instance;
     }
@@ -484,7 +484,7 @@ class HeyApiRegistry17<T> {
     get(key?: string): T {
         const instance = this.instances.get(key ?? this.defaultKey);
         if (!instance) {
-            throw new Error(`No SDK client found. Create one with "new UnipileApiKeys()" to fix this error.`);
+            throw new Error(`No SDK client found. Create one with "new UnipileAccounts()" to fix this error.`);
         }
         return instance;
     }
@@ -512,7 +512,7 @@ class HeyApiRegistry18<T> {
     get(key?: string): T {
         const instance = this.instances.get(key ?? this.defaultKey);
         if (!instance) {
-            throw new Error(`No SDK client found. Create one with "new UnipileScopes()" to fix this error.`);
+            throw new Error(`No SDK client found. Create one with "new UnipileApiKeys()" to fix this error.`);
         }
         return instance;
     }
@@ -533,6 +533,34 @@ class HeyApiClient19 {
 }
 
 class HeyApiRegistry19<T> {
+    private readonly defaultKey = 'default';
+    
+    private readonly instances: Map<string, T> = new Map();
+    
+    get(key?: string): T {
+        const instance = this.instances.get(key ?? this.defaultKey);
+        if (!instance) {
+            throw new Error(`No SDK client found. Create one with "new UnipileScopes()" to fix this error.`);
+        }
+        return instance;
+    }
+    
+    set(value: T, key?: string): void {
+        this.instances.set(key ?? this.defaultKey, value);
+    }
+}
+
+class HeyApiClient20 {
+    protected client: Client;
+    
+    constructor(args?: {
+        client?: Client;
+    }) {
+        this.client = args?.client ?? client;
+    }
+}
+
+class HeyApiRegistry20<T> {
     private readonly defaultKey = 'default';
     
     private readonly instances: Map<string, T> = new Map();
@@ -644,7 +672,7 @@ export class UnipileMessaging extends HeyApiClient {
      * Returns a list of account's chats from a specific inbox.
      * The chats are returned sorted by their last message date, with the most recent appearing first.
      * Filters are applied with an AND logic if supported by the provider.
-     * For LinkedIn Classic, Company and Sales Navigator inboxes, before and after use last activity time and are preserved in continuation cursors. Send only cursor and optionally limit on subsequent pages. Legacy native cursors remain accepted but cannot restore omitted date filters; restart the filtered listing to obtain a continuation that preserves them. LinkedIn Recruiter supports after using last activity time with offset pagination; repeat the same after on each page. Recruiter does not support before.
+     * For LinkedIn inboxes, before and after use last activity time and are preserved in continuation cursors. Send only cursor and optionally limit on subsequent pages. Legacy native cursors remain accepted but cannot restore omitted date filters; restart the filtered listing to obtain a continuation that preserves them. LinkedIn Recruiter also accepts an initial offset and supports after, but does not support before.
      * For Telegram, use cursor-based pagination; offset-based pagination is not supported. The before and after filters use the last message date.
      * A filtered page may be short or empty and still contain a next_cursor. Continue with that cursor until no next_cursor is returned.
      *
@@ -783,7 +811,7 @@ export class UnipileMessaging extends HeyApiClient {
      * List all Chat Messages
      *
      * Returns a list of messages in a chat. The messages are returned sorted by their timestamp, with the most recent appearing first.
-     * LinkedIn Classic and Company continuation cursors preserve before and after. Send only cursor and optionally limit on subsequent pages. Legacy native cursors remain accepted but cannot restore omitted date filters; restart the filtered listing to obtain a continuation that preserves them. LinkedIn does not support filtering messages by user_id. Recruiter uses offset pagination and does not support before.
+     * LinkedIn continuation cursors preserve before and after. Send only cursor and optionally limit on subsequent pages. Legacy native cursors remain accepted but cannot restore omitted date filters; restart the filtered listing to obtain a continuation that preserves them. LinkedIn does not support filtering messages by user_id. Recruiter and Sales Navigator also accept an initial offset. Recruiter does not support before.
      */
     public getMessagesList<ThrowOnError extends boolean = false>(options: Options<GetMessagesListData, ThrowOnError>) {
         return (options.client ?? this.client).get<GetMessagesListResponses, unknown, ThrowOnError>({
@@ -4085,8 +4113,89 @@ export class UnipileInstagram extends HeyApiClient {
     }
 }
 
+export class UnipileWhatsApp extends HeyApiClient {
+    public static readonly __registry = new HeyApiRegistry12<UnipileWhatsApp>();
+    
+    constructor(args?: {
+        client?: Client;
+        key?: string;
+    }) {
+        super(args);
+        UnipileWhatsApp.__registry.set(this, args?.key);
+    }
+    
+    /**
+     * List WhatsApp Channels
+     *
+     * Lists channels the account follows or administers, separately from its chats. Channels appear after synchronization.
+     */
+    public getWhatsappChannelsList<ThrowOnError extends boolean = false>(options: Options<GetWhatsappChannelsListData, ThrowOnError>) {
+        return (options.client ?? this.client).get<GetWhatsappChannelsListResponses, unknown, ThrowOnError>({
+            security: [{ name: 'X-API-KEY', type: 'apiKey' }],
+            url: '/v2/{account_id}/whatsapp/channels',
+            ...options
+        });
+    }
+    
+    /**
+     * Get a WhatsApp Channel
+     *
+     * Returns a channel known to the account and whether the account can publish messages.
+     */
+    public getWhatsappChannel<ThrowOnError extends boolean = false>(options: Options<GetWhatsappChannelData, ThrowOnError>) {
+        return (options.client ?? this.client).get<GetWhatsappChannelResponses, unknown, ThrowOnError>({
+            security: [{ name: 'X-API-KEY', type: 'apiKey' }],
+            url: '/v2/{account_id}/whatsapp/channels/{channel_id}',
+            ...options
+        });
+    }
+    
+    /**
+     * List WhatsApp Channel Messages
+     *
+     * Returns messages newest first. Each message uses the channel ID as chat_id. WhatsApp history retrieval is limited to five pages of 100 messages per date range. Stored messages are returned when retrieval is limited or unavailable.
+     */
+    public getWhatsappChannelMessagesList<ThrowOnError extends boolean = false>(options: Options<GetWhatsappChannelMessagesListData, ThrowOnError>) {
+        return (options.client ?? this.client).get<GetWhatsappChannelMessagesListResponses, unknown, ThrowOnError>({
+            security: [{ name: 'X-API-KEY', type: 'apiKey' }],
+            url: '/v2/{account_id}/whatsapp/channels/{channel_id}/messages',
+            ...options
+        });
+    }
+    
+    /**
+     * Get a WhatsApp Channel Message
+     *
+     * Returns a stored message from this channel. Its chat_id is the channel ID.
+     */
+    public getWhatsappChannelMessage<ThrowOnError extends boolean = false>(options: Options<GetWhatsappChannelMessageData, ThrowOnError>) {
+        return (options.client ?? this.client).get<GetWhatsappChannelMessageResponses, unknown, ThrowOnError>({
+            security: [{ name: 'X-API-KEY', type: 'apiKey' }],
+            url: '/v2/{account_id}/whatsapp/channels/{channel_id}/messages/{message_id}',
+            ...options
+        });
+    }
+    
+    /**
+     * Send a WhatsApp Channel Message
+     *
+     * Publishes a message as the channel owner or administrator. Requires can_publish. Supports JSON and multipart uploads.
+     */
+    public sendWhatsappChannelMessage<ThrowOnError extends boolean = false>(options: Options<SendWhatsappChannelMessageData, ThrowOnError>) {
+        return (options.client ?? this.client).post<SendWhatsappChannelMessageResponses, unknown, ThrowOnError>({
+            security: [{ name: 'X-API-KEY', type: 'apiKey' }],
+            url: '/v2/{account_id}/whatsapp/channels/{channel_id}/messages/send',
+            ...options,
+            headers: {
+                'Content-Type': 'application/json',
+                ...options.headers
+            }
+        });
+    }
+}
+
 export class UnipileOutlook extends HeyApiClient {
-    public static readonly __registry = new HeyApiRegistry12<UnipileOutlook>();
+    public static readonly __registry = new HeyApiRegistry13<UnipileOutlook>();
     
     constructor(args?: {
         client?: Client;
@@ -4154,7 +4263,7 @@ export class UnipileOutlook extends HeyApiClient {
 }
 
 export class UnipileDefault extends HeyApiClient {
-    public static readonly __registry = new HeyApiRegistry13<UnipileDefault>();
+    public static readonly __registry = new HeyApiRegistry14<UnipileDefault>();
     
     constructor(args?: {
         client?: Client;
@@ -4174,7 +4283,7 @@ export class UnipileDefault extends HeyApiClient {
 }
 
 export class UnipileCustomAuth extends HeyApiClient {
-    public static readonly __registry = new HeyApiRegistry14<UnipileCustomAuth>();
+    public static readonly __registry = new HeyApiRegistry15<UnipileCustomAuth>();
     
     constructor(args?: {
         client?: Client;
@@ -4254,7 +4363,7 @@ export class UnipileCustomAuth extends HeyApiClient {
 }
 
 export class UnipileHostedAuth extends HeyApiClient {
-    public static readonly __registry = new HeyApiRegistry15<UnipileHostedAuth>();
+    public static readonly __registry = new HeyApiRegistry16<UnipileHostedAuth>();
     
     constructor(args?: {
         client?: Client;
@@ -4283,7 +4392,7 @@ export class UnipileHostedAuth extends HeyApiClient {
 }
 
 export class UnipileAccounts extends HeyApiClient {
-    public static readonly __registry = new HeyApiRegistry16<UnipileAccounts>();
+    public static readonly __registry = new HeyApiRegistry17<UnipileAccounts>();
     
     constructor(args?: {
         client?: Client;
@@ -4352,7 +4461,7 @@ export class UnipileAccounts extends HeyApiClient {
     /**
      * Synchronize an Account
      *
-     * Request a full history synchronization for an Account, including after an earlier synchronization completed. Currently supported for WhatsApp accounts. The response confirms that the request was sent; completion is asynchronous and the history returned depends on the provider. An active synchronization prevents another request until it completes or an error is detected.
+     * Request a full history synchronization for an Account, including after an earlier synchronization completed. Currently supported for WhatsApp and Google Messages accounts. The response confirms that the request was sent; completion is asynchronous and the history returned depends on the provider. An active synchronization prevents another request until it completes or an error is detected.
      */
     public syncAccount<ThrowOnError extends boolean = false>(options: Options<SyncAccountData, ThrowOnError>) {
         return (options.client ?? this.client).post<SyncAccountResponses, unknown, ThrowOnError>({
@@ -4364,7 +4473,7 @@ export class UnipileAccounts extends HeyApiClient {
 }
 
 export class UnipileApiKeys extends HeyApiClient {
-    public static readonly __registry = new HeyApiRegistry17<UnipileApiKeys>();
+    public static readonly __registry = new HeyApiRegistry18<UnipileApiKeys>();
     
     constructor(args?: {
         client?: Client;
@@ -4390,7 +4499,7 @@ export class UnipileApiKeys extends HeyApiClient {
     /**
      * Create an API Key
      *
-     * Creates an API key that can access every account or only accounts assigned to one scope. Service API keys cannot be created through this endpoint.
+     * Creates an API key that can access every account or only accounts assigned to one scope. A scoped key can also manage shared webhook destinations in that Scope and read their signing secrets. Deleting a key does not delete these destinations. Service API keys cannot be created through this endpoint.
      */
     public createApiKey<ThrowOnError extends boolean = false>(options?: Options<CreateApiKeyData, ThrowOnError>) {
         return (options?.client ?? this.client).post<CreateApiKeyResponses, unknown, ThrowOnError>({
@@ -4419,7 +4528,7 @@ export class UnipileApiKeys extends HeyApiClient {
 }
 
 export class UnipileScopes extends HeyApiClient {
-    public static readonly __registry = new HeyApiRegistry18<UnipileScopes>();
+    public static readonly __registry = new HeyApiRegistry19<UnipileScopes>();
     
     constructor(args?: {
         client?: Client;
@@ -4462,7 +4571,7 @@ export class UnipileScopes extends HeyApiClient {
     /**
      * Delete a Scope
      *
-     * Deletes a Scope from the authenticated Application. Accounts and API Keys, including expired keys, must be removed first, except for internal keys belonging to its assigned MCP users. A Scope with assigned MCP users returns a conflict unless revoke_mcp_access=true is supplied. When confirmed, all assigned MCP accesses, their OAuth authorizations and their internal API keys are deleted together with the Scope. The users’ Unipile accounts are preserved.
+     * Deletes a Scope and its linked webhook destinations from the authenticated Application. Accounts and API Keys, including expired keys, must be removed first, except for internal keys belonging to its assigned MCP users. A Scope with assigned MCP users returns a conflict unless revoke_mcp_access=true is supplied. When confirmed, all assigned MCP accesses, their OAuth authorizations and their internal API keys are deleted together with the Scope. The users’ Unipile accounts are preserved.
      */
     public deleteScope<ThrowOnError extends boolean = false>(options: Options<DeleteScopeData, ThrowOnError>) {
         return (options.client ?? this.client).delete<DeleteScopeResponses, unknown, ThrowOnError>({
@@ -4504,7 +4613,7 @@ export class UnipileScopes extends HeyApiClient {
 }
 
 export class UnipileWebhooks extends HeyApiClient {
-    public static readonly __registry = new HeyApiRegistry19<UnipileWebhooks>();
+    public static readonly __registry = new HeyApiRegistry20<UnipileWebhooks>();
     
     constructor(args?: {
         client?: Client;
@@ -4530,7 +4639,7 @@ export class UnipileWebhooks extends HeyApiClient {
     /**
      * List all Webhook Endpoints
      *
-     * Returns a list of all Webhook Endpoints associated with the current Application.
+     * Lists destinations available to this key. Scoped keys see only shared destinations in their own Scope, including signing secrets.
      */
     public listWebhookEndpoints<ThrowOnError extends boolean = false>(options?: Options<ListWebhookEndpointsData, ThrowOnError>) {
         return (options?.client ?? this.client).get<ListWebhookEndpointsResponses, unknown, ThrowOnError>({
@@ -4543,7 +4652,7 @@ export class UnipileWebhooks extends HeyApiClient {
     /**
      * Create a Webhook Endpoint
      *
-     * Creates a new webhook endpoint.
+     * A scoped key creates a shared destination in its own Scope. Service keys may choose a Scope or create an application destination. Scope destinations survive key rotation and are removed with the Scope.
      */
     public createWebhookEndpoint<ThrowOnError extends boolean = false>(options: Options<CreateWebhookEndpointData, ThrowOnError>) {
         return (options.client ?? this.client).post<CreateWebhookEndpointResponses, unknown, ThrowOnError>({
@@ -4560,7 +4669,7 @@ export class UnipileWebhooks extends HeyApiClient {
     /**
      * Delete a Webhook Endpoint
      *
-     * Deletes a webhook endpoint by ID.
+     * Deletes a destination. Scoped keys can delete only shared destinations in their own Scope.
      */
     public deleteWebhookEndpoint<ThrowOnError extends boolean = false>(options: Options<DeleteWebhookEndpointData, ThrowOnError>) {
         return (options.client ?? this.client).delete<DeleteWebhookEndpointResponses, unknown, ThrowOnError>({
@@ -4573,7 +4682,7 @@ export class UnipileWebhooks extends HeyApiClient {
     /**
      * Get a Webhook Endpoint
      *
-     * Retrieves a webhook endpoint by ID.
+     * Retrieves the destination and signing secret. Scoped keys can read only shared destinations in their own Scope.
      */
     public getWebhookEndpoint<ThrowOnError extends boolean = false>(options: Options<GetWebhookEndpointData, ThrowOnError>) {
         return (options.client ?? this.client).get<GetWebhookEndpointResponses, unknown, ThrowOnError>({
@@ -4586,7 +4695,7 @@ export class UnipileWebhooks extends HeyApiClient {
     /**
      * Update a Webhook Endpoint
      *
-     * Updates a webhook endpoint by ID.
+     * Updates a destination without changing its Scope. Scoped keys can update only shared destinations in their own Scope.
      */
     public updateWebhookEndpoint<ThrowOnError extends boolean = false>(options: Options<UpdateWebhookEndpointData, ThrowOnError>) {
         return (options.client ?? this.client).patch<UpdateWebhookEndpointResponses, unknown, ThrowOnError>({
@@ -4603,7 +4712,7 @@ export class UnipileWebhooks extends HeyApiClient {
     /**
      * Replay a Webhook Event
      *
-     * Queues a new delivery of a stored event to all currently enabled endpoints listening to this event and matching its account, even after successful delivery. Uses the original event ID and payload, with the current endpoint URL and secret. An optional endpoint_id targets one original endpoint. Deliveries use the normal automatic retries and appear in webhook conversations. Returns 202 when queued; delivery happens asynchronously.
+     * Queues a new delivery of a stored event to currently enabled application endpoints listening to this event and matching its account, even after successful delivery. Uses the original event ID and payload, with the current endpoint URL and secret. Use endpoint_id to target one original endpoint, including a Scope destination subject to current access checks. Deliveries use the normal automatic retries and appear in webhook conversations. Returns 202 when queued; delivery happens asynchronously.
      */
     public replayWebhookEvent<ThrowOnError extends boolean = false>(options: Options<ReplayWebhookEventData, ThrowOnError>) {
         return (options.client ?? this.client).post<ReplayWebhookEventResponses, unknown, ThrowOnError>({
