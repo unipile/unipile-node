@@ -195,6 +195,19 @@ export type GetChatsListResponses = {
                  * Is the message sent by the current user.
                  */
                 is_sender?: boolean;
+                /**
+                 * Type of each attachment of the message (a voice note is an `audio` attachment with `voice_note: true`). Absent when the provider does not expose them in the preview.
+                 */
+                attachments?: Array<{
+                    /**
+                     * The type of the attachment.
+                     */
+                    type: 'audio' | 'img' | 'video' | 'file' | 'shared_content' | 'contact_card';
+                    /**
+                     * The audio attachment is a voice note.
+                     */
+                    voice_note?: boolean;
+                }>;
             } | {
                 object: 'Message';
                 /**
@@ -205,6 +218,48 @@ export type GetChatsListResponses = {
                  * The text content of the message.
                  */
                 text?: string;
+                /**
+                 * Location shared in the message.
+                 */
+                location?: {
+                    /**
+                     * Latitude of the shared position, in degrees.
+                     */
+                    latitude: number;
+                    /**
+                     * Longitude of the shared position, in degrees.
+                     */
+                    longitude: number;
+                    /**
+                     * Name of the shared place, when available.
+                     */
+                    name?: string;
+                    /**
+                     * Address of the shared place, when available.
+                     */
+                    address?: string;
+                    /**
+                     * Whether the position was shared as a live location.
+                     */
+                    is_live: boolean;
+                };
+                /**
+                 * Poll created by the message. Votes are not included.
+                 */
+                poll?: {
+                    /**
+                     * Question asked by the poll.
+                     */
+                    question: string;
+                    /**
+                     * Options offered by the poll, in order.
+                     */
+                    options: Array<string>;
+                    /**
+                     * Maximum number of options a participant can select. 0 means there is no limit.
+                     */
+                    selectable_count: number;
+                };
                 /**
                  * The ID of the user who sent the message.
                  */
@@ -598,12 +653,13 @@ export type GetChatsListResponses = {
                  * - `linkedin` is LinkedIn.
                  * - `instagram` is Instagram.
                  * - `facebook` is Facebook.
+                 * - `google_messages` is Google Messages.
                  * - `google` is Google.
                  * - `outlook` is Outlook.
                  * - `telegram` is Telegram.
                  * - `imap` is IMAP.
                  */
-                provider: 'mock' | 'whatsapp' | 'linkedin' | 'google' | 'outlook' | 'imap' | 'telegram' | 'instagram' | 'facebook';
+                provider: 'mock' | 'whatsapp' | 'linkedin' | 'google_messages' | 'google' | 'outlook' | 'imap' | 'telegram' | 'instagram' | 'facebook';
                 /**
                  * List of message attachments.
                  */
@@ -1763,12 +1819,13 @@ export type GetChatsListResponses = {
              * - `linkedin` is LinkedIn.
              * - `instagram` is Instagram.
              * - `facebook` is Facebook.
+             * - `google_messages` is Google Messages.
              * - `google` is Google.
              * - `outlook` is Outlook.
              * - `telegram` is Telegram.
              * - `imap` is IMAP.
              */
-            provider: 'mock' | 'whatsapp' | 'linkedin' | 'google' | 'outlook' | 'imap' | 'telegram' | 'instagram' | 'facebook';
+            provider: 'mock' | 'whatsapp' | 'linkedin' | 'google_messages' | 'google' | 'outlook' | 'imap' | 'telegram' | 'instagram' | 'facebook';
             specifics?: unknown;
             /**
              * The other participant if 1to1 chat.
@@ -2387,6 +2444,19 @@ export type GetInboxChatsListResponses = {
                  * Is the message sent by the current user.
                  */
                 is_sender?: boolean;
+                /**
+                 * Type of each attachment of the message (a voice note is an `audio` attachment with `voice_note: true`). Absent when the provider does not expose them in the preview.
+                 */
+                attachments?: Array<{
+                    /**
+                     * The type of the attachment.
+                     */
+                    type: 'audio' | 'img' | 'video' | 'file' | 'shared_content' | 'contact_card';
+                    /**
+                     * The audio attachment is a voice note.
+                     */
+                    voice_note?: boolean;
+                }>;
             } | {
                 object: 'Message';
                 /**
@@ -2397,6 +2467,48 @@ export type GetInboxChatsListResponses = {
                  * The text content of the message.
                  */
                 text?: string;
+                /**
+                 * Location shared in the message.
+                 */
+                location?: {
+                    /**
+                     * Latitude of the shared position, in degrees.
+                     */
+                    latitude: number;
+                    /**
+                     * Longitude of the shared position, in degrees.
+                     */
+                    longitude: number;
+                    /**
+                     * Name of the shared place, when available.
+                     */
+                    name?: string;
+                    /**
+                     * Address of the shared place, when available.
+                     */
+                    address?: string;
+                    /**
+                     * Whether the position was shared as a live location.
+                     */
+                    is_live: boolean;
+                };
+                /**
+                 * Poll created by the message. Votes are not included.
+                 */
+                poll?: {
+                    /**
+                     * Question asked by the poll.
+                     */
+                    question: string;
+                    /**
+                     * Options offered by the poll, in order.
+                     */
+                    options: Array<string>;
+                    /**
+                     * Maximum number of options a participant can select. 0 means there is no limit.
+                     */
+                    selectable_count: number;
+                };
                 /**
                  * The ID of the user who sent the message.
                  */
@@ -2790,12 +2902,13 @@ export type GetInboxChatsListResponses = {
                  * - `linkedin` is LinkedIn.
                  * - `instagram` is Instagram.
                  * - `facebook` is Facebook.
+                 * - `google_messages` is Google Messages.
                  * - `google` is Google.
                  * - `outlook` is Outlook.
                  * - `telegram` is Telegram.
                  * - `imap` is IMAP.
                  */
-                provider: 'mock' | 'whatsapp' | 'linkedin' | 'google' | 'outlook' | 'imap' | 'telegram' | 'instagram' | 'facebook';
+                provider: 'mock' | 'whatsapp' | 'linkedin' | 'google_messages' | 'google' | 'outlook' | 'imap' | 'telegram' | 'instagram' | 'facebook';
                 /**
                  * List of message attachments.
                  */
@@ -3955,12 +4068,13 @@ export type GetInboxChatsListResponses = {
              * - `linkedin` is LinkedIn.
              * - `instagram` is Instagram.
              * - `facebook` is Facebook.
+             * - `google_messages` is Google Messages.
              * - `google` is Google.
              * - `outlook` is Outlook.
              * - `telegram` is Telegram.
              * - `imap` is IMAP.
              */
-            provider: 'mock' | 'whatsapp' | 'linkedin' | 'google' | 'outlook' | 'imap' | 'telegram' | 'instagram' | 'facebook';
+            provider: 'mock' | 'whatsapp' | 'linkedin' | 'google_messages' | 'google' | 'outlook' | 'imap' | 'telegram' | 'instagram' | 'facebook';
             specifics?: unknown;
             /**
              * The other participant if 1to1 chat.
@@ -4404,6 +4518,19 @@ export type GetChatResponses = {
              * Is the message sent by the current user.
              */
             is_sender?: boolean;
+            /**
+             * Type of each attachment of the message (a voice note is an `audio` attachment with `voice_note: true`). Absent when the provider does not expose them in the preview.
+             */
+            attachments?: Array<{
+                /**
+                 * The type of the attachment.
+                 */
+                type: 'audio' | 'img' | 'video' | 'file' | 'shared_content' | 'contact_card';
+                /**
+                 * The audio attachment is a voice note.
+                 */
+                voice_note?: boolean;
+            }>;
         } | {
             object: 'Message';
             /**
@@ -4414,6 +4541,48 @@ export type GetChatResponses = {
              * The text content of the message.
              */
             text?: string;
+            /**
+             * Location shared in the message.
+             */
+            location?: {
+                /**
+                 * Latitude of the shared position, in degrees.
+                 */
+                latitude: number;
+                /**
+                 * Longitude of the shared position, in degrees.
+                 */
+                longitude: number;
+                /**
+                 * Name of the shared place, when available.
+                 */
+                name?: string;
+                /**
+                 * Address of the shared place, when available.
+                 */
+                address?: string;
+                /**
+                 * Whether the position was shared as a live location.
+                 */
+                is_live: boolean;
+            };
+            /**
+             * Poll created by the message. Votes are not included.
+             */
+            poll?: {
+                /**
+                 * Question asked by the poll.
+                 */
+                question: string;
+                /**
+                 * Options offered by the poll, in order.
+                 */
+                options: Array<string>;
+                /**
+                 * Maximum number of options a participant can select. 0 means there is no limit.
+                 */
+                selectable_count: number;
+            };
             /**
              * The ID of the user who sent the message.
              */
@@ -4807,12 +4976,13 @@ export type GetChatResponses = {
              * - `linkedin` is LinkedIn.
              * - `instagram` is Instagram.
              * - `facebook` is Facebook.
+             * - `google_messages` is Google Messages.
              * - `google` is Google.
              * - `outlook` is Outlook.
              * - `telegram` is Telegram.
              * - `imap` is IMAP.
              */
-            provider: 'mock' | 'whatsapp' | 'linkedin' | 'google' | 'outlook' | 'imap' | 'telegram' | 'instagram' | 'facebook';
+            provider: 'mock' | 'whatsapp' | 'linkedin' | 'google_messages' | 'google' | 'outlook' | 'imap' | 'telegram' | 'instagram' | 'facebook';
             /**
              * List of message attachments.
              */
@@ -5972,12 +6142,13 @@ export type GetChatResponses = {
          * - `linkedin` is LinkedIn.
          * - `instagram` is Instagram.
          * - `facebook` is Facebook.
+         * - `google_messages` is Google Messages.
          * - `google` is Google.
          * - `outlook` is Outlook.
          * - `telegram` is Telegram.
          * - `imap` is IMAP.
          */
-        provider: 'mock' | 'whatsapp' | 'linkedin' | 'google' | 'outlook' | 'imap' | 'telegram' | 'instagram' | 'facebook';
+        provider: 'mock' | 'whatsapp' | 'linkedin' | 'google_messages' | 'google' | 'outlook' | 'imap' | 'telegram' | 'instagram' | 'facebook';
         specifics?: unknown;
         /**
          * The other participant if 1to1 chat.
@@ -6518,6 +6689,19 @@ export type UpdateChatResponses = {
              * Is the message sent by the current user.
              */
             is_sender?: boolean;
+            /**
+             * Type of each attachment of the message (a voice note is an `audio` attachment with `voice_note: true`). Absent when the provider does not expose them in the preview.
+             */
+            attachments?: Array<{
+                /**
+                 * The type of the attachment.
+                 */
+                type: 'audio' | 'img' | 'video' | 'file' | 'shared_content' | 'contact_card';
+                /**
+                 * The audio attachment is a voice note.
+                 */
+                voice_note?: boolean;
+            }>;
         } | {
             object: 'Message';
             /**
@@ -6528,6 +6712,48 @@ export type UpdateChatResponses = {
              * The text content of the message.
              */
             text?: string;
+            /**
+             * Location shared in the message.
+             */
+            location?: {
+                /**
+                 * Latitude of the shared position, in degrees.
+                 */
+                latitude: number;
+                /**
+                 * Longitude of the shared position, in degrees.
+                 */
+                longitude: number;
+                /**
+                 * Name of the shared place, when available.
+                 */
+                name?: string;
+                /**
+                 * Address of the shared place, when available.
+                 */
+                address?: string;
+                /**
+                 * Whether the position was shared as a live location.
+                 */
+                is_live: boolean;
+            };
+            /**
+             * Poll created by the message. Votes are not included.
+             */
+            poll?: {
+                /**
+                 * Question asked by the poll.
+                 */
+                question: string;
+                /**
+                 * Options offered by the poll, in order.
+                 */
+                options: Array<string>;
+                /**
+                 * Maximum number of options a participant can select. 0 means there is no limit.
+                 */
+                selectable_count: number;
+            };
             /**
              * The ID of the user who sent the message.
              */
@@ -6921,12 +7147,13 @@ export type UpdateChatResponses = {
              * - `linkedin` is LinkedIn.
              * - `instagram` is Instagram.
              * - `facebook` is Facebook.
+             * - `google_messages` is Google Messages.
              * - `google` is Google.
              * - `outlook` is Outlook.
              * - `telegram` is Telegram.
              * - `imap` is IMAP.
              */
-            provider: 'mock' | 'whatsapp' | 'linkedin' | 'google' | 'outlook' | 'imap' | 'telegram' | 'instagram' | 'facebook';
+            provider: 'mock' | 'whatsapp' | 'linkedin' | 'google_messages' | 'google' | 'outlook' | 'imap' | 'telegram' | 'instagram' | 'facebook';
             /**
              * List of message attachments.
              */
@@ -8139,12 +8366,13 @@ export type UpdateChatResponses = {
          * - `linkedin` is LinkedIn.
          * - `instagram` is Instagram.
          * - `facebook` is Facebook.
+         * - `google_messages` is Google Messages.
          * - `google` is Google.
          * - `outlook` is Outlook.
          * - `telegram` is Telegram.
          * - `imap` is IMAP.
          */
-        provider: 'mock' | 'whatsapp' | 'linkedin' | 'google' | 'outlook' | 'imap' | 'telegram' | 'instagram' | 'facebook';
+        provider: 'mock' | 'whatsapp' | 'linkedin' | 'google_messages' | 'google' | 'outlook' | 'imap' | 'telegram' | 'instagram' | 'facebook';
         specifics?: unknown;
     };
 };
@@ -8987,6 +9215,19 @@ export type AcceptChatRequestResponses = {
              * Is the message sent by the current user.
              */
             is_sender?: boolean;
+            /**
+             * Type of each attachment of the message (a voice note is an `audio` attachment with `voice_note: true`). Absent when the provider does not expose them in the preview.
+             */
+            attachments?: Array<{
+                /**
+                 * The type of the attachment.
+                 */
+                type: 'audio' | 'img' | 'video' | 'file' | 'shared_content' | 'contact_card';
+                /**
+                 * The audio attachment is a voice note.
+                 */
+                voice_note?: boolean;
+            }>;
         } | {
             object: 'Message';
             /**
@@ -8997,6 +9238,48 @@ export type AcceptChatRequestResponses = {
              * The text content of the message.
              */
             text?: string;
+            /**
+             * Location shared in the message.
+             */
+            location?: {
+                /**
+                 * Latitude of the shared position, in degrees.
+                 */
+                latitude: number;
+                /**
+                 * Longitude of the shared position, in degrees.
+                 */
+                longitude: number;
+                /**
+                 * Name of the shared place, when available.
+                 */
+                name?: string;
+                /**
+                 * Address of the shared place, when available.
+                 */
+                address?: string;
+                /**
+                 * Whether the position was shared as a live location.
+                 */
+                is_live: boolean;
+            };
+            /**
+             * Poll created by the message. Votes are not included.
+             */
+            poll?: {
+                /**
+                 * Question asked by the poll.
+                 */
+                question: string;
+                /**
+                 * Options offered by the poll, in order.
+                 */
+                options: Array<string>;
+                /**
+                 * Maximum number of options a participant can select. 0 means there is no limit.
+                 */
+                selectable_count: number;
+            };
             /**
              * The ID of the user who sent the message.
              */
@@ -9390,12 +9673,13 @@ export type AcceptChatRequestResponses = {
              * - `linkedin` is LinkedIn.
              * - `instagram` is Instagram.
              * - `facebook` is Facebook.
+             * - `google_messages` is Google Messages.
              * - `google` is Google.
              * - `outlook` is Outlook.
              * - `telegram` is Telegram.
              * - `imap` is IMAP.
              */
-            provider: 'mock' | 'whatsapp' | 'linkedin' | 'google' | 'outlook' | 'imap' | 'telegram' | 'instagram' | 'facebook';
+            provider: 'mock' | 'whatsapp' | 'linkedin' | 'google_messages' | 'google' | 'outlook' | 'imap' | 'telegram' | 'instagram' | 'facebook';
             /**
              * List of message attachments.
              */
@@ -10608,12 +10892,13 @@ export type AcceptChatRequestResponses = {
          * - `linkedin` is LinkedIn.
          * - `instagram` is Instagram.
          * - `facebook` is Facebook.
+         * - `google_messages` is Google Messages.
          * - `google` is Google.
          * - `outlook` is Outlook.
          * - `telegram` is Telegram.
          * - `imap` is IMAP.
          */
-        provider: 'mock' | 'whatsapp' | 'linkedin' | 'google' | 'outlook' | 'imap' | 'telegram' | 'instagram' | 'facebook';
+        provider: 'mock' | 'whatsapp' | 'linkedin' | 'google_messages' | 'google' | 'outlook' | 'imap' | 'telegram' | 'instagram' | 'facebook';
         specifics?: unknown;
     };
 };
@@ -10676,6 +10961,48 @@ export type GetMessagesListResponses = {
              * The text content of the message.
              */
             text?: string;
+            /**
+             * Location shared in the message.
+             */
+            location?: {
+                /**
+                 * Latitude of the shared position, in degrees.
+                 */
+                latitude: number;
+                /**
+                 * Longitude of the shared position, in degrees.
+                 */
+                longitude: number;
+                /**
+                 * Name of the shared place, when available.
+                 */
+                name?: string;
+                /**
+                 * Address of the shared place, when available.
+                 */
+                address?: string;
+                /**
+                 * Whether the position was shared as a live location.
+                 */
+                is_live: boolean;
+            };
+            /**
+             * Poll created by the message. Votes are not included.
+             */
+            poll?: {
+                /**
+                 * Question asked by the poll.
+                 */
+                question: string;
+                /**
+                 * Options offered by the poll, in order.
+                 */
+                options: Array<string>;
+                /**
+                 * Maximum number of options a participant can select. 0 means there is no limit.
+                 */
+                selectable_count: number;
+            };
             /**
              * The ID of the user who sent the message.
              */
@@ -11016,12 +11343,13 @@ export type GetMessagesListResponses = {
              * - `linkedin` is LinkedIn.
              * - `instagram` is Instagram.
              * - `facebook` is Facebook.
+             * - `google_messages` is Google Messages.
              * - `google` is Google.
              * - `outlook` is Outlook.
              * - `telegram` is Telegram.
              * - `imap` is IMAP.
              */
-            provider: 'mock' | 'whatsapp' | 'linkedin' | 'google' | 'outlook' | 'imap' | 'telegram' | 'instagram' | 'facebook';
+            provider: 'mock' | 'whatsapp' | 'linkedin' | 'google_messages' | 'google' | 'outlook' | 'imap' | 'telegram' | 'instagram' | 'facebook';
             /**
              * List of message attachments.
              */
@@ -11402,14 +11730,29 @@ export type GetMessagesListResponses = {
                 subject: string;
             } | {
                 /**
-                 * WhatsApp interactive content available in the received provider payload. The body is exposed in text. Supports buttons, templates and native flows; missing or unsupported payloads cannot be reconstructed. Button metadata does not imply that Unipile can execute the action.
+                 * Interactive content provided by WhatsApp. The message body is in text. Receiving an action does not imply that it can be sent or executed through the API.
                  */
                 interactive?: {
-                    type: 'buttons' | 'template' | 'native_flow' | 'response';
+                    /**
+                     * Format of the interactive message. A response represents a selection.
+                     */
+                    type: 'buttons' | 'template' | 'native_flow' | 'list' | 'carousel' | 'response';
+                    /**
+                     * Heading above the message text.
+                     */
                     title?: string;
+                    /**
+                     * Footer below the message text.
+                     */
                     footer?: string;
+                    /**
+                     * Message buttons. For card buttons, read cards[].buttons. For replies, read selected_button.
+                     */
                     buttons: Array<{
-                        type: 'reply' | 'url' | 'call' | 'native_flow';
+                        /**
+                         * Action associated with the button. Unrecognized actions use native_flow.
+                         */
+                        type: 'reply' | 'url' | 'call' | 'copy' | 'select' | 'request_location' | 'native_flow';
                         /**
                          * Provider button identifier, when available.
                          */
@@ -11418,15 +11761,182 @@ export type GetMessagesListResponses = {
                          * Button label, when available.
                          */
                         text?: string;
+                        /**
+                         * Destination of a link button.
+                         */
                         url?: string;
+                        /**
+                         * Number associated with a call button.
+                         */
                         phone_number?: string;
+                        /**
+                         * Value offered by a copy button.
+                         */
+                        code?: string;
+                        /**
+                         * Sections of a single-choice menu.
+                         */
+                        sections?: Array<{
+                            /**
+                             * Section heading.
+                             */
+                            title?: string;
+                            /**
+                             * Highlighted section label in a native selection.
+                             */
+                            highlight_label?: string;
+                            /**
+                             * Choices in display order.
+                             */
+                            rows: Array<{
+                                /**
+                                 * Unique choice ID returned on selection.
+                                 */
+                                id: string;
+                                /**
+                                 * Choice label.
+                                 */
+                                title: string;
+                                /**
+                                 * Additional detail below the choice.
+                                 */
+                                description?: string;
+                                /**
+                                 * Heading above a native selection row.
+                                 */
+                                header?: string;
+                            }>;
+                        }>;
+                        /**
+                         * Index of the selected carousel card.
+                         */
+                        card_index?: number;
                         /**
                          * Native flow action name. Unknown actions are not interpreted.
                          */
                         name?: string;
                     }>;
+                    /**
+                     * Location shown in the header instead of an uploaded file.
+                     */
+                    location?: {
+                        /**
+                         * Latitude in degrees.
+                         */
+                        latitude: number;
+                        /**
+                         * Longitude in degrees.
+                         */
+                        longitude: number;
+                        /**
+                         * Place name.
+                         */
+                        name?: string;
+                        /**
+                         * Street address.
+                         */
+                        address?: string;
+                    };
+                    /**
+                     * Secondary heading.
+                     */
+                    subtitle?: string;
+                    /**
+                     * Cards below the message bubble. Card header images and videos appear in attachments in display order.
+                     */
+                    cards?: Array<{
+                        /**
+                         * Card heading.
+                         */
+                        title?: string;
+                        /**
+                         * Card body.
+                         */
+                        text?: string;
+                        /**
+                         * Card footer.
+                         */
+                        footer?: string;
+                        /**
+                         * Card buttons in display order.
+                         */
+                        buttons: Array<{
+                            /**
+                             * Action associated with the button. Unrecognized actions use native_flow.
+                             */
+                            type: 'reply' | 'url' | 'call' | 'copy' | 'select' | 'request_location' | 'native_flow';
+                            /**
+                             * Provider button identifier, when available.
+                             */
+                            id?: string;
+                            /**
+                             * Button label, when available.
+                             */
+                            text?: string;
+                            /**
+                             * Destination of a link button.
+                             */
+                            url?: string;
+                            /**
+                             * Number associated with a call button.
+                             */
+                            phone_number?: string;
+                            /**
+                             * Value offered by a copy button.
+                             */
+                            code?: string;
+                            /**
+                             * Sections of a single-choice menu.
+                             */
+                            sections?: Array<{
+                                /**
+                                 * Section heading.
+                                 */
+                                title?: string;
+                                /**
+                                 * Highlighted section label in a native selection.
+                                 */
+                                highlight_label?: string;
+                                /**
+                                 * Choices in display order.
+                                 */
+                                rows: Array<{
+                                    /**
+                                     * Unique choice ID returned on selection.
+                                     */
+                                    id: string;
+                                    /**
+                                     * Choice label.
+                                     */
+                                    title: string;
+                                    /**
+                                     * Additional detail below the choice.
+                                     */
+                                    description?: string;
+                                    /**
+                                     * Heading above a native selection row.
+                                     */
+                                    header?: string;
+                                }>;
+                            }>;
+                            /**
+                             * Index of the selected carousel card.
+                             */
+                            card_index?: number;
+                            /**
+                             * Native flow action name. Unknown actions are not interpreted.
+                             */
+                            name?: string;
+                        }>;
+                    }>;
+                    /**
+                     * The selected action on a response. For quick replies, match the ID to the button you sent. The label can differ from the message text.
+                     */
                     selected_button?: {
-                        type: 'reply' | 'url' | 'call' | 'native_flow';
+                        /**
+                         * Action associated with the button. Unrecognized actions use native_flow.
+                         */
+                        type: 'reply' | 'url' | 'call' | 'copy' | 'select' | 'request_location' | 'native_flow';
                         /**
                          * Provider button identifier, when available.
                          */
@@ -11435,14 +11945,66 @@ export type GetMessagesListResponses = {
                          * Button label, when available.
                          */
                         text?: string;
+                        /**
+                         * Destination of a link button.
+                         */
                         url?: string;
+                        /**
+                         * Number associated with a call button.
+                         */
                         phone_number?: string;
+                        /**
+                         * Value offered by a copy button.
+                         */
+                        code?: string;
+                        /**
+                         * Sections of a single-choice menu.
+                         */
+                        sections?: Array<{
+                            /**
+                             * Section heading.
+                             */
+                            title?: string;
+                            /**
+                             * Highlighted section label in a native selection.
+                             */
+                            highlight_label?: string;
+                            /**
+                             * Choices in display order.
+                             */
+                            rows: Array<{
+                                /**
+                                 * Unique choice ID returned on selection.
+                                 */
+                                id: string;
+                                /**
+                                 * Choice label.
+                                 */
+                                title: string;
+                                /**
+                                 * Additional detail below the choice.
+                                 */
+                                description?: string;
+                                /**
+                                 * Heading above a native selection row.
+                                 */
+                                header?: string;
+                            }>;
+                        }>;
+                        /**
+                         * Index of the selected carousel card.
+                         */
+                        card_index?: number;
                         /**
                          * Native flow action name. Unknown actions are not interpreted.
                          */
                         name?: string;
                     };
                 };
+                /**
+                 * True when WhatsApp displays “Open WhatsApp on your phone to view this message.” The message content is only available on the primary phone and cannot be retrieved through the API.
+                 */
+                unavailable_on_linked_devices?: boolean;
                 /**
                  * Identifier of the media album the message belongs to. Messages sent together as one album share the same value. Can be used as `quote_id` to reply to the whole album. Absent when the message is not part of an album.
                  */
@@ -12026,14 +12588,29 @@ export type GetMessagesListResponses = {
                  */
                 specifics?: {
                     /**
-                     * WhatsApp interactive content available in the received provider payload. The body is exposed in text. Supports buttons, templates and native flows; missing or unsupported payloads cannot be reconstructed. Button metadata does not imply that Unipile can execute the action.
+                     * Interactive content provided by WhatsApp. The message body is in text. Receiving an action does not imply that it can be sent or executed through the API.
                      */
                     interactive?: {
-                        type: 'buttons' | 'template' | 'native_flow' | 'response';
+                        /**
+                         * Format of the interactive message. A response represents a selection.
+                         */
+                        type: 'buttons' | 'template' | 'native_flow' | 'list' | 'carousel' | 'response';
+                        /**
+                         * Heading above the message text.
+                         */
                         title?: string;
+                        /**
+                         * Footer below the message text.
+                         */
                         footer?: string;
+                        /**
+                         * Message buttons. For card buttons, read cards[].buttons. For replies, read selected_button.
+                         */
                         buttons: Array<{
-                            type: 'reply' | 'url' | 'call' | 'native_flow';
+                            /**
+                             * Action associated with the button. Unrecognized actions use native_flow.
+                             */
+                            type: 'reply' | 'url' | 'call' | 'copy' | 'select' | 'request_location' | 'native_flow';
                             /**
                              * Provider button identifier, when available.
                              */
@@ -12042,15 +12619,182 @@ export type GetMessagesListResponses = {
                              * Button label, when available.
                              */
                             text?: string;
+                            /**
+                             * Destination of a link button.
+                             */
                             url?: string;
+                            /**
+                             * Number associated with a call button.
+                             */
                             phone_number?: string;
+                            /**
+                             * Value offered by a copy button.
+                             */
+                            code?: string;
+                            /**
+                             * Sections of a single-choice menu.
+                             */
+                            sections?: Array<{
+                                /**
+                                 * Section heading.
+                                 */
+                                title?: string;
+                                /**
+                                 * Highlighted section label in a native selection.
+                                 */
+                                highlight_label?: string;
+                                /**
+                                 * Choices in display order.
+                                 */
+                                rows: Array<{
+                                    /**
+                                     * Unique choice ID returned on selection.
+                                     */
+                                    id: string;
+                                    /**
+                                     * Choice label.
+                                     */
+                                    title: string;
+                                    /**
+                                     * Additional detail below the choice.
+                                     */
+                                    description?: string;
+                                    /**
+                                     * Heading above a native selection row.
+                                     */
+                                    header?: string;
+                                }>;
+                            }>;
+                            /**
+                             * Index of the selected carousel card.
+                             */
+                            card_index?: number;
                             /**
                              * Native flow action name. Unknown actions are not interpreted.
                              */
                             name?: string;
                         }>;
+                        /**
+                         * Location shown in the header instead of an uploaded file.
+                         */
+                        location?: {
+                            /**
+                             * Latitude in degrees.
+                             */
+                            latitude: number;
+                            /**
+                             * Longitude in degrees.
+                             */
+                            longitude: number;
+                            /**
+                             * Place name.
+                             */
+                            name?: string;
+                            /**
+                             * Street address.
+                             */
+                            address?: string;
+                        };
+                        /**
+                         * Secondary heading.
+                         */
+                        subtitle?: string;
+                        /**
+                         * Cards below the message bubble. Card header images and videos appear in attachments in display order.
+                         */
+                        cards?: Array<{
+                            /**
+                             * Card heading.
+                             */
+                            title?: string;
+                            /**
+                             * Card body.
+                             */
+                            text?: string;
+                            /**
+                             * Card footer.
+                             */
+                            footer?: string;
+                            /**
+                             * Card buttons in display order.
+                             */
+                            buttons: Array<{
+                                /**
+                                 * Action associated with the button. Unrecognized actions use native_flow.
+                                 */
+                                type: 'reply' | 'url' | 'call' | 'copy' | 'select' | 'request_location' | 'native_flow';
+                                /**
+                                 * Provider button identifier, when available.
+                                 */
+                                id?: string;
+                                /**
+                                 * Button label, when available.
+                                 */
+                                text?: string;
+                                /**
+                                 * Destination of a link button.
+                                 */
+                                url?: string;
+                                /**
+                                 * Number associated with a call button.
+                                 */
+                                phone_number?: string;
+                                /**
+                                 * Value offered by a copy button.
+                                 */
+                                code?: string;
+                                /**
+                                 * Sections of a single-choice menu.
+                                 */
+                                sections?: Array<{
+                                    /**
+                                     * Section heading.
+                                     */
+                                    title?: string;
+                                    /**
+                                     * Highlighted section label in a native selection.
+                                     */
+                                    highlight_label?: string;
+                                    /**
+                                     * Choices in display order.
+                                     */
+                                    rows: Array<{
+                                        /**
+                                         * Unique choice ID returned on selection.
+                                         */
+                                        id: string;
+                                        /**
+                                         * Choice label.
+                                         */
+                                        title: string;
+                                        /**
+                                         * Additional detail below the choice.
+                                         */
+                                        description?: string;
+                                        /**
+                                         * Heading above a native selection row.
+                                         */
+                                        header?: string;
+                                    }>;
+                                }>;
+                                /**
+                                 * Index of the selected carousel card.
+                                 */
+                                card_index?: number;
+                                /**
+                                 * Native flow action name. Unknown actions are not interpreted.
+                                 */
+                                name?: string;
+                            }>;
+                        }>;
+                        /**
+                         * The selected action on a response. For quick replies, match the ID to the button you sent. The label can differ from the message text.
+                         */
                         selected_button?: {
-                            type: 'reply' | 'url' | 'call' | 'native_flow';
+                            /**
+                             * Action associated with the button. Unrecognized actions use native_flow.
+                             */
+                            type: 'reply' | 'url' | 'call' | 'copy' | 'select' | 'request_location' | 'native_flow';
                             /**
                              * Provider button identifier, when available.
                              */
@@ -12059,14 +12803,66 @@ export type GetMessagesListResponses = {
                              * Button label, when available.
                              */
                             text?: string;
+                            /**
+                             * Destination of a link button.
+                             */
                             url?: string;
+                            /**
+                             * Number associated with a call button.
+                             */
                             phone_number?: string;
+                            /**
+                             * Value offered by a copy button.
+                             */
+                            code?: string;
+                            /**
+                             * Sections of a single-choice menu.
+                             */
+                            sections?: Array<{
+                                /**
+                                 * Section heading.
+                                 */
+                                title?: string;
+                                /**
+                                 * Highlighted section label in a native selection.
+                                 */
+                                highlight_label?: string;
+                                /**
+                                 * Choices in display order.
+                                 */
+                                rows: Array<{
+                                    /**
+                                     * Unique choice ID returned on selection.
+                                     */
+                                    id: string;
+                                    /**
+                                     * Choice label.
+                                     */
+                                    title: string;
+                                    /**
+                                     * Additional detail below the choice.
+                                     */
+                                    description?: string;
+                                    /**
+                                     * Heading above a native selection row.
+                                     */
+                                    header?: string;
+                                }>;
+                            }>;
+                            /**
+                             * Index of the selected carousel card.
+                             */
+                            card_index?: number;
                             /**
                              * Native flow action name. Unknown actions are not interpreted.
                              */
                             name?: string;
                         };
                     };
+                    /**
+                     * True when WhatsApp displays “Open WhatsApp on your phone to view this message.” The message content is only available on the primary phone and cannot be retrieved through the API.
+                     */
+                    unavailable_on_linked_devices?: boolean;
                     /**
                      * Identifier of the media album the message belongs to. Messages sent together as one album share the same value. Can be used as `quote_id` to reply to the whole album. Absent when the message is not part of an album.
                      */
@@ -12532,14 +13328,29 @@ export type GetMessagesListResponses = {
                  */
                 specifics?: {
                     /**
-                     * WhatsApp interactive content available in the received provider payload. The body is exposed in text. Supports buttons, templates and native flows; missing or unsupported payloads cannot be reconstructed. Button metadata does not imply that Unipile can execute the action.
+                     * Interactive content provided by WhatsApp. The message body is in text. Receiving an action does not imply that it can be sent or executed through the API.
                      */
                     interactive?: {
-                        type: 'buttons' | 'template' | 'native_flow' | 'response';
+                        /**
+                         * Format of the interactive message. A response represents a selection.
+                         */
+                        type: 'buttons' | 'template' | 'native_flow' | 'list' | 'carousel' | 'response';
+                        /**
+                         * Heading above the message text.
+                         */
                         title?: string;
+                        /**
+                         * Footer below the message text.
+                         */
                         footer?: string;
+                        /**
+                         * Message buttons. For card buttons, read cards[].buttons. For replies, read selected_button.
+                         */
                         buttons: Array<{
-                            type: 'reply' | 'url' | 'call' | 'native_flow';
+                            /**
+                             * Action associated with the button. Unrecognized actions use native_flow.
+                             */
+                            type: 'reply' | 'url' | 'call' | 'copy' | 'select' | 'request_location' | 'native_flow';
                             /**
                              * Provider button identifier, when available.
                              */
@@ -12548,15 +13359,182 @@ export type GetMessagesListResponses = {
                              * Button label, when available.
                              */
                             text?: string;
+                            /**
+                             * Destination of a link button.
+                             */
                             url?: string;
+                            /**
+                             * Number associated with a call button.
+                             */
                             phone_number?: string;
+                            /**
+                             * Value offered by a copy button.
+                             */
+                            code?: string;
+                            /**
+                             * Sections of a single-choice menu.
+                             */
+                            sections?: Array<{
+                                /**
+                                 * Section heading.
+                                 */
+                                title?: string;
+                                /**
+                                 * Highlighted section label in a native selection.
+                                 */
+                                highlight_label?: string;
+                                /**
+                                 * Choices in display order.
+                                 */
+                                rows: Array<{
+                                    /**
+                                     * Unique choice ID returned on selection.
+                                     */
+                                    id: string;
+                                    /**
+                                     * Choice label.
+                                     */
+                                    title: string;
+                                    /**
+                                     * Additional detail below the choice.
+                                     */
+                                    description?: string;
+                                    /**
+                                     * Heading above a native selection row.
+                                     */
+                                    header?: string;
+                                }>;
+                            }>;
+                            /**
+                             * Index of the selected carousel card.
+                             */
+                            card_index?: number;
                             /**
                              * Native flow action name. Unknown actions are not interpreted.
                              */
                             name?: string;
                         }>;
+                        /**
+                         * Location shown in the header instead of an uploaded file.
+                         */
+                        location?: {
+                            /**
+                             * Latitude in degrees.
+                             */
+                            latitude: number;
+                            /**
+                             * Longitude in degrees.
+                             */
+                            longitude: number;
+                            /**
+                             * Place name.
+                             */
+                            name?: string;
+                            /**
+                             * Street address.
+                             */
+                            address?: string;
+                        };
+                        /**
+                         * Secondary heading.
+                         */
+                        subtitle?: string;
+                        /**
+                         * Cards below the message bubble. Card header images and videos appear in attachments in display order.
+                         */
+                        cards?: Array<{
+                            /**
+                             * Card heading.
+                             */
+                            title?: string;
+                            /**
+                             * Card body.
+                             */
+                            text?: string;
+                            /**
+                             * Card footer.
+                             */
+                            footer?: string;
+                            /**
+                             * Card buttons in display order.
+                             */
+                            buttons: Array<{
+                                /**
+                                 * Action associated with the button. Unrecognized actions use native_flow.
+                                 */
+                                type: 'reply' | 'url' | 'call' | 'copy' | 'select' | 'request_location' | 'native_flow';
+                                /**
+                                 * Provider button identifier, when available.
+                                 */
+                                id?: string;
+                                /**
+                                 * Button label, when available.
+                                 */
+                                text?: string;
+                                /**
+                                 * Destination of a link button.
+                                 */
+                                url?: string;
+                                /**
+                                 * Number associated with a call button.
+                                 */
+                                phone_number?: string;
+                                /**
+                                 * Value offered by a copy button.
+                                 */
+                                code?: string;
+                                /**
+                                 * Sections of a single-choice menu.
+                                 */
+                                sections?: Array<{
+                                    /**
+                                     * Section heading.
+                                     */
+                                    title?: string;
+                                    /**
+                                     * Highlighted section label in a native selection.
+                                     */
+                                    highlight_label?: string;
+                                    /**
+                                     * Choices in display order.
+                                     */
+                                    rows: Array<{
+                                        /**
+                                         * Unique choice ID returned on selection.
+                                         */
+                                        id: string;
+                                        /**
+                                         * Choice label.
+                                         */
+                                        title: string;
+                                        /**
+                                         * Additional detail below the choice.
+                                         */
+                                        description?: string;
+                                        /**
+                                         * Heading above a native selection row.
+                                         */
+                                        header?: string;
+                                    }>;
+                                }>;
+                                /**
+                                 * Index of the selected carousel card.
+                                 */
+                                card_index?: number;
+                                /**
+                                 * Native flow action name. Unknown actions are not interpreted.
+                                 */
+                                name?: string;
+                            }>;
+                        }>;
+                        /**
+                         * The selected action on a response. For quick replies, match the ID to the button you sent. The label can differ from the message text.
+                         */
                         selected_button?: {
-                            type: 'reply' | 'url' | 'call' | 'native_flow';
+                            /**
+                             * Action associated with the button. Unrecognized actions use native_flow.
+                             */
+                            type: 'reply' | 'url' | 'call' | 'copy' | 'select' | 'request_location' | 'native_flow';
                             /**
                              * Provider button identifier, when available.
                              */
@@ -12565,14 +13543,66 @@ export type GetMessagesListResponses = {
                              * Button label, when available.
                              */
                             text?: string;
+                            /**
+                             * Destination of a link button.
+                             */
                             url?: string;
+                            /**
+                             * Number associated with a call button.
+                             */
                             phone_number?: string;
+                            /**
+                             * Value offered by a copy button.
+                             */
+                            code?: string;
+                            /**
+                             * Sections of a single-choice menu.
+                             */
+                            sections?: Array<{
+                                /**
+                                 * Section heading.
+                                 */
+                                title?: string;
+                                /**
+                                 * Highlighted section label in a native selection.
+                                 */
+                                highlight_label?: string;
+                                /**
+                                 * Choices in display order.
+                                 */
+                                rows: Array<{
+                                    /**
+                                     * Unique choice ID returned on selection.
+                                     */
+                                    id: string;
+                                    /**
+                                     * Choice label.
+                                     */
+                                    title: string;
+                                    /**
+                                     * Additional detail below the choice.
+                                     */
+                                    description?: string;
+                                    /**
+                                     * Heading above a native selection row.
+                                     */
+                                    header?: string;
+                                }>;
+                            }>;
+                            /**
+                             * Index of the selected carousel card.
+                             */
+                            card_index?: number;
                             /**
                              * Native flow action name. Unknown actions are not interpreted.
                              */
                             name?: string;
                         };
                     };
+                    /**
+                     * True when WhatsApp displays “Open WhatsApp on your phone to view this message.” The message content is only available on the primary phone and cannot be retrieved through the API.
+                     */
+                    unavailable_on_linked_devices?: boolean;
                     /**
                      * Identifier of the media album the message belongs to. Messages sent together as one album share the same value. Can be used as `quote_id` to reply to the whole album. Absent when the message is not part of an album.
                      */
@@ -12656,6 +13686,48 @@ export type GetMessageResponses = {
          * The text content of the message.
          */
         text?: string;
+        /**
+         * Location shared in the message.
+         */
+        location?: {
+            /**
+             * Latitude of the shared position, in degrees.
+             */
+            latitude: number;
+            /**
+             * Longitude of the shared position, in degrees.
+             */
+            longitude: number;
+            /**
+             * Name of the shared place, when available.
+             */
+            name?: string;
+            /**
+             * Address of the shared place, when available.
+             */
+            address?: string;
+            /**
+             * Whether the position was shared as a live location.
+             */
+            is_live: boolean;
+        };
+        /**
+         * Poll created by the message. Votes are not included.
+         */
+        poll?: {
+            /**
+             * Question asked by the poll.
+             */
+            question: string;
+            /**
+             * Options offered by the poll, in order.
+             */
+            options: Array<string>;
+            /**
+             * Maximum number of options a participant can select. 0 means there is no limit.
+             */
+            selectable_count: number;
+        };
         /**
          * The ID of the user who sent the message.
          */
@@ -12996,12 +14068,13 @@ export type GetMessageResponses = {
          * - `linkedin` is LinkedIn.
          * - `instagram` is Instagram.
          * - `facebook` is Facebook.
+         * - `google_messages` is Google Messages.
          * - `google` is Google.
          * - `outlook` is Outlook.
          * - `telegram` is Telegram.
          * - `imap` is IMAP.
          */
-        provider: 'mock' | 'whatsapp' | 'linkedin' | 'google' | 'outlook' | 'imap' | 'telegram' | 'instagram' | 'facebook';
+        provider: 'mock' | 'whatsapp' | 'linkedin' | 'google_messages' | 'google' | 'outlook' | 'imap' | 'telegram' | 'instagram' | 'facebook';
         /**
          * List of message attachments.
          */
@@ -13382,14 +14455,29 @@ export type GetMessageResponses = {
             subject: string;
         } | {
             /**
-             * WhatsApp interactive content available in the received provider payload. The body is exposed in text. Supports buttons, templates and native flows; missing or unsupported payloads cannot be reconstructed. Button metadata does not imply that Unipile can execute the action.
+             * Interactive content provided by WhatsApp. The message body is in text. Receiving an action does not imply that it can be sent or executed through the API.
              */
             interactive?: {
-                type: 'buttons' | 'template' | 'native_flow' | 'response';
+                /**
+                 * Format of the interactive message. A response represents a selection.
+                 */
+                type: 'buttons' | 'template' | 'native_flow' | 'list' | 'carousel' | 'response';
+                /**
+                 * Heading above the message text.
+                 */
                 title?: string;
+                /**
+                 * Footer below the message text.
+                 */
                 footer?: string;
+                /**
+                 * Message buttons. For card buttons, read cards[].buttons. For replies, read selected_button.
+                 */
                 buttons: Array<{
-                    type: 'reply' | 'url' | 'call' | 'native_flow';
+                    /**
+                     * Action associated with the button. Unrecognized actions use native_flow.
+                     */
+                    type: 'reply' | 'url' | 'call' | 'copy' | 'select' | 'request_location' | 'native_flow';
                     /**
                      * Provider button identifier, when available.
                      */
@@ -13398,15 +14486,182 @@ export type GetMessageResponses = {
                      * Button label, when available.
                      */
                     text?: string;
+                    /**
+                     * Destination of a link button.
+                     */
                     url?: string;
+                    /**
+                     * Number associated with a call button.
+                     */
                     phone_number?: string;
+                    /**
+                     * Value offered by a copy button.
+                     */
+                    code?: string;
+                    /**
+                     * Sections of a single-choice menu.
+                     */
+                    sections?: Array<{
+                        /**
+                         * Section heading.
+                         */
+                        title?: string;
+                        /**
+                         * Highlighted section label in a native selection.
+                         */
+                        highlight_label?: string;
+                        /**
+                         * Choices in display order.
+                         */
+                        rows: Array<{
+                            /**
+                             * Unique choice ID returned on selection.
+                             */
+                            id: string;
+                            /**
+                             * Choice label.
+                             */
+                            title: string;
+                            /**
+                             * Additional detail below the choice.
+                             */
+                            description?: string;
+                            /**
+                             * Heading above a native selection row.
+                             */
+                            header?: string;
+                        }>;
+                    }>;
+                    /**
+                     * Index of the selected carousel card.
+                     */
+                    card_index?: number;
                     /**
                      * Native flow action name. Unknown actions are not interpreted.
                      */
                     name?: string;
                 }>;
+                /**
+                 * Location shown in the header instead of an uploaded file.
+                 */
+                location?: {
+                    /**
+                     * Latitude in degrees.
+                     */
+                    latitude: number;
+                    /**
+                     * Longitude in degrees.
+                     */
+                    longitude: number;
+                    /**
+                     * Place name.
+                     */
+                    name?: string;
+                    /**
+                     * Street address.
+                     */
+                    address?: string;
+                };
+                /**
+                 * Secondary heading.
+                 */
+                subtitle?: string;
+                /**
+                 * Cards below the message bubble. Card header images and videos appear in attachments in display order.
+                 */
+                cards?: Array<{
+                    /**
+                     * Card heading.
+                     */
+                    title?: string;
+                    /**
+                     * Card body.
+                     */
+                    text?: string;
+                    /**
+                     * Card footer.
+                     */
+                    footer?: string;
+                    /**
+                     * Card buttons in display order.
+                     */
+                    buttons: Array<{
+                        /**
+                         * Action associated with the button. Unrecognized actions use native_flow.
+                         */
+                        type: 'reply' | 'url' | 'call' | 'copy' | 'select' | 'request_location' | 'native_flow';
+                        /**
+                         * Provider button identifier, when available.
+                         */
+                        id?: string;
+                        /**
+                         * Button label, when available.
+                         */
+                        text?: string;
+                        /**
+                         * Destination of a link button.
+                         */
+                        url?: string;
+                        /**
+                         * Number associated with a call button.
+                         */
+                        phone_number?: string;
+                        /**
+                         * Value offered by a copy button.
+                         */
+                        code?: string;
+                        /**
+                         * Sections of a single-choice menu.
+                         */
+                        sections?: Array<{
+                            /**
+                             * Section heading.
+                             */
+                            title?: string;
+                            /**
+                             * Highlighted section label in a native selection.
+                             */
+                            highlight_label?: string;
+                            /**
+                             * Choices in display order.
+                             */
+                            rows: Array<{
+                                /**
+                                 * Unique choice ID returned on selection.
+                                 */
+                                id: string;
+                                /**
+                                 * Choice label.
+                                 */
+                                title: string;
+                                /**
+                                 * Additional detail below the choice.
+                                 */
+                                description?: string;
+                                /**
+                                 * Heading above a native selection row.
+                                 */
+                                header?: string;
+                            }>;
+                        }>;
+                        /**
+                         * Index of the selected carousel card.
+                         */
+                        card_index?: number;
+                        /**
+                         * Native flow action name. Unknown actions are not interpreted.
+                         */
+                        name?: string;
+                    }>;
+                }>;
+                /**
+                 * The selected action on a response. For quick replies, match the ID to the button you sent. The label can differ from the message text.
+                 */
                 selected_button?: {
-                    type: 'reply' | 'url' | 'call' | 'native_flow';
+                    /**
+                     * Action associated with the button. Unrecognized actions use native_flow.
+                     */
+                    type: 'reply' | 'url' | 'call' | 'copy' | 'select' | 'request_location' | 'native_flow';
                     /**
                      * Provider button identifier, when available.
                      */
@@ -13415,14 +14670,66 @@ export type GetMessageResponses = {
                      * Button label, when available.
                      */
                     text?: string;
+                    /**
+                     * Destination of a link button.
+                     */
                     url?: string;
+                    /**
+                     * Number associated with a call button.
+                     */
                     phone_number?: string;
+                    /**
+                     * Value offered by a copy button.
+                     */
+                    code?: string;
+                    /**
+                     * Sections of a single-choice menu.
+                     */
+                    sections?: Array<{
+                        /**
+                         * Section heading.
+                         */
+                        title?: string;
+                        /**
+                         * Highlighted section label in a native selection.
+                         */
+                        highlight_label?: string;
+                        /**
+                         * Choices in display order.
+                         */
+                        rows: Array<{
+                            /**
+                             * Unique choice ID returned on selection.
+                             */
+                            id: string;
+                            /**
+                             * Choice label.
+                             */
+                            title: string;
+                            /**
+                             * Additional detail below the choice.
+                             */
+                            description?: string;
+                            /**
+                             * Heading above a native selection row.
+                             */
+                            header?: string;
+                        }>;
+                    }>;
+                    /**
+                     * Index of the selected carousel card.
+                     */
+                    card_index?: number;
                     /**
                      * Native flow action name. Unknown actions are not interpreted.
                      */
                     name?: string;
                 };
             };
+            /**
+             * True when WhatsApp displays “Open WhatsApp on your phone to view this message.” The message content is only available on the primary phone and cannot be retrieved through the API.
+             */
+            unavailable_on_linked_devices?: boolean;
             /**
              * Identifier of the media album the message belongs to. Messages sent together as one album share the same value. Can be used as `quote_id` to reply to the whole album. Absent when the message is not part of an album.
              */
@@ -14006,14 +15313,29 @@ export type GetMessageResponses = {
              */
             specifics?: {
                 /**
-                 * WhatsApp interactive content available in the received provider payload. The body is exposed in text. Supports buttons, templates and native flows; missing or unsupported payloads cannot be reconstructed. Button metadata does not imply that Unipile can execute the action.
+                 * Interactive content provided by WhatsApp. The message body is in text. Receiving an action does not imply that it can be sent or executed through the API.
                  */
                 interactive?: {
-                    type: 'buttons' | 'template' | 'native_flow' | 'response';
+                    /**
+                     * Format of the interactive message. A response represents a selection.
+                     */
+                    type: 'buttons' | 'template' | 'native_flow' | 'list' | 'carousel' | 'response';
+                    /**
+                     * Heading above the message text.
+                     */
                     title?: string;
+                    /**
+                     * Footer below the message text.
+                     */
                     footer?: string;
+                    /**
+                     * Message buttons. For card buttons, read cards[].buttons. For replies, read selected_button.
+                     */
                     buttons: Array<{
-                        type: 'reply' | 'url' | 'call' | 'native_flow';
+                        /**
+                         * Action associated with the button. Unrecognized actions use native_flow.
+                         */
+                        type: 'reply' | 'url' | 'call' | 'copy' | 'select' | 'request_location' | 'native_flow';
                         /**
                          * Provider button identifier, when available.
                          */
@@ -14022,15 +15344,182 @@ export type GetMessageResponses = {
                          * Button label, when available.
                          */
                         text?: string;
+                        /**
+                         * Destination of a link button.
+                         */
                         url?: string;
+                        /**
+                         * Number associated with a call button.
+                         */
                         phone_number?: string;
+                        /**
+                         * Value offered by a copy button.
+                         */
+                        code?: string;
+                        /**
+                         * Sections of a single-choice menu.
+                         */
+                        sections?: Array<{
+                            /**
+                             * Section heading.
+                             */
+                            title?: string;
+                            /**
+                             * Highlighted section label in a native selection.
+                             */
+                            highlight_label?: string;
+                            /**
+                             * Choices in display order.
+                             */
+                            rows: Array<{
+                                /**
+                                 * Unique choice ID returned on selection.
+                                 */
+                                id: string;
+                                /**
+                                 * Choice label.
+                                 */
+                                title: string;
+                                /**
+                                 * Additional detail below the choice.
+                                 */
+                                description?: string;
+                                /**
+                                 * Heading above a native selection row.
+                                 */
+                                header?: string;
+                            }>;
+                        }>;
+                        /**
+                         * Index of the selected carousel card.
+                         */
+                        card_index?: number;
                         /**
                          * Native flow action name. Unknown actions are not interpreted.
                          */
                         name?: string;
                     }>;
+                    /**
+                     * Location shown in the header instead of an uploaded file.
+                     */
+                    location?: {
+                        /**
+                         * Latitude in degrees.
+                         */
+                        latitude: number;
+                        /**
+                         * Longitude in degrees.
+                         */
+                        longitude: number;
+                        /**
+                         * Place name.
+                         */
+                        name?: string;
+                        /**
+                         * Street address.
+                         */
+                        address?: string;
+                    };
+                    /**
+                     * Secondary heading.
+                     */
+                    subtitle?: string;
+                    /**
+                     * Cards below the message bubble. Card header images and videos appear in attachments in display order.
+                     */
+                    cards?: Array<{
+                        /**
+                         * Card heading.
+                         */
+                        title?: string;
+                        /**
+                         * Card body.
+                         */
+                        text?: string;
+                        /**
+                         * Card footer.
+                         */
+                        footer?: string;
+                        /**
+                         * Card buttons in display order.
+                         */
+                        buttons: Array<{
+                            /**
+                             * Action associated with the button. Unrecognized actions use native_flow.
+                             */
+                            type: 'reply' | 'url' | 'call' | 'copy' | 'select' | 'request_location' | 'native_flow';
+                            /**
+                             * Provider button identifier, when available.
+                             */
+                            id?: string;
+                            /**
+                             * Button label, when available.
+                             */
+                            text?: string;
+                            /**
+                             * Destination of a link button.
+                             */
+                            url?: string;
+                            /**
+                             * Number associated with a call button.
+                             */
+                            phone_number?: string;
+                            /**
+                             * Value offered by a copy button.
+                             */
+                            code?: string;
+                            /**
+                             * Sections of a single-choice menu.
+                             */
+                            sections?: Array<{
+                                /**
+                                 * Section heading.
+                                 */
+                                title?: string;
+                                /**
+                                 * Highlighted section label in a native selection.
+                                 */
+                                highlight_label?: string;
+                                /**
+                                 * Choices in display order.
+                                 */
+                                rows: Array<{
+                                    /**
+                                     * Unique choice ID returned on selection.
+                                     */
+                                    id: string;
+                                    /**
+                                     * Choice label.
+                                     */
+                                    title: string;
+                                    /**
+                                     * Additional detail below the choice.
+                                     */
+                                    description?: string;
+                                    /**
+                                     * Heading above a native selection row.
+                                     */
+                                    header?: string;
+                                }>;
+                            }>;
+                            /**
+                             * Index of the selected carousel card.
+                             */
+                            card_index?: number;
+                            /**
+                             * Native flow action name. Unknown actions are not interpreted.
+                             */
+                            name?: string;
+                        }>;
+                    }>;
+                    /**
+                     * The selected action on a response. For quick replies, match the ID to the button you sent. The label can differ from the message text.
+                     */
                     selected_button?: {
-                        type: 'reply' | 'url' | 'call' | 'native_flow';
+                        /**
+                         * Action associated with the button. Unrecognized actions use native_flow.
+                         */
+                        type: 'reply' | 'url' | 'call' | 'copy' | 'select' | 'request_location' | 'native_flow';
                         /**
                          * Provider button identifier, when available.
                          */
@@ -14039,14 +15528,66 @@ export type GetMessageResponses = {
                          * Button label, when available.
                          */
                         text?: string;
+                        /**
+                         * Destination of a link button.
+                         */
                         url?: string;
+                        /**
+                         * Number associated with a call button.
+                         */
                         phone_number?: string;
+                        /**
+                         * Value offered by a copy button.
+                         */
+                        code?: string;
+                        /**
+                         * Sections of a single-choice menu.
+                         */
+                        sections?: Array<{
+                            /**
+                             * Section heading.
+                             */
+                            title?: string;
+                            /**
+                             * Highlighted section label in a native selection.
+                             */
+                            highlight_label?: string;
+                            /**
+                             * Choices in display order.
+                             */
+                            rows: Array<{
+                                /**
+                                 * Unique choice ID returned on selection.
+                                 */
+                                id: string;
+                                /**
+                                 * Choice label.
+                                 */
+                                title: string;
+                                /**
+                                 * Additional detail below the choice.
+                                 */
+                                description?: string;
+                                /**
+                                 * Heading above a native selection row.
+                                 */
+                                header?: string;
+                            }>;
+                        }>;
+                        /**
+                         * Index of the selected carousel card.
+                         */
+                        card_index?: number;
                         /**
                          * Native flow action name. Unknown actions are not interpreted.
                          */
                         name?: string;
                     };
                 };
+                /**
+                 * True when WhatsApp displays “Open WhatsApp on your phone to view this message.” The message content is only available on the primary phone and cannot be retrieved through the API.
+                 */
+                unavailable_on_linked_devices?: boolean;
                 /**
                  * Identifier of the media album the message belongs to. Messages sent together as one album share the same value. Can be used as `quote_id` to reply to the whole album. Absent when the message is not part of an album.
                  */
@@ -14512,14 +16053,29 @@ export type GetMessageResponses = {
              */
             specifics?: {
                 /**
-                 * WhatsApp interactive content available in the received provider payload. The body is exposed in text. Supports buttons, templates and native flows; missing or unsupported payloads cannot be reconstructed. Button metadata does not imply that Unipile can execute the action.
+                 * Interactive content provided by WhatsApp. The message body is in text. Receiving an action does not imply that it can be sent or executed through the API.
                  */
                 interactive?: {
-                    type: 'buttons' | 'template' | 'native_flow' | 'response';
+                    /**
+                     * Format of the interactive message. A response represents a selection.
+                     */
+                    type: 'buttons' | 'template' | 'native_flow' | 'list' | 'carousel' | 'response';
+                    /**
+                     * Heading above the message text.
+                     */
                     title?: string;
+                    /**
+                     * Footer below the message text.
+                     */
                     footer?: string;
+                    /**
+                     * Message buttons. For card buttons, read cards[].buttons. For replies, read selected_button.
+                     */
                     buttons: Array<{
-                        type: 'reply' | 'url' | 'call' | 'native_flow';
+                        /**
+                         * Action associated with the button. Unrecognized actions use native_flow.
+                         */
+                        type: 'reply' | 'url' | 'call' | 'copy' | 'select' | 'request_location' | 'native_flow';
                         /**
                          * Provider button identifier, when available.
                          */
@@ -14528,15 +16084,182 @@ export type GetMessageResponses = {
                          * Button label, when available.
                          */
                         text?: string;
+                        /**
+                         * Destination of a link button.
+                         */
                         url?: string;
+                        /**
+                         * Number associated with a call button.
+                         */
                         phone_number?: string;
+                        /**
+                         * Value offered by a copy button.
+                         */
+                        code?: string;
+                        /**
+                         * Sections of a single-choice menu.
+                         */
+                        sections?: Array<{
+                            /**
+                             * Section heading.
+                             */
+                            title?: string;
+                            /**
+                             * Highlighted section label in a native selection.
+                             */
+                            highlight_label?: string;
+                            /**
+                             * Choices in display order.
+                             */
+                            rows: Array<{
+                                /**
+                                 * Unique choice ID returned on selection.
+                                 */
+                                id: string;
+                                /**
+                                 * Choice label.
+                                 */
+                                title: string;
+                                /**
+                                 * Additional detail below the choice.
+                                 */
+                                description?: string;
+                                /**
+                                 * Heading above a native selection row.
+                                 */
+                                header?: string;
+                            }>;
+                        }>;
+                        /**
+                         * Index of the selected carousel card.
+                         */
+                        card_index?: number;
                         /**
                          * Native flow action name. Unknown actions are not interpreted.
                          */
                         name?: string;
                     }>;
+                    /**
+                     * Location shown in the header instead of an uploaded file.
+                     */
+                    location?: {
+                        /**
+                         * Latitude in degrees.
+                         */
+                        latitude: number;
+                        /**
+                         * Longitude in degrees.
+                         */
+                        longitude: number;
+                        /**
+                         * Place name.
+                         */
+                        name?: string;
+                        /**
+                         * Street address.
+                         */
+                        address?: string;
+                    };
+                    /**
+                     * Secondary heading.
+                     */
+                    subtitle?: string;
+                    /**
+                     * Cards below the message bubble. Card header images and videos appear in attachments in display order.
+                     */
+                    cards?: Array<{
+                        /**
+                         * Card heading.
+                         */
+                        title?: string;
+                        /**
+                         * Card body.
+                         */
+                        text?: string;
+                        /**
+                         * Card footer.
+                         */
+                        footer?: string;
+                        /**
+                         * Card buttons in display order.
+                         */
+                        buttons: Array<{
+                            /**
+                             * Action associated with the button. Unrecognized actions use native_flow.
+                             */
+                            type: 'reply' | 'url' | 'call' | 'copy' | 'select' | 'request_location' | 'native_flow';
+                            /**
+                             * Provider button identifier, when available.
+                             */
+                            id?: string;
+                            /**
+                             * Button label, when available.
+                             */
+                            text?: string;
+                            /**
+                             * Destination of a link button.
+                             */
+                            url?: string;
+                            /**
+                             * Number associated with a call button.
+                             */
+                            phone_number?: string;
+                            /**
+                             * Value offered by a copy button.
+                             */
+                            code?: string;
+                            /**
+                             * Sections of a single-choice menu.
+                             */
+                            sections?: Array<{
+                                /**
+                                 * Section heading.
+                                 */
+                                title?: string;
+                                /**
+                                 * Highlighted section label in a native selection.
+                                 */
+                                highlight_label?: string;
+                                /**
+                                 * Choices in display order.
+                                 */
+                                rows: Array<{
+                                    /**
+                                     * Unique choice ID returned on selection.
+                                     */
+                                    id: string;
+                                    /**
+                                     * Choice label.
+                                     */
+                                    title: string;
+                                    /**
+                                     * Additional detail below the choice.
+                                     */
+                                    description?: string;
+                                    /**
+                                     * Heading above a native selection row.
+                                     */
+                                    header?: string;
+                                }>;
+                            }>;
+                            /**
+                             * Index of the selected carousel card.
+                             */
+                            card_index?: number;
+                            /**
+                             * Native flow action name. Unknown actions are not interpreted.
+                             */
+                            name?: string;
+                        }>;
+                    }>;
+                    /**
+                     * The selected action on a response. For quick replies, match the ID to the button you sent. The label can differ from the message text.
+                     */
                     selected_button?: {
-                        type: 'reply' | 'url' | 'call' | 'native_flow';
+                        /**
+                         * Action associated with the button. Unrecognized actions use native_flow.
+                         */
+                        type: 'reply' | 'url' | 'call' | 'copy' | 'select' | 'request_location' | 'native_flow';
                         /**
                          * Provider button identifier, when available.
                          */
@@ -14545,14 +16268,66 @@ export type GetMessageResponses = {
                          * Button label, when available.
                          */
                         text?: string;
+                        /**
+                         * Destination of a link button.
+                         */
                         url?: string;
+                        /**
+                         * Number associated with a call button.
+                         */
                         phone_number?: string;
+                        /**
+                         * Value offered by a copy button.
+                         */
+                        code?: string;
+                        /**
+                         * Sections of a single-choice menu.
+                         */
+                        sections?: Array<{
+                            /**
+                             * Section heading.
+                             */
+                            title?: string;
+                            /**
+                             * Highlighted section label in a native selection.
+                             */
+                            highlight_label?: string;
+                            /**
+                             * Choices in display order.
+                             */
+                            rows: Array<{
+                                /**
+                                 * Unique choice ID returned on selection.
+                                 */
+                                id: string;
+                                /**
+                                 * Choice label.
+                                 */
+                                title: string;
+                                /**
+                                 * Additional detail below the choice.
+                                 */
+                                description?: string;
+                                /**
+                                 * Heading above a native selection row.
+                                 */
+                                header?: string;
+                            }>;
+                        }>;
+                        /**
+                         * Index of the selected carousel card.
+                         */
+                        card_index?: number;
                         /**
                          * Native flow action name. Unknown actions are not interpreted.
                          */
                         name?: string;
                     };
                 };
+                /**
+                 * True when WhatsApp displays “Open WhatsApp on your phone to view this message.” The message content is only available on the primary phone and cannot be retrieved through the API.
+                 */
+                unavailable_on_linked_devices?: boolean;
                 /**
                  * Identifier of the media album the message belongs to. Messages sent together as one album share the same value. Can be used as `quote_id` to reply to the whole album. Absent when the message is not part of an album.
                  */
@@ -14644,6 +16419,391 @@ export type SendMessageData = {
                          * The ID of the content to be shared.
                          */
                         id: string;
+                    };
+                };
+            };
+            /**
+             * Options for sending a message in a WhatsApp chat.
+             */
+            whatsapp?: {
+                /**
+                 * Group two or more images or videos in one album. Each file keeps its own message ID. Text captions the first file. Omit interactive when using an album.
+                 */
+                album?: boolean;
+                /**
+                 * Choose buttons, a carousel or a response. Include a text alternative for unsupported clients.
+                 */
+                interactive?: {
+                    /**
+                     * Heading above the message text.
+                     */
+                    title?: string;
+                    /**
+                     * Footer below the message text.
+                     */
+                    footer?: string;
+                    /**
+                     * Secondary heading.
+                     */
+                    subtitle?: string;
+                    /**
+                     * Location shown in the header instead of an uploaded file.
+                     */
+                    location?: {
+                        /**
+                         * Latitude in degrees.
+                         */
+                        latitude: number;
+                        /**
+                         * Longitude in degrees.
+                         */
+                        longitude: number;
+                        /**
+                         * Place name.
+                         */
+                        name?: string;
+                        /**
+                         * Street address.
+                         */
+                        address?: string;
+                    };
+                    /**
+                     * Message or card buttons in display order. Choose one group of actions.
+                     */
+                    buttons: Array<{
+                        /**
+                         * Send a quick reply when selected.
+                         */
+                        type: 'reply';
+                        /**
+                         * Label displayed on the button.
+                         */
+                        text: string;
+                        /**
+                         * Unique reply ID returned in specifics.interactive.selected_button.id.
+                         */
+                        id: string;
+                    }> | Array<{
+                        /**
+                         * Open a web page.
+                         */
+                        type: 'url';
+                        /**
+                         * Label displayed on the button.
+                         */
+                        text: string;
+                        /**
+                         * Absolute HTTP or HTTPS URL.
+                         */
+                        url: string;
+                    } | {
+                        /**
+                         * Start a phone call.
+                         */
+                        type: 'call';
+                        /**
+                         * Label displayed on the button.
+                         */
+                        text: string;
+                        /**
+                         * International phone number in E.164 format.
+                         */
+                        phone_number: string;
+                    } | {
+                        /**
+                         * Copy a code to the clipboard.
+                         */
+                        type: 'copy';
+                        /**
+                         * Label displayed on the button.
+                         */
+                        text: string;
+                        /**
+                         * Value copied when selected.
+                         */
+                        code: string;
+                    } | {
+                        /**
+                         * Invoke a named flow.
+                         */
+                        type: 'native_flow';
+                        /**
+                         * Custom WhatsApp flow name, such as galaxy_message. Use the dedicated types for built-in actions.
+                         */
+                        name: string;
+                        /**
+                         * Parameters expected by the named flow. Availability depends on WhatsApp.
+                         */
+                        params: {
+                            [key: string]: unknown;
+                        };
+                    }> | [
+                        {
+                            /**
+                             * Open a native selection menu.
+                             */
+                            type: 'select';
+                            /**
+                             * Label displayed on the button.
+                             */
+                            text: string;
+                            /**
+                             * Sections of a single-choice menu.
+                             */
+                            sections: Array<{
+                                /**
+                                 * Section heading.
+                                 */
+                                title?: string;
+                                /**
+                                 * Highlighted section label in a native selection.
+                                 */
+                                highlight_label?: string;
+                                /**
+                                 * Choices in display order.
+                                 */
+                                rows: Array<{
+                                    /**
+                                     * Unique choice ID returned on selection.
+                                     */
+                                    id: string;
+                                    /**
+                                     * Choice label.
+                                     */
+                                    title: string;
+                                    /**
+                                     * Additional detail below the choice.
+                                     */
+                                    description?: string;
+                                    /**
+                                     * Heading above a native selection row.
+                                     */
+                                    header?: string;
+                                }>;
+                            }>;
+                        }
+                    ] | [
+                        {
+                            /**
+                             * Ask the recipient to share a location.
+                             */
+                            type: 'request_location';
+                            /**
+                             * Label displayed on the button.
+                             */
+                            text?: string;
+                        }
+                    ];
+                } | {
+                    /**
+                     * Heading above the message text.
+                     */
+                    title?: string;
+                    /**
+                     * Footer below the message text.
+                     */
+                    footer?: string;
+                    /**
+                     * Upload one image or video per card in attachments, in display order.
+                     */
+                    cards: Array<{
+                        /**
+                         * Heading above the message text.
+                         */
+                        title?: string;
+                        /**
+                         * Footer below the message text.
+                         */
+                        footer?: string;
+                        /**
+                         * Card body.
+                         */
+                        text?: string;
+                        /**
+                         * Message or card buttons in display order. Choose one group of actions.
+                         */
+                        buttons: Array<{
+                            /**
+                             * Send a quick reply when selected.
+                             */
+                            type: 'reply';
+                            /**
+                             * Label displayed on the button.
+                             */
+                            text: string;
+                            /**
+                             * Unique reply ID returned in specifics.interactive.selected_button.id.
+                             */
+                            id: string;
+                        }> | Array<{
+                            /**
+                             * Open a web page.
+                             */
+                            type: 'url';
+                            /**
+                             * Label displayed on the button.
+                             */
+                            text: string;
+                            /**
+                             * Absolute HTTP or HTTPS URL.
+                             */
+                            url: string;
+                        } | {
+                            /**
+                             * Start a phone call.
+                             */
+                            type: 'call';
+                            /**
+                             * Label displayed on the button.
+                             */
+                            text: string;
+                            /**
+                             * International phone number in E.164 format.
+                             */
+                            phone_number: string;
+                        } | {
+                            /**
+                             * Copy a code to the clipboard.
+                             */
+                            type: 'copy';
+                            /**
+                             * Label displayed on the button.
+                             */
+                            text: string;
+                            /**
+                             * Value copied when selected.
+                             */
+                            code: string;
+                        } | {
+                            /**
+                             * Invoke a named flow.
+                             */
+                            type: 'native_flow';
+                            /**
+                             * Custom WhatsApp flow name, such as galaxy_message. Use the dedicated types for built-in actions.
+                             */
+                            name: string;
+                            /**
+                             * Parameters expected by the named flow. Availability depends on WhatsApp.
+                             */
+                            params: {
+                                [key: string]: unknown;
+                            };
+                        }> | [
+                            {
+                                /**
+                                 * Open a native selection menu.
+                                 */
+                                type: 'select';
+                                /**
+                                 * Label displayed on the button.
+                                 */
+                                text: string;
+                                /**
+                                 * Sections of a single-choice menu.
+                                 */
+                                sections: Array<{
+                                    /**
+                                     * Section heading.
+                                     */
+                                    title?: string;
+                                    /**
+                                     * Highlighted section label in a native selection.
+                                     */
+                                    highlight_label?: string;
+                                    /**
+                                     * Choices in display order.
+                                     */
+                                    rows: Array<{
+                                        /**
+                                         * Unique choice ID returned on selection.
+                                         */
+                                        id: string;
+                                        /**
+                                         * Choice label.
+                                         */
+                                        title: string;
+                                        /**
+                                         * Additional detail below the choice.
+                                         */
+                                        description?: string;
+                                        /**
+                                         * Heading above a native selection row.
+                                         */
+                                        header?: string;
+                                    }>;
+                                }>;
+                            }
+                        ] | [
+                            {
+                                /**
+                                 * Ask the recipient to share a location.
+                                 */
+                                type: 'request_location';
+                                /**
+                                 * Label displayed on the button.
+                                 */
+                                text?: string;
+                            }
+                        ];
+                    }>;
+                } | {
+                    /**
+                     * Answer the message identified by quote_id. Supply the selected label in text.
+                     */
+                    response: {
+                        /**
+                         * Select a quick reply.
+                         */
+                        type: 'reply';
+                        /**
+                         * Button ID.
+                         */
+                        id: string;
+                        /**
+                         * Zero-based position in the original message or card buttons array.
+                         */
+                        index: number;
+                        /**
+                         * Zero-based position in the original cards array. Omit for legacy buttons.
+                         */
+                        card_index?: number;
+                        /**
+                         * Use only for an original legacy buttons message.
+                         */
+                        legacy?: boolean;
+                    } | {
+                        /**
+                         * Native selection menu.
+                         */
+                        type: 'select';
+                        /**
+                         * Row ID.
+                         */
+                        id: string;
+                        /**
+                         * Selected row detail.
+                         */
+                        description?: string;
+                    } | {
+                        /**
+                         * Submit a native flow response.
+                         */
+                        type: 'native_flow';
+                        /**
+                         * Custom WhatsApp flow name, such as galaxy_message. Use the dedicated types for built-in actions.
+                         */
+                        name: string;
+                        /**
+                         * Parameters expected by the named flow. Availability depends on WhatsApp.
+                         */
+                        params: {
+                            [key: string]: unknown;
+                        };
+                        /**
+                         * Response format version.
+                         */
+                        version?: number;
                     };
                 };
             };
@@ -14765,6 +16925,48 @@ export type ModifyMessageResponses = {
          * The text content of the message.
          */
         text?: string;
+        /**
+         * Location shared in the message.
+         */
+        location?: {
+            /**
+             * Latitude of the shared position, in degrees.
+             */
+            latitude: number;
+            /**
+             * Longitude of the shared position, in degrees.
+             */
+            longitude: number;
+            /**
+             * Name of the shared place, when available.
+             */
+            name?: string;
+            /**
+             * Address of the shared place, when available.
+             */
+            address?: string;
+            /**
+             * Whether the position was shared as a live location.
+             */
+            is_live: boolean;
+        };
+        /**
+         * Poll created by the message. Votes are not included.
+         */
+        poll?: {
+            /**
+             * Question asked by the poll.
+             */
+            question: string;
+            /**
+             * Options offered by the poll, in order.
+             */
+            options: Array<string>;
+            /**
+             * Maximum number of options a participant can select. 0 means there is no limit.
+             */
+            selectable_count: number;
+        };
         /**
          * The ID of the user who sent the message.
          */
@@ -15158,12 +17360,13 @@ export type ModifyMessageResponses = {
          * - `linkedin` is LinkedIn.
          * - `instagram` is Instagram.
          * - `facebook` is Facebook.
+         * - `google_messages` is Google Messages.
          * - `google` is Google.
          * - `outlook` is Outlook.
          * - `telegram` is Telegram.
          * - `imap` is IMAP.
          */
-        provider: 'mock' | 'whatsapp' | 'linkedin' | 'google' | 'outlook' | 'imap' | 'telegram' | 'instagram' | 'facebook';
+        provider: 'mock' | 'whatsapp' | 'linkedin' | 'google_messages' | 'google' | 'outlook' | 'imap' | 'telegram' | 'instagram' | 'facebook';
         /**
          * List of message attachments.
          */
@@ -16362,6 +18565,48 @@ export type StarMessageResponses = {
          */
         text?: string;
         /**
+         * Location shared in the message.
+         */
+        location?: {
+            /**
+             * Latitude of the shared position, in degrees.
+             */
+            latitude: number;
+            /**
+             * Longitude of the shared position, in degrees.
+             */
+            longitude: number;
+            /**
+             * Name of the shared place, when available.
+             */
+            name?: string;
+            /**
+             * Address of the shared place, when available.
+             */
+            address?: string;
+            /**
+             * Whether the position was shared as a live location.
+             */
+            is_live: boolean;
+        };
+        /**
+         * Poll created by the message. Votes are not included.
+         */
+        poll?: {
+            /**
+             * Question asked by the poll.
+             */
+            question: string;
+            /**
+             * Options offered by the poll, in order.
+             */
+            options: Array<string>;
+            /**
+             * Maximum number of options a participant can select. 0 means there is no limit.
+             */
+            selectable_count: number;
+        };
+        /**
          * The ID of the user who sent the message.
          */
         sender_id: string;
@@ -16701,12 +18946,13 @@ export type StarMessageResponses = {
          * - `linkedin` is LinkedIn.
          * - `instagram` is Instagram.
          * - `facebook` is Facebook.
+         * - `google_messages` is Google Messages.
          * - `google` is Google.
          * - `outlook` is Outlook.
          * - `telegram` is Telegram.
          * - `imap` is IMAP.
          */
-        provider: 'mock' | 'whatsapp' | 'linkedin' | 'google' | 'outlook' | 'imap' | 'telegram' | 'instagram' | 'facebook';
+        provider: 'mock' | 'whatsapp' | 'linkedin' | 'google_messages' | 'google' | 'outlook' | 'imap' | 'telegram' | 'instagram' | 'facebook';
         /**
          * List of message attachments.
          */
@@ -17087,14 +19333,29 @@ export type StarMessageResponses = {
             subject: string;
         } | {
             /**
-             * WhatsApp interactive content available in the received provider payload. The body is exposed in text. Supports buttons, templates and native flows; missing or unsupported payloads cannot be reconstructed. Button metadata does not imply that Unipile can execute the action.
+             * Interactive content provided by WhatsApp. The message body is in text. Receiving an action does not imply that it can be sent or executed through the API.
              */
             interactive?: {
-                type: 'buttons' | 'template' | 'native_flow' | 'response';
+                /**
+                 * Format of the interactive message. A response represents a selection.
+                 */
+                type: 'buttons' | 'template' | 'native_flow' | 'list' | 'carousel' | 'response';
+                /**
+                 * Heading above the message text.
+                 */
                 title?: string;
+                /**
+                 * Footer below the message text.
+                 */
                 footer?: string;
+                /**
+                 * Message buttons. For card buttons, read cards[].buttons. For replies, read selected_button.
+                 */
                 buttons: Array<{
-                    type: 'reply' | 'url' | 'call' | 'native_flow';
+                    /**
+                     * Action associated with the button. Unrecognized actions use native_flow.
+                     */
+                    type: 'reply' | 'url' | 'call' | 'copy' | 'select' | 'request_location' | 'native_flow';
                     /**
                      * Provider button identifier, when available.
                      */
@@ -17103,15 +19364,182 @@ export type StarMessageResponses = {
                      * Button label, when available.
                      */
                     text?: string;
+                    /**
+                     * Destination of a link button.
+                     */
                     url?: string;
+                    /**
+                     * Number associated with a call button.
+                     */
                     phone_number?: string;
+                    /**
+                     * Value offered by a copy button.
+                     */
+                    code?: string;
+                    /**
+                     * Sections of a single-choice menu.
+                     */
+                    sections?: Array<{
+                        /**
+                         * Section heading.
+                         */
+                        title?: string;
+                        /**
+                         * Highlighted section label in a native selection.
+                         */
+                        highlight_label?: string;
+                        /**
+                         * Choices in display order.
+                         */
+                        rows: Array<{
+                            /**
+                             * Unique choice ID returned on selection.
+                             */
+                            id: string;
+                            /**
+                             * Choice label.
+                             */
+                            title: string;
+                            /**
+                             * Additional detail below the choice.
+                             */
+                            description?: string;
+                            /**
+                             * Heading above a native selection row.
+                             */
+                            header?: string;
+                        }>;
+                    }>;
+                    /**
+                     * Index of the selected carousel card.
+                     */
+                    card_index?: number;
                     /**
                      * Native flow action name. Unknown actions are not interpreted.
                      */
                     name?: string;
                 }>;
+                /**
+                 * Location shown in the header instead of an uploaded file.
+                 */
+                location?: {
+                    /**
+                     * Latitude in degrees.
+                     */
+                    latitude: number;
+                    /**
+                     * Longitude in degrees.
+                     */
+                    longitude: number;
+                    /**
+                     * Place name.
+                     */
+                    name?: string;
+                    /**
+                     * Street address.
+                     */
+                    address?: string;
+                };
+                /**
+                 * Secondary heading.
+                 */
+                subtitle?: string;
+                /**
+                 * Cards below the message bubble. Card header images and videos appear in attachments in display order.
+                 */
+                cards?: Array<{
+                    /**
+                     * Card heading.
+                     */
+                    title?: string;
+                    /**
+                     * Card body.
+                     */
+                    text?: string;
+                    /**
+                     * Card footer.
+                     */
+                    footer?: string;
+                    /**
+                     * Card buttons in display order.
+                     */
+                    buttons: Array<{
+                        /**
+                         * Action associated with the button. Unrecognized actions use native_flow.
+                         */
+                        type: 'reply' | 'url' | 'call' | 'copy' | 'select' | 'request_location' | 'native_flow';
+                        /**
+                         * Provider button identifier, when available.
+                         */
+                        id?: string;
+                        /**
+                         * Button label, when available.
+                         */
+                        text?: string;
+                        /**
+                         * Destination of a link button.
+                         */
+                        url?: string;
+                        /**
+                         * Number associated with a call button.
+                         */
+                        phone_number?: string;
+                        /**
+                         * Value offered by a copy button.
+                         */
+                        code?: string;
+                        /**
+                         * Sections of a single-choice menu.
+                         */
+                        sections?: Array<{
+                            /**
+                             * Section heading.
+                             */
+                            title?: string;
+                            /**
+                             * Highlighted section label in a native selection.
+                             */
+                            highlight_label?: string;
+                            /**
+                             * Choices in display order.
+                             */
+                            rows: Array<{
+                                /**
+                                 * Unique choice ID returned on selection.
+                                 */
+                                id: string;
+                                /**
+                                 * Choice label.
+                                 */
+                                title: string;
+                                /**
+                                 * Additional detail below the choice.
+                                 */
+                                description?: string;
+                                /**
+                                 * Heading above a native selection row.
+                                 */
+                                header?: string;
+                            }>;
+                        }>;
+                        /**
+                         * Index of the selected carousel card.
+                         */
+                        card_index?: number;
+                        /**
+                         * Native flow action name. Unknown actions are not interpreted.
+                         */
+                        name?: string;
+                    }>;
+                }>;
+                /**
+                 * The selected action on a response. For quick replies, match the ID to the button you sent. The label can differ from the message text.
+                 */
                 selected_button?: {
-                    type: 'reply' | 'url' | 'call' | 'native_flow';
+                    /**
+                     * Action associated with the button. Unrecognized actions use native_flow.
+                     */
+                    type: 'reply' | 'url' | 'call' | 'copy' | 'select' | 'request_location' | 'native_flow';
                     /**
                      * Provider button identifier, when available.
                      */
@@ -17120,14 +19548,66 @@ export type StarMessageResponses = {
                      * Button label, when available.
                      */
                     text?: string;
+                    /**
+                     * Destination of a link button.
+                     */
                     url?: string;
+                    /**
+                     * Number associated with a call button.
+                     */
                     phone_number?: string;
+                    /**
+                     * Value offered by a copy button.
+                     */
+                    code?: string;
+                    /**
+                     * Sections of a single-choice menu.
+                     */
+                    sections?: Array<{
+                        /**
+                         * Section heading.
+                         */
+                        title?: string;
+                        /**
+                         * Highlighted section label in a native selection.
+                         */
+                        highlight_label?: string;
+                        /**
+                         * Choices in display order.
+                         */
+                        rows: Array<{
+                            /**
+                             * Unique choice ID returned on selection.
+                             */
+                            id: string;
+                            /**
+                             * Choice label.
+                             */
+                            title: string;
+                            /**
+                             * Additional detail below the choice.
+                             */
+                            description?: string;
+                            /**
+                             * Heading above a native selection row.
+                             */
+                            header?: string;
+                        }>;
+                    }>;
+                    /**
+                     * Index of the selected carousel card.
+                     */
+                    card_index?: number;
                     /**
                      * Native flow action name. Unknown actions are not interpreted.
                      */
                     name?: string;
                 };
             };
+            /**
+             * True when WhatsApp displays “Open WhatsApp on your phone to view this message.” The message content is only available on the primary phone and cannot be retrieved through the API.
+             */
+            unavailable_on_linked_devices?: boolean;
             /**
              * Identifier of the media album the message belongs to. Messages sent together as one album share the same value. Can be used as `quote_id` to reply to the whole album. Absent when the message is not part of an album.
              */
@@ -17711,14 +20191,29 @@ export type StarMessageResponses = {
              */
             specifics?: {
                 /**
-                 * WhatsApp interactive content available in the received provider payload. The body is exposed in text. Supports buttons, templates and native flows; missing or unsupported payloads cannot be reconstructed. Button metadata does not imply that Unipile can execute the action.
+                 * Interactive content provided by WhatsApp. The message body is in text. Receiving an action does not imply that it can be sent or executed through the API.
                  */
                 interactive?: {
-                    type: 'buttons' | 'template' | 'native_flow' | 'response';
+                    /**
+                     * Format of the interactive message. A response represents a selection.
+                     */
+                    type: 'buttons' | 'template' | 'native_flow' | 'list' | 'carousel' | 'response';
+                    /**
+                     * Heading above the message text.
+                     */
                     title?: string;
+                    /**
+                     * Footer below the message text.
+                     */
                     footer?: string;
+                    /**
+                     * Message buttons. For card buttons, read cards[].buttons. For replies, read selected_button.
+                     */
                     buttons: Array<{
-                        type: 'reply' | 'url' | 'call' | 'native_flow';
+                        /**
+                         * Action associated with the button. Unrecognized actions use native_flow.
+                         */
+                        type: 'reply' | 'url' | 'call' | 'copy' | 'select' | 'request_location' | 'native_flow';
                         /**
                          * Provider button identifier, when available.
                          */
@@ -17727,15 +20222,182 @@ export type StarMessageResponses = {
                          * Button label, when available.
                          */
                         text?: string;
+                        /**
+                         * Destination of a link button.
+                         */
                         url?: string;
+                        /**
+                         * Number associated with a call button.
+                         */
                         phone_number?: string;
+                        /**
+                         * Value offered by a copy button.
+                         */
+                        code?: string;
+                        /**
+                         * Sections of a single-choice menu.
+                         */
+                        sections?: Array<{
+                            /**
+                             * Section heading.
+                             */
+                            title?: string;
+                            /**
+                             * Highlighted section label in a native selection.
+                             */
+                            highlight_label?: string;
+                            /**
+                             * Choices in display order.
+                             */
+                            rows: Array<{
+                                /**
+                                 * Unique choice ID returned on selection.
+                                 */
+                                id: string;
+                                /**
+                                 * Choice label.
+                                 */
+                                title: string;
+                                /**
+                                 * Additional detail below the choice.
+                                 */
+                                description?: string;
+                                /**
+                                 * Heading above a native selection row.
+                                 */
+                                header?: string;
+                            }>;
+                        }>;
+                        /**
+                         * Index of the selected carousel card.
+                         */
+                        card_index?: number;
                         /**
                          * Native flow action name. Unknown actions are not interpreted.
                          */
                         name?: string;
                     }>;
+                    /**
+                     * Location shown in the header instead of an uploaded file.
+                     */
+                    location?: {
+                        /**
+                         * Latitude in degrees.
+                         */
+                        latitude: number;
+                        /**
+                         * Longitude in degrees.
+                         */
+                        longitude: number;
+                        /**
+                         * Place name.
+                         */
+                        name?: string;
+                        /**
+                         * Street address.
+                         */
+                        address?: string;
+                    };
+                    /**
+                     * Secondary heading.
+                     */
+                    subtitle?: string;
+                    /**
+                     * Cards below the message bubble. Card header images and videos appear in attachments in display order.
+                     */
+                    cards?: Array<{
+                        /**
+                         * Card heading.
+                         */
+                        title?: string;
+                        /**
+                         * Card body.
+                         */
+                        text?: string;
+                        /**
+                         * Card footer.
+                         */
+                        footer?: string;
+                        /**
+                         * Card buttons in display order.
+                         */
+                        buttons: Array<{
+                            /**
+                             * Action associated with the button. Unrecognized actions use native_flow.
+                             */
+                            type: 'reply' | 'url' | 'call' | 'copy' | 'select' | 'request_location' | 'native_flow';
+                            /**
+                             * Provider button identifier, when available.
+                             */
+                            id?: string;
+                            /**
+                             * Button label, when available.
+                             */
+                            text?: string;
+                            /**
+                             * Destination of a link button.
+                             */
+                            url?: string;
+                            /**
+                             * Number associated with a call button.
+                             */
+                            phone_number?: string;
+                            /**
+                             * Value offered by a copy button.
+                             */
+                            code?: string;
+                            /**
+                             * Sections of a single-choice menu.
+                             */
+                            sections?: Array<{
+                                /**
+                                 * Section heading.
+                                 */
+                                title?: string;
+                                /**
+                                 * Highlighted section label in a native selection.
+                                 */
+                                highlight_label?: string;
+                                /**
+                                 * Choices in display order.
+                                 */
+                                rows: Array<{
+                                    /**
+                                     * Unique choice ID returned on selection.
+                                     */
+                                    id: string;
+                                    /**
+                                     * Choice label.
+                                     */
+                                    title: string;
+                                    /**
+                                     * Additional detail below the choice.
+                                     */
+                                    description?: string;
+                                    /**
+                                     * Heading above a native selection row.
+                                     */
+                                    header?: string;
+                                }>;
+                            }>;
+                            /**
+                             * Index of the selected carousel card.
+                             */
+                            card_index?: number;
+                            /**
+                             * Native flow action name. Unknown actions are not interpreted.
+                             */
+                            name?: string;
+                        }>;
+                    }>;
+                    /**
+                     * The selected action on a response. For quick replies, match the ID to the button you sent. The label can differ from the message text.
+                     */
                     selected_button?: {
-                        type: 'reply' | 'url' | 'call' | 'native_flow';
+                        /**
+                         * Action associated with the button. Unrecognized actions use native_flow.
+                         */
+                        type: 'reply' | 'url' | 'call' | 'copy' | 'select' | 'request_location' | 'native_flow';
                         /**
                          * Provider button identifier, when available.
                          */
@@ -17744,14 +20406,66 @@ export type StarMessageResponses = {
                          * Button label, when available.
                          */
                         text?: string;
+                        /**
+                         * Destination of a link button.
+                         */
                         url?: string;
+                        /**
+                         * Number associated with a call button.
+                         */
                         phone_number?: string;
+                        /**
+                         * Value offered by a copy button.
+                         */
+                        code?: string;
+                        /**
+                         * Sections of a single-choice menu.
+                         */
+                        sections?: Array<{
+                            /**
+                             * Section heading.
+                             */
+                            title?: string;
+                            /**
+                             * Highlighted section label in a native selection.
+                             */
+                            highlight_label?: string;
+                            /**
+                             * Choices in display order.
+                             */
+                            rows: Array<{
+                                /**
+                                 * Unique choice ID returned on selection.
+                                 */
+                                id: string;
+                                /**
+                                 * Choice label.
+                                 */
+                                title: string;
+                                /**
+                                 * Additional detail below the choice.
+                                 */
+                                description?: string;
+                                /**
+                                 * Heading above a native selection row.
+                                 */
+                                header?: string;
+                            }>;
+                        }>;
+                        /**
+                         * Index of the selected carousel card.
+                         */
+                        card_index?: number;
                         /**
                          * Native flow action name. Unknown actions are not interpreted.
                          */
                         name?: string;
                     };
                 };
+                /**
+                 * True when WhatsApp displays “Open WhatsApp on your phone to view this message.” The message content is only available on the primary phone and cannot be retrieved through the API.
+                 */
+                unavailable_on_linked_devices?: boolean;
                 /**
                  * Identifier of the media album the message belongs to. Messages sent together as one album share the same value. Can be used as `quote_id` to reply to the whole album. Absent when the message is not part of an album.
                  */
@@ -18217,14 +20931,29 @@ export type StarMessageResponses = {
              */
             specifics?: {
                 /**
-                 * WhatsApp interactive content available in the received provider payload. The body is exposed in text. Supports buttons, templates and native flows; missing or unsupported payloads cannot be reconstructed. Button metadata does not imply that Unipile can execute the action.
+                 * Interactive content provided by WhatsApp. The message body is in text. Receiving an action does not imply that it can be sent or executed through the API.
                  */
                 interactive?: {
-                    type: 'buttons' | 'template' | 'native_flow' | 'response';
+                    /**
+                     * Format of the interactive message. A response represents a selection.
+                     */
+                    type: 'buttons' | 'template' | 'native_flow' | 'list' | 'carousel' | 'response';
+                    /**
+                     * Heading above the message text.
+                     */
                     title?: string;
+                    /**
+                     * Footer below the message text.
+                     */
                     footer?: string;
+                    /**
+                     * Message buttons. For card buttons, read cards[].buttons. For replies, read selected_button.
+                     */
                     buttons: Array<{
-                        type: 'reply' | 'url' | 'call' | 'native_flow';
+                        /**
+                         * Action associated with the button. Unrecognized actions use native_flow.
+                         */
+                        type: 'reply' | 'url' | 'call' | 'copy' | 'select' | 'request_location' | 'native_flow';
                         /**
                          * Provider button identifier, when available.
                          */
@@ -18233,15 +20962,182 @@ export type StarMessageResponses = {
                          * Button label, when available.
                          */
                         text?: string;
+                        /**
+                         * Destination of a link button.
+                         */
                         url?: string;
+                        /**
+                         * Number associated with a call button.
+                         */
                         phone_number?: string;
+                        /**
+                         * Value offered by a copy button.
+                         */
+                        code?: string;
+                        /**
+                         * Sections of a single-choice menu.
+                         */
+                        sections?: Array<{
+                            /**
+                             * Section heading.
+                             */
+                            title?: string;
+                            /**
+                             * Highlighted section label in a native selection.
+                             */
+                            highlight_label?: string;
+                            /**
+                             * Choices in display order.
+                             */
+                            rows: Array<{
+                                /**
+                                 * Unique choice ID returned on selection.
+                                 */
+                                id: string;
+                                /**
+                                 * Choice label.
+                                 */
+                                title: string;
+                                /**
+                                 * Additional detail below the choice.
+                                 */
+                                description?: string;
+                                /**
+                                 * Heading above a native selection row.
+                                 */
+                                header?: string;
+                            }>;
+                        }>;
+                        /**
+                         * Index of the selected carousel card.
+                         */
+                        card_index?: number;
                         /**
                          * Native flow action name. Unknown actions are not interpreted.
                          */
                         name?: string;
                     }>;
+                    /**
+                     * Location shown in the header instead of an uploaded file.
+                     */
+                    location?: {
+                        /**
+                         * Latitude in degrees.
+                         */
+                        latitude: number;
+                        /**
+                         * Longitude in degrees.
+                         */
+                        longitude: number;
+                        /**
+                         * Place name.
+                         */
+                        name?: string;
+                        /**
+                         * Street address.
+                         */
+                        address?: string;
+                    };
+                    /**
+                     * Secondary heading.
+                     */
+                    subtitle?: string;
+                    /**
+                     * Cards below the message bubble. Card header images and videos appear in attachments in display order.
+                     */
+                    cards?: Array<{
+                        /**
+                         * Card heading.
+                         */
+                        title?: string;
+                        /**
+                         * Card body.
+                         */
+                        text?: string;
+                        /**
+                         * Card footer.
+                         */
+                        footer?: string;
+                        /**
+                         * Card buttons in display order.
+                         */
+                        buttons: Array<{
+                            /**
+                             * Action associated with the button. Unrecognized actions use native_flow.
+                             */
+                            type: 'reply' | 'url' | 'call' | 'copy' | 'select' | 'request_location' | 'native_flow';
+                            /**
+                             * Provider button identifier, when available.
+                             */
+                            id?: string;
+                            /**
+                             * Button label, when available.
+                             */
+                            text?: string;
+                            /**
+                             * Destination of a link button.
+                             */
+                            url?: string;
+                            /**
+                             * Number associated with a call button.
+                             */
+                            phone_number?: string;
+                            /**
+                             * Value offered by a copy button.
+                             */
+                            code?: string;
+                            /**
+                             * Sections of a single-choice menu.
+                             */
+                            sections?: Array<{
+                                /**
+                                 * Section heading.
+                                 */
+                                title?: string;
+                                /**
+                                 * Highlighted section label in a native selection.
+                                 */
+                                highlight_label?: string;
+                                /**
+                                 * Choices in display order.
+                                 */
+                                rows: Array<{
+                                    /**
+                                     * Unique choice ID returned on selection.
+                                     */
+                                    id: string;
+                                    /**
+                                     * Choice label.
+                                     */
+                                    title: string;
+                                    /**
+                                     * Additional detail below the choice.
+                                     */
+                                    description?: string;
+                                    /**
+                                     * Heading above a native selection row.
+                                     */
+                                    header?: string;
+                                }>;
+                            }>;
+                            /**
+                             * Index of the selected carousel card.
+                             */
+                            card_index?: number;
+                            /**
+                             * Native flow action name. Unknown actions are not interpreted.
+                             */
+                            name?: string;
+                        }>;
+                    }>;
+                    /**
+                     * The selected action on a response. For quick replies, match the ID to the button you sent. The label can differ from the message text.
+                     */
                     selected_button?: {
-                        type: 'reply' | 'url' | 'call' | 'native_flow';
+                        /**
+                         * Action associated with the button. Unrecognized actions use native_flow.
+                         */
+                        type: 'reply' | 'url' | 'call' | 'copy' | 'select' | 'request_location' | 'native_flow';
                         /**
                          * Provider button identifier, when available.
                          */
@@ -18250,14 +21146,66 @@ export type StarMessageResponses = {
                          * Button label, when available.
                          */
                         text?: string;
+                        /**
+                         * Destination of a link button.
+                         */
                         url?: string;
+                        /**
+                         * Number associated with a call button.
+                         */
                         phone_number?: string;
+                        /**
+                         * Value offered by a copy button.
+                         */
+                        code?: string;
+                        /**
+                         * Sections of a single-choice menu.
+                         */
+                        sections?: Array<{
+                            /**
+                             * Section heading.
+                             */
+                            title?: string;
+                            /**
+                             * Highlighted section label in a native selection.
+                             */
+                            highlight_label?: string;
+                            /**
+                             * Choices in display order.
+                             */
+                            rows: Array<{
+                                /**
+                                 * Unique choice ID returned on selection.
+                                 */
+                                id: string;
+                                /**
+                                 * Choice label.
+                                 */
+                                title: string;
+                                /**
+                                 * Additional detail below the choice.
+                                 */
+                                description?: string;
+                                /**
+                                 * Heading above a native selection row.
+                                 */
+                                header?: string;
+                            }>;
+                        }>;
+                        /**
+                         * Index of the selected carousel card.
+                         */
+                        card_index?: number;
                         /**
                          * Native flow action name. Unknown actions are not interpreted.
                          */
                         name?: string;
                     };
                 };
+                /**
+                 * True when WhatsApp displays “Open WhatsApp on your phone to view this message.” The message content is only available on the primary phone and cannot be retrieved through the API.
+                 */
+                unavailable_on_linked_devices?: boolean;
                 /**
                  * Identifier of the media album the message belongs to. Messages sent together as one album share the same value. Can be used as `quote_id` to reply to the whole album. Absent when the message is not part of an album.
                  */
@@ -18951,7 +21899,7 @@ export type GetEmailsListData = {
          */
         q?: string;
         /**
-         * Speed up the response by only returning the email metadata. body and body_plain are empty strings, and attachments metadata is excluded.
+         * Speed up the response by only returning the email metadata. body, body_plain, and snippet are empty strings, and attachments metadata is excluded.
          */
         meta_only?: boolean;
         /**
@@ -19034,7 +21982,7 @@ export type GetEmailsListResponses = {
              */
             body_plain: string;
             /**
-             * A short preview of the email, not its complete plain-text body. Use body_plain for the full text.
+             * A short preview of the email, not its complete plain-text body. Use body_plain for the full text. An empty string when meta_only=true.
              */
             snippet: string;
             /**
@@ -19493,7 +22441,7 @@ export type GetFolderEmailsListData = {
          */
         q?: string;
         /**
-         * Speed up the response by only returning the email metadata. body and body_plain are empty strings, and attachments metadata is excluded.
+         * Speed up the response by only returning the email metadata. body, body_plain, and snippet are empty strings, and attachments metadata is excluded.
          */
         meta_only?: boolean;
         /**
@@ -19576,7 +22524,7 @@ export type GetFolderEmailsListResponses = {
              */
             body_plain: string;
             /**
-             * A short preview of the email, not its complete plain-text body. Use body_plain for the full text.
+             * A short preview of the email, not its complete plain-text body. Use body_plain for the full text. An empty string when meta_only=true.
              */
             snippet: string;
             /**
@@ -20031,7 +22979,7 @@ export type GetThreadData = {
     };
     query?: {
         /**
-         * Speed up the response by only returning the email metadata. body and body_plain are empty strings, and attachments metadata is excluded.
+         * Speed up the response by only returning the email metadata. body, body_plain, and snippet are empty strings, and attachments metadata is excluded.
          */
         meta_only?: boolean;
     };
@@ -20071,7 +23019,7 @@ export type GetThreadResponses = {
              */
             body_plain: string;
             /**
-             * A short preview of the email, not its complete plain-text body. Use body_plain for the full text.
+             * A short preview of the email, not its complete plain-text body. Use body_plain for the full text. An empty string when meta_only=true.
              */
             snippet: string;
             /**
@@ -20545,7 +23493,7 @@ export type GetEmailData = {
     };
     query?: {
         /**
-         * Speed up the response by only returning the email metadata. body and body_plain are empty strings, and attachments metadata is excluded.
+         * Speed up the response by only returning the email metadata. body, body_plain, and snippet are empty strings, and attachments metadata is excluded.
          */
         meta_only?: boolean;
     };
@@ -20579,7 +23527,7 @@ export type GetEmailResponses = {
          */
         body_plain: string;
         /**
-         * A short preview of the email, not its complete plain-text body. Use body_plain for the full text.
+         * A short preview of the email, not its complete plain-text body. Use body_plain for the full text. An empty string when meta_only=true.
          */
         snippet: string;
         /**
@@ -21097,7 +24045,7 @@ export type ModifyEmailResponses = {
          */
         body_plain: string;
         /**
-         * A short preview of the email, not its complete plain-text body. Use body_plain for the full text.
+         * A short preview of the email, not its complete plain-text body. Use body_plain for the full text. An empty string when meta_only=true.
          */
         snippet: string;
         /**
@@ -25796,6 +28744,10 @@ export type GetUserProfileResponses = {
              * A list of sections that are temporary unavailable due to LinkedIn rate limiting.
              */
             throttled_sections?: Array<'experience' | 'education' | 'languages' | 'skills' | 'certifications' | 'volunteer_experience' | 'projects' | 'recommendations' | 'interests'>;
+            /**
+             * The full Sales Navigator profile ID, including the token used for profile lookups and InMail.
+             */
+            sales_profile_id?: string;
             recruiting_profile?: {
                 /**
                  * A list of events related to the user.
@@ -27001,12 +29953,13 @@ export type GetUserProfileResponses = {
          * - `linkedin` is LinkedIn.
          * - `instagram` is Instagram.
          * - `facebook` is Facebook.
+         * - `google_messages` is Google Messages.
          * - `google` is Google.
          * - `outlook` is Outlook.
          * - `telegram` is Telegram.
          * - `imap` is IMAP.
          */
-        provider: 'mock' | 'whatsapp' | 'linkedin' | 'google' | 'outlook' | 'imap' | 'telegram' | 'instagram' | 'facebook';
+        provider: 'mock' | 'whatsapp' | 'linkedin' | 'google_messages' | 'google' | 'outlook' | 'imap' | 'telegram' | 'instagram' | 'facebook';
         /**
          * List of user social handles.
          */
@@ -28319,12 +31272,13 @@ export type GetUserPresenceResponses = {
          * - `linkedin` is LinkedIn.
          * - `instagram` is Instagram.
          * - `facebook` is Facebook.
+         * - `google_messages` is Google Messages.
          * - `google` is Google.
          * - `outlook` is Outlook.
          * - `telegram` is Telegram.
          * - `imap` is IMAP.
          */
-        provider: 'mock' | 'whatsapp' | 'linkedin' | 'google' | 'outlook' | 'imap' | 'telegram' | 'instagram' | 'facebook';
+        provider: 'mock' | 'whatsapp' | 'linkedin' | 'google_messages' | 'google' | 'outlook' | 'imap' | 'telegram' | 'instagram' | 'facebook';
     };
 };
 
@@ -28993,7 +31947,7 @@ export type ListUserFollowersData = {
     body?: never;
     path: {
         /**
-         * The ID of the User to get the followers from. Use `me` to get the followers of the account owner.
+         * The user ID, a supported company page ID, or `me` for the connected account.
          */
         user_id: string;
         /**
@@ -34054,6 +37008,10 @@ export type CreatePostData = {
                  * The ID of the location to tag the post with.
                  */
                 location_id?: string;
+                /**
+                 * Whether to label the post as AI-generated content. The label cannot be added or removed after publication. Defaults to false.
+                 */
+                is_ai_generated?: boolean;
             };
             /**
              * Specific options to apply if the provider of the targeted account is LinkedIn.
@@ -55100,12 +58058,13 @@ export type GetCommunityChatsListResponses = {
              * - `linkedin` is LinkedIn.
              * - `instagram` is Instagram.
              * - `facebook` is Facebook.
+             * - `google_messages` is Google Messages.
              * - `google` is Google.
              * - `outlook` is Outlook.
              * - `telegram` is Telegram.
              * - `imap` is IMAP.
              */
-            provider: 'mock' | 'whatsapp' | 'linkedin' | 'google' | 'outlook' | 'imap' | 'telegram' | 'instagram' | 'facebook';
+            provider: 'mock' | 'whatsapp' | 'linkedin' | 'google_messages' | 'google' | 'outlook' | 'imap' | 'telegram' | 'instagram' | 'facebook';
             /**
              * The number of participants in the chat if the chat is a group.
              */
@@ -55189,12 +58148,13 @@ export type AddCommunityChatResponses = {
          * - `linkedin` is LinkedIn.
          * - `instagram` is Instagram.
          * - `facebook` is Facebook.
+         * - `google_messages` is Google Messages.
          * - `google` is Google.
          * - `outlook` is Outlook.
          * - `telegram` is Telegram.
          * - `imap` is IMAP.
          */
-        provider: 'mock' | 'whatsapp' | 'linkedin' | 'google' | 'outlook' | 'imap' | 'telegram' | 'instagram' | 'facebook';
+        provider: 'mock' | 'whatsapp' | 'linkedin' | 'google_messages' | 'google' | 'outlook' | 'imap' | 'telegram' | 'instagram' | 'facebook';
         /**
          * The number of participants in the chat if the chat is a group.
          */
@@ -60772,6 +63732,10 @@ export type GetClassicSearchParametersData = {
          * The limit of items to be returned. The maximum allowed value depends on the provider. This is a ceiling, not a guarantee: some providers can return fewer items than requested for a given page.
          */
         limit?: number;
+        /**
+         * A cursor used for pagination. Use `next_cursor` given by the previous page of the list.
+         */
+        cursor?: string;
     };
     url: '/v2/{account_id}/linkedin/search/parameters';
 };
@@ -60844,7 +63808,7 @@ export type PerformClassicSearchFromUrlData = {
          */
         offset?: number;
         /**
-         * The maximum number of items to return. Sales Navigator and Recruiter support up to 100 results. For Classic searches, People and Companies are limited to 10 results per page, while Jobs are limited to 50. Post searches default to 3 results, matching LinkedIn's UI, but the limit can technically be increased up to 49.
+         * The maximum number of items to return. People and Companies searches are limited to 10 results per page, while Jobs are limited to 100. Post searches default to 3 results, matching LinkedIn's UI, but the limit can technically be increased up to 49.
          */
         limit?: number;
         /**
@@ -60916,6 +63880,10 @@ export type PerformClassicSearchFromUrlResponses = {
              */
             can_send_inmail?: boolean;
             product: 'classic';
+            /**
+             * An AI-generated summary of how this person matches the search, when available.
+             */
+            ai_summary?: string;
             /**
              * The number of the followers of the User.
              */
@@ -61028,6 +63996,10 @@ export type PerformClassicSearchFromUrlResponses = {
         next_cursor?: string;
     } | {
         data: Array<{
+            /**
+             * The search reference for this job posting, when available.
+             */
+            reference_id?: string;
             object: 'JobSearchResult';
             /**
              * The ID of the Job posting.
@@ -62516,6 +65488,10 @@ export type PerformClassicPeopleSearchResponses = {
              */
             can_send_inmail?: boolean;
             product: 'classic';
+            /**
+             * An AI-generated summary of how this person matches the search, when available.
+             */
+            ai_summary?: string;
             /**
              * The number of the followers of the User.
              */
@@ -64042,18 +67018,14 @@ export type PerformClassicPostsSearchResponses = {
 export type PerformClassicPostsSearchResponse = PerformClassicPostsSearchResponses[keyof PerformClassicPostsSearchResponses];
 
 export type PerformClassicJobsSearchData = {
+    /**
+     * Structured LinkedIn Jobs filters. Retired filters and values are rejected with HTTP 401; they are never converted to keywords.
+     */
     body?: {
         /**
          * A keyword or group of keywords.
          */
         keywords?: string;
-        /**
-         * The sort method.
-         *
-         * Native filter : Sort by
-         *
-         */
-        sort_by?: 'RELEVANCE' | 'DATE';
         /**
          * The time period when the jobs should have been published.
          *
@@ -64074,14 +67046,14 @@ export type PerformClassicJobsSearchData = {
          * Native filter : Experience level
          *
          */
-        seniority?: Array<'INTERNSHIP' | 'ENTRY_LEVEL' | 'ASSOCIATE' | 'MID_SENIOR_LEVEL' | 'DIRECTOR' | 'EXECUTIVE'>;
+        seniority?: Array<'ENTRY_LEVEL' | 'SENIOR' | 'MANAGER' | 'DIRECTOR' | 'EXECUTIVE'>;
         /**
          * A list of employment statuses.
          *
          * Native filter : Job type
          *
          */
-        employment_status?: Array<'FULL_TIME' | 'PART_TIME' | 'CONTRACT' | 'TEMPORARY' | 'VOLUNTEER' | 'INTERNSHIP' | 'OTHER'>;
+        employment_status?: Array<'FULL_TIME' | 'PART_TIME' | 'CONTRACT' | 'INTERNSHIP' | 'VOLUNTEER'>;
         /**
          * A list of parameter IDs. Use <a href="https://developer.unipile.com/v2.0/reference/getclassicsearchparameters">List Search Parameters</a> with `COMPANY` type to find out the possible values.
          *
@@ -64097,40 +67069,12 @@ export type PerformClassicJobsSearchData = {
          */
         primary_location?: string;
         /**
-         * A list of parameter IDs. Use <a href="https://developer.unipile.com/v2.0/reference/getclassicsearchparameters">List Search Parameters</a> with `LOCATION` type to find out the possible values.
-         *
-         * Native filter : Location
-         *
-         */
-        location?: Array<string>;
-        /**
          * The distance radius around the location in kilometers.
          *
          * Native filter : Distance
          *
          */
         location_radius?: 0 | 8 | 16 | 40 | 80 | 160;
-        /**
-         * A list of parameter IDs. Use <a href="https://developer.unipile.com/v2.0/reference/getclassicsearchparameters">List Search Parameters</a> with `INDUSTRY` type to find out the possible values.
-         *
-         * Native filter : Industry
-         *
-         */
-        industry?: Array<string>;
-        /**
-         * A list of parameter IDs. Use <a href="https://developer.unipile.com/v2.0/reference/getclassicsearchparameters">List Search Parameters</a> with `JOB_FUNCTION` type to find out the possible values.
-         *
-         * Native filter : Job function
-         *
-         */
-        function?: Array<string>;
-        /**
-         * A list of parameter IDs. Use <a href="https://developer.unipile.com/v2.0/reference/getclassicsearchparameters">List Search Parameters</a> with `JOB_TITLE` type to find out the possible values.
-         *
-         * Native filter : Job title
-         *
-         */
-        job_title?: Array<string>;
         /**
          * Whether the application can me made directly on LinkedIn.
          *
@@ -64159,46 +67103,6 @@ export type PerformClassicJobsSearchData = {
          *
          */
         in_your_network?: boolean;
-        /**
-         * Whether the jobs accept applicants with criminal records.
-         *
-         * Native filter : Fair chance employer
-         *
-         */
-        fair_chance_employer?: boolean;
-        /**
-         * The minimum salary.
-         *
-         * Native filter : Salary
-         *
-         */
-        salary?: {
-            currency: 'USD';
-            /**
-             * The minimum amount.
-             */
-            starting_from: 40 | 60 | 80 | 100 | 120 | 140 | 160 | 180 | 200;
-        } | {
-            currency: 'AUD';
-            /**
-             * The minimum amount.
-             */
-            starting_from: 40 | 60 | 80 | 100 | 120 | 140 | 160 | 180 | 200;
-        } | {
-            currency: 'GBP';
-            /**
-             * The minimum amount.
-             */
-            starting_from: 20 | 30 | 40 | 50 | 60 | 70 | 80 | 90 | 100;
-        };
-        /**
-         * A list of benefits.
-         */
-        benefits?: Array<'MEDICAL_INSURANCE' | 'VISION_INSURANCE' | 'DENTAL_INSURANCE' | 'DISABILITY_INSURANCE' | '401(K)' | 'PENSION_PLAN' | 'PAID_MATERNITY_LEAVE' | 'PAID_PATERNITY_LEAVE' | 'COMMUTER_BENEFITS' | 'STUDENT_LOAN_ASSISTANCE' | 'TUITION_ASSISTANCE'>;
-        /**
-         * A list of commitments.
-         */
-        commitments?: Array<'CAREER_GROWTH_AND_LEARNING' | 'DIVERSITY_EQUITY_AND_INCLUSION' | 'ENVIRONMENTAL_SUSTAINABILITY' | 'SOCIAL_IMPACT' | 'WORK_LIFE_BALANCE'>;
     };
     path: {
         /**
@@ -64215,6 +67119,10 @@ export type PerformClassicJobsSearchData = {
          * The limit of items to be returned. The maximum allowed value depends on the provider. This is a ceiling, not a guarantee: some providers can return fewer items than requested for a given page.
          */
         limit?: number;
+        /**
+         * A cursor used for pagination. Use `next_cursor` given by the previous page of the list.
+         */
+        cursor?: string;
     };
     url: '/v2/{account_id}/linkedin/search/jobs';
 };
@@ -64227,6 +67135,10 @@ export type PerformClassicJobsSearchResponses = {
      */
     200: {
         data: Array<{
+            /**
+             * The search reference for this job posting, when available.
+             */
+            reference_id?: string;
             object: 'JobSearchResult';
             /**
              * The ID of the Job posting.
@@ -64332,6 +67244,10 @@ export type ListClassicUserJobPostingsData = {
          * The limit of items to be returned. The maximum allowed value depends on the provider. This is a ceiling, not a guarantee: some providers can return fewer items than requested for a given page.
          */
         limit?: number;
+        /**
+         * A cursor used for pagination. Use `next_cursor` given by the previous page of the list.
+         */
+        cursor?: string;
     };
     url: '/v2/{account_id}/linkedin/jobs';
 };
@@ -65147,6 +68063,10 @@ export type GetClassicApplicantsData = {
          * The limit of items to be returned. The maximum allowed value depends on the provider. This is a ceiling, not a guarantee: some providers can return fewer items than requested for a given page.
          */
         limit?: number;
+        /**
+         * A cursor used for pagination. Use `next_cursor` given by the previous page of the list.
+         */
+        cursor?: string;
     };
     url: '/v2/{account_id}/linkedin/jobs/{job_id}/applicants';
 };
@@ -65839,6 +68759,10 @@ export type GetRecruiterHiringProjectListData = {
          * The limit of items to be returned. The maximum allowed value depends on the provider. This is a ceiling, not a guarantee: some providers can return fewer items than requested for a given page.
          */
         limit?: number;
+        /**
+         * A cursor used for pagination. Use `next_cursor` given by the previous page of the list.
+         */
+        cursor?: string;
     };
     url: '/v2/{account_id}/linkedin/recruiter/projects';
 };
@@ -71850,6 +74774,10 @@ export type GetRecruiterJobPostingListData = {
          * The limit of items to be returned. The maximum allowed value depends on the provider. This is a ceiling, not a guarantee: some providers can return fewer items than requested for a given page.
          */
         limit?: number;
+        /**
+         * A cursor used for pagination. Use `next_cursor` given by the previous page of the list.
+         */
+        cursor?: string;
     };
     url: '/v2/{account_id}/linkedin/recruiter/jobs';
 };
@@ -74874,6 +77802,10 @@ export type GetRecruiterSearchParametersData = {
          * The limit of items to be returned. The maximum allowed value depends on the provider. This is a ceiling, not a guarantee: some providers can return fewer items than requested for a given page.
          */
         limit?: number;
+        /**
+         * A cursor used for pagination. Use `next_cursor` given by the previous page of the list.
+         */
+        cursor?: string;
     };
     url: '/v2/{account_id}/linkedin/recruiter/search/parameters';
 };
@@ -76320,6 +79252,10 @@ export type PerformSalesSearchFromUrlData = {
          * The limit of items to be returned. The maximum allowed value depends on the provider. This is a ceiling, not a guarantee: some providers can return fewer items than requested for a given page.
          */
         limit?: number;
+        /**
+         * A cursor used for pagination. Use `next_cursor` given by the previous page of the list.
+         */
+        cursor?: string;
     };
     url: '/v2/{account_id}/linkedin/sales-navigator/search';
 };
@@ -76377,6 +79313,10 @@ export type PerformSalesSearchFromUrlResponses = {
              */
             can_send_inmail?: boolean;
             product: 'sales_navigator';
+            /**
+             * The full Sales Navigator profile ID, including the token used for profile lookups and InMail.
+             */
+            sales_profile_id?: string;
             /**
              * The number of relations that you share with the User.
              */
@@ -76853,6 +79793,10 @@ export type PerformSalesSearchFromUrlResponses = {
              * Whether it is possible to send an inMail to this User.
              */
             can_send_inmail?: boolean;
+            /**
+             * The full Sales Navigator profile ID, including the token used for profile lookups and InMail.
+             */
+            sales_profile_id?: string;
             /**
              * The number of relations that you share with the User.
              */
@@ -77351,6 +80295,10 @@ export type PerformSalesSearchFromUrlResponses = {
                  */
                 can_send_inmail?: boolean;
                 /**
+                 * The full Sales Navigator profile ID, including the token used for profile lookups and InMail.
+                 */
+                sales_profile_id?: string;
+                /**
                  * The number of relations that you share with the User.
                  */
                 shared_relations_count?: number;
@@ -77697,6 +80645,10 @@ export type GetSalesSearchParametersData = {
          * The limit of items to be returned. The maximum allowed value depends on the provider. This is a ceiling, not a guarantee: some providers can return fewer items than requested for a given page.
          */
         limit?: number;
+        /**
+         * A cursor used for pagination. Use `next_cursor` given by the previous page of the list.
+         */
+        cursor?: string;
     };
     url: '/v2/{account_id}/linkedin/sales-navigator/search/parameters';
 };
@@ -78189,6 +81141,10 @@ export type PerformSalesPeopleSearchData = {
          * The limit of items to be returned. The maximum allowed value depends on the provider. This is a ceiling, not a guarantee: some providers can return fewer items than requested for a given page.
          */
         limit?: number;
+        /**
+         * A cursor used for pagination. Use `next_cursor` given by the previous page of the list.
+         */
+        cursor?: string;
     };
     url: '/v2/{account_id}/linkedin/sales-navigator/search/people';
 };
@@ -78248,6 +81204,10 @@ export type PerformSalesPeopleSearchResponses = {
              */
             can_send_inmail?: boolean;
             product: 'sales_navigator';
+            /**
+             * The full Sales Navigator profile ID, including the token used for profile lookups and InMail.
+             */
+            sales_profile_id?: string;
             /**
              * The number of relations that you share with the User.
              */
@@ -78780,6 +81740,10 @@ export type PerformSalesCompaniesSearchData = {
          * The limit of items to be returned. The maximum allowed value depends on the provider. This is a ceiling, not a guarantee: some providers can return fewer items than requested for a given page.
          */
         limit?: number;
+        /**
+         * A cursor used for pagination. Use `next_cursor` given by the previous page of the list.
+         */
+        cursor?: string;
     };
     url: '/v2/{account_id}/linkedin/sales-navigator/search/companies';
 };
@@ -78918,6 +81882,10 @@ export type GetSalesLeadListsData = {
          * The limit of items to be returned. The maximum allowed value depends on the provider. This is a ceiling, not a guarantee: some providers can return fewer items than requested for a given page.
          */
         limit?: number;
+        /**
+         * A cursor used for pagination. Use `next_cursor` given by the previous page of the list.
+         */
+        cursor?: string;
     };
     url: '/v2/{account_id}/linkedin/sales-navigator/lead-lists';
 };
@@ -79001,6 +81969,10 @@ export type BrowseSalesLeadListData = {
          * The limit of items to be returned. The maximum allowed value depends on the provider. This is a ceiling, not a guarantee: some providers can return fewer items than requested for a given page.
          */
         limit?: number;
+        /**
+         * A cursor used for pagination. Use `next_cursor` given by the previous page of the list.
+         */
+        cursor?: string;
     };
     url: '/v2/{account_id}/linkedin/sales-navigator/lead-lists/{list_id}';
 };
@@ -79058,6 +82030,10 @@ export type BrowseSalesLeadListResponses = {
              * Whether it is possible to send an inMail to this User.
              */
             can_send_inmail?: boolean;
+            /**
+             * The full Sales Navigator profile ID, including the token used for profile lookups and InMail.
+             */
+            sales_profile_id?: string;
             /**
              * The number of relations that you share with the User.
              */
@@ -79468,6 +82444,10 @@ export type GetSalesAccountListsData = {
          * The limit of items to be returned. The maximum allowed value depends on the provider. This is a ceiling, not a guarantee: some providers can return fewer items than requested for a given page.
          */
         limit?: number;
+        /**
+         * A cursor used for pagination. Use `next_cursor` given by the previous page of the list.
+         */
+        cursor?: string;
     };
     url: '/v2/{account_id}/linkedin/sales-navigator/account-lists';
 };
@@ -79561,6 +82541,10 @@ export type BrowseSalesAccountListData = {
          * The limit of items to be returned. The maximum allowed value depends on the provider. This is a ceiling, not a guarantee: some providers can return fewer items than requested for a given page.
          */
         limit?: number;
+        /**
+         * A cursor used for pagination. Use `next_cursor` given by the previous page of the list.
+         */
+        cursor?: string;
     };
     url: '/v2/{account_id}/linkedin/sales-navigator/account-lists/{list_id}';
 };
@@ -79712,6 +82696,10 @@ export type BrowseSalesAccountListResponses = {
                  * Whether it is possible to send an inMail to this User.
                  */
                 can_send_inmail?: boolean;
+                /**
+                 * The full Sales Navigator profile ID, including the token used for profile lookups and InMail.
+                 */
+                sales_profile_id?: string;
                 /**
                  * The number of relations that you share with the User.
                  */
@@ -81501,6 +84489,3497 @@ export type SearchInstagramHashtagsResponses = {
 
 export type SearchInstagramHashtagsResponse = SearchInstagramHashtagsResponses[keyof SearchInstagramHashtagsResponses];
 
+export type GetWhatsappChannelsListData = {
+    body?: never;
+    path: {
+        /**
+         * ID of the Account (acc_xxx) to call the method on behalf of.
+         */
+        account_id: string;
+    };
+    query?: {
+        /**
+         * An offset used for pagination, if supported by the provider, else use `cursor`.
+         */
+        offset?: number;
+        /**
+         * A cursor used for pagination. If supported by the provider, use `next_cursor` given by the previous page of the list, else use `offset`.
+         */
+        cursor?: string;
+        /**
+         * The limit of items to be returned. The maximum allowed value depends on the provider. This is a ceiling, not a guarantee: some providers can return fewer items than requested for a given page.
+         */
+        limit?: number;
+    };
+    url: '/v2/{account_id}/whatsapp/channels';
+};
+
+export type GetWhatsappChannelsListResponses = {
+    /**
+     * A page of WhatsApp channels.
+     */
+    200: {
+        data: Array<{
+            /**
+             * Identifies a WhatsApp channel.
+             */
+            object: 'WhatsappChannel';
+            /**
+             * The WhatsApp channel ID returned by List WhatsApp Channels.
+             */
+            id: string;
+            /**
+             * The channel name, when available.
+             */
+            name?: string;
+            /**
+             * The channel description, when available.
+             */
+            description?: string;
+            /**
+             * Whether the account is known to have permission to publish messages in this channel.
+             */
+            can_publish: boolean;
+        }>;
+        /**
+         * Total number of results if supported by the provider.
+         */
+        total_count?: number;
+        /**
+         * Cursor to get the next page of results if supported. Else use `offset`.
+         */
+        next_cursor?: string;
+    };
+};
+
+export type GetWhatsappChannelsListResponse = GetWhatsappChannelsListResponses[keyof GetWhatsappChannelsListResponses];
+
+export type GetWhatsappChannelData = {
+    body?: never;
+    path: {
+        /**
+         * The WhatsApp channel ID returned by List WhatsApp Channels.
+         */
+        channel_id: string;
+        /**
+         * ID of the Account (acc_xxx) to call the method on behalf of.
+         */
+        account_id: string;
+    };
+    query?: never;
+    url: '/v2/{account_id}/whatsapp/channels/{channel_id}';
+};
+
+export type GetWhatsappChannelResponses = {
+    /**
+     * A WhatsApp channel followed or administered by the account.
+     */
+    200: {
+        /**
+         * Identifies a WhatsApp channel.
+         */
+        object: 'WhatsappChannel';
+        /**
+         * The WhatsApp channel ID returned by List WhatsApp Channels.
+         */
+        id: string;
+        /**
+         * The channel name, when available.
+         */
+        name?: string;
+        /**
+         * The channel description, when available.
+         */
+        description?: string;
+        /**
+         * Whether the account is known to have permission to publish messages in this channel.
+         */
+        can_publish: boolean;
+    };
+};
+
+export type GetWhatsappChannelResponse = GetWhatsappChannelResponses[keyof GetWhatsappChannelResponses];
+
+export type GetWhatsappChannelMessagesListData = {
+    body?: never;
+    path: {
+        /**
+         * The WhatsApp channel ID returned by List WhatsApp Channels.
+         */
+        channel_id: string;
+        /**
+         * ID of the Account (acc_xxx) to call the method on behalf of.
+         */
+        account_id: string;
+    };
+    query?: {
+        /**
+         * Filter to only return messages sent before the given timestamp (exclusive). Must use a supported date-time format. See [supported date formats](https://developer.unipile.com/v2.0/reference/api-usage#dates).
+         */
+        before?: string;
+        /**
+         * Filter to only return messages sent after the given timestamp (exclusive). Must use a supported date-time format. See [supported date formats](https://developer.unipile.com/v2.0/reference/api-usage#dates).
+         */
+        after?: string;
+        /**
+         * Filter to only return messages sent by the given User.
+         */
+        user_id?: string;
+        /**
+         * An offset used for pagination, if supported by the provider, else use `cursor`.
+         */
+        offset?: number;
+        /**
+         * A cursor used for pagination. If supported by the provider, use `next_cursor` given by the previous page of the list, else use `offset`.
+         */
+        cursor?: string;
+        /**
+         * The limit of items to be returned. The maximum allowed value depends on the provider. This is a ceiling, not a guarantee: some providers can return fewer items than requested for a given page.
+         */
+        limit?: number;
+    };
+    url: '/v2/{account_id}/whatsapp/channels/{channel_id}/messages';
+};
+
+export type GetWhatsappChannelMessagesListResponses = {
+    /**
+     * Default Response
+     */
+    200: {
+        data: Array<{
+            object: 'Message';
+            /**
+             * The unique identifier of the message for the provider.
+             */
+            id: string;
+            /**
+             * The text content of the message.
+             */
+            text?: string;
+            /**
+             * Location shared in the message.
+             */
+            location?: {
+                /**
+                 * Latitude of the shared position, in degrees.
+                 */
+                latitude: number;
+                /**
+                 * Longitude of the shared position, in degrees.
+                 */
+                longitude: number;
+                /**
+                 * Name of the shared place, when available.
+                 */
+                name?: string;
+                /**
+                 * Address of the shared place, when available.
+                 */
+                address?: string;
+                /**
+                 * Whether the position was shared as a live location.
+                 */
+                is_live: boolean;
+            };
+            /**
+             * Poll created by the message. Votes are not included.
+             */
+            poll?: {
+                /**
+                 * Question asked by the poll.
+                 */
+                question: string;
+                /**
+                 * Options offered by the poll, in order.
+                 */
+                options: Array<string>;
+                /**
+                 * Maximum number of options a participant can select. 0 means there is no limit.
+                 */
+                selectable_count: number;
+            };
+            /**
+             * The ID of the user who sent the message.
+             */
+            sender_id: string;
+            /**
+             * The ID of the chat where the message was sent.
+             */
+            chat_id: string;
+            /**
+             * The timestamp of the message. Uses ISO 8601 UTC datetime (YYYY-MM-DDTHH:MM:SS.sssZ).
+             */
+            timestamp: string;
+            /**
+             * Is the current user the sender of the message.
+             */
+            is_sender: boolean;
+            /**
+             * Is the message hidden. Hidden messages are usually not displayed in the chat but can be as last message is chats list.
+             */
+            is_hidden: boolean;
+            /**
+             * Is the message seen by a participant other than its sender.
+             */
+            is_seen: boolean;
+            /**
+             * Is the message delivered to the other participants.
+             */
+            is_delivered: boolean;
+            /**
+             * Is the message deleted. Some providers show the message as deleted in the chat.
+             */
+            is_deleted: boolean;
+            /**
+             * Is the message edited. Some providers adds an "edited" mark on the message in the chat.
+             */
+            is_edited: boolean;
+            /**
+             * Is the message pinned. Pinned messages are usually displayed at the top of the chat.
+             */
+            is_pinned: boolean;
+            /**
+             * Whether the account has starred the message. This state is private to the account. Absent when unavailable or unsupported.
+             */
+            is_starred?: boolean;
+            /**
+             * Is the message an event. Events are special messages that are not displayed in the chat but can be used to trigger actions.
+             */
+            is_event: boolean;
+            /**
+             * Is the message mentionning the current user. Usually to notify.
+             */
+            is_mentionned: boolean;
+            /**
+             * How the ephemeral content of this message may be viewed: `once` for a single opening, `replayable` when the sender allowed it to be opened again.
+             * Absent when the message is not ephemeral at all - a provider that does not expose the notion, or content the sender chose to keep in the conversation.
+             * Depending on the provider the media may never be delivered: WhatsApp only ever serves it to the phone that owns the account, in which case the attachment is reported with `is_unavailable` and cannot be downloaded.
+             */
+            view_mode?: 'once' | 'replayable';
+            /**
+             * Is the message part of a disappearing conversation, where the provider automatically deletes messages for every participant once the conversation retention delay has elapsed.
+             * Absent when the provider does not expose the notion.
+             * This describes the retention of the conversation the message belongs to, and is distinct from `view_mode`, which describes a single piece of content the recipient may only open a limited number of times.
+             */
+            is_disappearing?: boolean;
+            /**
+             * The date at which a disappearing message is automatically deleted. Uses ISO 8601 UTC datetime (YYYY-MM-DDTHH:MM:SS.sssZ).
+             * Absent when the message is not disappearing, or when the provider does not expose enough information to determine the date.
+             */
+            expires_at?: string;
+            /**
+             * The type of message event.
+             * 0 : Unknown (Not implemented)
+             * 1 : Chat name update
+             * 2 : Chat description update
+             * 3 : New participant added to the chat group
+             * 4 : Participant kicked or left the chat group
+             * 5 : A message is pinned
+             * 6 : Permissions have been updated
+             * 7 : Participant was promoted or demoted
+             * 8 : Reaction
+             * 9 : Call Missed
+             * 10 : Call Started
+             * 11 : Call Ended
+             * 12 : Call Rejected
+             * 13 : Scheduled Call Created
+             * 14 : Scheduled Call Cancelled
+             * 15 : Scheduled Call Started
+             * 16 : Announcement
+             * 17 : Content mention
+             *
+             */
+            event_type?: 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15 | 16 | 17;
+            event_metadata?: {
+                /**
+                 * ID of the participant who left or was removed from the group.
+                 */
+                user_id?: string;
+                /**
+                 * Name of the participant who left or was removed from the group.
+                 */
+                user_name?: string;
+                /**
+                 * Specifies whether the participant left voluntarily or was removed by an admin.
+                 */
+                reason: 'left' | 'kicked' | 'unknown';
+            } | {
+                /**
+                 * The updated title.
+                 */
+                title: string;
+            } | {
+                /**
+                 * The updated description.
+                 */
+                description?: string;
+            } | {
+                /**
+                 * Unique identifier of the call.
+                 */
+                call_id?: string;
+                /**
+                 * Indicates whether the call is a video call.
+                 */
+                is_video: boolean;
+                /**
+                 * The link used to join the call.
+                 */
+                link?: string;
+                /**
+                 * Start date and time of the call in ISO format.
+                 */
+                start?: string;
+                /**
+                 * End date and time of the call in ISO format.
+                 */
+                end?: string;
+                /**
+                 * Duration of the call in seconds (if applicable).
+                 */
+                duration?: number;
+            } | {
+                /**
+                 * Unique identifier of the call.
+                 */
+                call_id?: string;
+                /**
+                 * Indicates whether the call is a video call.
+                 */
+                is_video: boolean;
+                /**
+                 * The link used to join the call.
+                 */
+                link?: string;
+                /**
+                 * Start date and time of the call in ISO format.
+                 */
+                start?: string;
+                /**
+                 * End date and time of the call in ISO format.
+                 */
+                end?: string;
+                /**
+                 * Duration of the call in seconds (if available).
+                 */
+                duration?: number;
+            } | {
+                /**
+                 * Unique identifier of the call.
+                 */
+                call_id?: string;
+                /**
+                 * Indicates whether the call is a video call.
+                 */
+                is_video: boolean;
+                /**
+                 * The link used to join the call.
+                 */
+                link?: string;
+                /**
+                 * Start date and time of the call in ISO 8601 format.
+                 */
+                start?: string;
+            } | {
+                /**
+                 * Unique identifier of the call.
+                 */
+                call_id?: string;
+                /**
+                 * Indicates whether the call is a video call.
+                 */
+                is_video: boolean;
+                /**
+                 * The link used to join the call.
+                 */
+                link?: string;
+                /**
+                 * Expected start date and time of the call in ISO format.
+                 */
+                start: string;
+                /**
+                 * Expected end date and time of the call in ISO format.
+                 */
+                end?: string;
+                /**
+                 * Expected call duration in seconds.
+                 */
+                duration?: number;
+            } | {
+                /**
+                 * Unique identifier of the call.
+                 */
+                call_id?: string;
+                /**
+                 * Indicates whether the call is a video call.
+                 */
+                is_video: boolean;
+                /**
+                 * The link used to join the call.
+                 */
+                link?: string;
+                /**
+                 * Expected start date and time of the call in ISO format.
+                 */
+                start: string;
+                /**
+                 * Expected end date and time of the call in ISO format.
+                 */
+                end?: string;
+                /**
+                 * Expected duration of the call in seconds
+                 */
+                duration?: number;
+            } | {
+                /**
+                 * Unique identifier of the call.
+                 */
+                call_id?: string;
+                /**
+                 * Indicates whether the call is a video call.
+                 */
+                is_video: boolean;
+                /**
+                 * The link used to join the call.
+                 */
+                link?: string;
+                /**
+                 * Start date and time of the call in ISO format.
+                 */
+                start: string;
+                /**
+                 * Expected end date and time of the call in ISO format.
+                 */
+                end?: string;
+                /**
+                 * Duration of the call in seconds
+                 */
+                duration?: number;
+            } | {
+                /**
+                 * ID of the message that was pinned or unpinned.
+                 */
+                message_id?: string;
+                /**
+                 * Indicates whether the message is pinned (true) or unpinned (false).
+                 */
+                is_pin: boolean;
+                /**
+                 * Duration for which the message remains pinned, if applicable.
+                 */
+                duration?: number;
+            } | {
+                /**
+                 * The invitation link used to join the group.
+                 */
+                link?: string;
+                /**
+                 * ID of the participant who joined the group.
+                 */
+                user_id: string;
+            } | {
+                /**
+                 * ID of the participant whose role was updated.
+                 */
+                user_id: string;
+                /**
+                 * The type of role change applied to the participant.
+                 */
+                reason: 'promoted' | 'demoted' | 'unknown';
+            } | {
+                /**
+                 * The updated subject.
+                 */
+                subject?: string;
+            } | {
+                /**
+                 * The reaction added or removed.
+                 */
+                reaction: string;
+                /**
+                 * Specifies whether the reaction was added or removed.
+                 */
+                reason: 'added' | 'removed';
+                /**
+                 * ID of the message to which the reaction was added or removed.
+                 */
+                message_id: string;
+            };
+            /**
+             * Content Relation
+             */
+            content_relation?: {
+                /**
+                 * How this message relates to a piece of shared content: a normal reply to it, or a provider-generated notice that the current user was mentioned in it.
+                 */
+                type: 'reply_to' | 'mentioned_in';
+                /**
+                 * The id of this message's shared-content attachment describing the related content, when the provider still makes it available. Absent once the content is no longer retrievable (e.g. an expired story) but the relation is still known.
+                 */
+                attachment_id?: string;
+            };
+            /**
+             * A list of reactions to the element.
+             */
+            reactions_counter: Array<{
+                /**
+                 * Value of the reaction. Usually an emoji unicode.
+                 */
+                reaction: string;
+                /**
+                 * The total count of this reaction.
+                 */
+                count: number;
+            }>;
+            /**
+             * The user who sent the message.
+             */
+            sender?: {
+                /**
+                 * Unique identifier of the user for the provider. Usually an internal identifier used by the API only.
+                 */
+                id: string;
+                object: 'User';
+                /**
+                 * Type of the user
+                 * - `individual` is an individual user.
+                 * - `organization` is an organization / business entity.
+                 * - `other` is an other type of entity.
+                 */
+                type: 'individual' | 'organization' | 'other';
+                /**
+                 * Public identifier of the user for the provider. Usually a shareable tag visible in urls and profiles.
+                 */
+                public_identifier?: string;
+                /**
+                 * Display name of the user as exposed by the provider.
+                 */
+                display_name: string;
+                /**
+                 * First name of the user.
+                 */
+                first_name?: string;
+                /**
+                 * Last name of the user.
+                 */
+                last_name?: string;
+                /**
+                 * Public url to the profile of the user.
+                 */
+                profile_url?: string;
+                /**
+                 * Public url to the profile picture of the user.
+                 */
+                public_picture_url?: string;
+                /**
+                 * Private url to download the profile picture of the user. This url require authentication.
+                 */
+                private_picture_download_url?: string;
+                /**
+                 * Description of the user.
+                 */
+                description?: string;
+                /**
+                 * Provider-specific user data.
+                 */
+                specifics?: unknown;
+            };
+            /**
+             * The provider's of the Account.
+             * - `mock` is mock.
+             * - `whatsapp` is WhatsApp.
+             * - `linkedin` is LinkedIn.
+             * - `instagram` is Instagram.
+             * - `facebook` is Facebook.
+             * - `google_messages` is Google Messages.
+             * - `google` is Google.
+             * - `outlook` is Outlook.
+             * - `telegram` is Telegram.
+             * - `imap` is IMAP.
+             */
+            provider: 'mock' | 'whatsapp' | 'linkedin' | 'google_messages' | 'google' | 'outlook' | 'imap' | 'telegram' | 'instagram' | 'facebook';
+            /**
+             * List of message attachments.
+             */
+            attachments: Array<{
+                object: 'Attachment';
+                /**
+                 * The unique identifier of the attachment.
+                 */
+                id: string;
+                /**
+                 * The size of the attachment in bytes.
+                 */
+                file_size?: number;
+                /**
+                 * Is the attachment inline in the content.
+                 */
+                is_inline: boolean;
+                /**
+                 * Reserved for email attachments. The Content-ID (CID) used to reference the attachment inline in the email HTML body via `cid:`. Provided without the surrounding angle brackets.
+                 */
+                content_id?: string;
+                /**
+                 * The attachment is not available for download because it was removed from provider servers.
+                 */
+                is_unavailable?: boolean;
+                /**
+                 * The MIME type of the attachment.
+                 */
+                mimetype: string;
+                /**
+                 * The URL to download the attachment.
+                 */
+                url: string;
+                /**
+                 * The URL expiration timestamp. Uses ISO 8601 UTC datetime (YYYY-MM-DDTHH:MM:SS.sssZ).
+                 */
+                url_expires_at?: string;
+                /**
+                 * The file content encoded as base64, when available directly without an additional download.
+                 */
+                content?: string;
+                type: 'audio';
+                /**
+                 * The duration of the audio in seconds.
+                 */
+                duration?: number;
+                /**
+                 * The audio is a voice note (should be displayed differently)
+                 */
+                voice_note: boolean;
+                /**
+                 * The waveform of the voice note, as a list of amplitude values between 0 and 100.
+                 */
+                waveform?: Array<number>;
+            } | {
+                object: 'Attachment';
+                /**
+                 * The unique identifier of the attachment.
+                 */
+                id: string;
+                /**
+                 * The size of the attachment in bytes.
+                 */
+                file_size?: number;
+                /**
+                 * Is the attachment inline in the content.
+                 */
+                is_inline: boolean;
+                /**
+                 * Reserved for email attachments. The Content-ID (CID) used to reference the attachment inline in the email HTML body via `cid:`. Provided without the surrounding angle brackets.
+                 */
+                content_id?: string;
+                /**
+                 * The attachment is not available for download because it was removed from provider servers.
+                 */
+                is_unavailable?: boolean;
+                /**
+                 * The MIME type of the attachment.
+                 */
+                mimetype: string;
+                /**
+                 * The URL to download the attachment.
+                 */
+                url: string;
+                /**
+                 * The URL expiration timestamp. Uses ISO 8601 UTC datetime (YYYY-MM-DDTHH:MM:SS.sssZ).
+                 */
+                url_expires_at?: string;
+                /**
+                 * The file content encoded as base64, when available directly without an additional download.
+                 */
+                content?: string;
+                type: 'img';
+                /**
+                 * The size of the image in pixels.
+                 */
+                size?: {
+                    height: number;
+                    width: number;
+                };
+                /**
+                 * The image is a sticker (should be displayed differently)
+                 */
+                sticker: boolean;
+            } | {
+                object: 'Attachment';
+                /**
+                 * The unique identifier of the attachment.
+                 */
+                id: string;
+                /**
+                 * The size of the attachment in bytes.
+                 */
+                file_size?: number;
+                /**
+                 * Is the attachment inline in the content.
+                 */
+                is_inline: boolean;
+                /**
+                 * Reserved for email attachments. The Content-ID (CID) used to reference the attachment inline in the email HTML body via `cid:`. Provided without the surrounding angle brackets.
+                 */
+                content_id?: string;
+                /**
+                 * The attachment is not available for download because it was removed from provider servers.
+                 */
+                is_unavailable?: boolean;
+                /**
+                 * The MIME type of the attachment.
+                 */
+                mimetype: string;
+                /**
+                 * The URL to download the attachment.
+                 */
+                url: string;
+                /**
+                 * The URL expiration timestamp. Uses ISO 8601 UTC datetime (YYYY-MM-DDTHH:MM:SS.sssZ).
+                 */
+                url_expires_at?: string;
+                /**
+                 * The file content encoded as base64, when available directly without an additional download.
+                 */
+                content?: string;
+                type: 'video';
+                /**
+                 * The duration of the video in seconds.
+                 */
+                duration?: number;
+                /**
+                 * The size of the video in pixels.
+                 */
+                size: {
+                    height: number;
+                    width: number;
+                };
+                /**
+                 * The video is a GIF (should be displayed differently)
+                 */
+                gif: boolean;
+            } | {
+                object: 'Attachment';
+                /**
+                 * The unique identifier of the attachment.
+                 */
+                id: string;
+                /**
+                 * The size of the attachment in bytes.
+                 */
+                file_size?: number;
+                /**
+                 * Is the attachment inline in the content.
+                 */
+                is_inline: boolean;
+                /**
+                 * Reserved for email attachments. The Content-ID (CID) used to reference the attachment inline in the email HTML body via `cid:`. Provided without the surrounding angle brackets.
+                 */
+                content_id?: string;
+                /**
+                 * The attachment is not available for download because it was removed from provider servers.
+                 */
+                is_unavailable?: boolean;
+                /**
+                 * The MIME type of the attachment.
+                 */
+                mimetype: string;
+                /**
+                 * The URL to download the attachment.
+                 */
+                url: string;
+                /**
+                 * The URL expiration timestamp. Uses ISO 8601 UTC datetime (YYYY-MM-DDTHH:MM:SS.sssZ).
+                 */
+                url_expires_at?: string;
+                /**
+                 * The file content encoded as base64, when available directly without an additional download.
+                 */
+                content?: string;
+                type: 'file';
+                /**
+                 * The name of the file, including the extension.
+                 */
+                filename: string;
+            } | {
+                object: 'Attachment';
+                /**
+                 * The unique identifier of the attachment.
+                 */
+                id: string;
+                /**
+                 * The size of the attachment in bytes.
+                 */
+                file_size?: number;
+                /**
+                 * Is the attachment inline in the content.
+                 */
+                is_inline: boolean;
+                /**
+                 * Reserved for email attachments. The Content-ID (CID) used to reference the attachment inline in the email HTML body via `cid:`. Provided without the surrounding angle brackets.
+                 */
+                content_id?: string;
+                /**
+                 * The attachment is not available for download because it was removed from provider servers.
+                 */
+                is_unavailable?: boolean;
+                /**
+                 * The MIME type of the attachment.
+                 */
+                mimetype: string;
+                /**
+                 * The URL of the shared content.
+                 */
+                url: string;
+                /**
+                 * The URL expiration timestamp. Uses ISO 8601 UTC datetime (YYYY-MM-DDTHH:MM:SS.sssZ).
+                 */
+                url_expires_at?: string;
+                /**
+                 * The file content encoded as base64, when available directly without an additional download.
+                 */
+                content?: string;
+                type: 'shared_content';
+                /**
+                 * The type of content being shared.
+                 */
+                media_type: 'post' | 'story' | 'url' | 'reel' | 'job_posting';
+                /**
+                 * The author of the shared content, if applicable.
+                 */
+                author?: string;
+                /**
+                 * A brief description of the shared content.
+                 */
+                description?: string;
+            } | {
+                object: 'Attachment';
+                /**
+                 * The unique identifier of the attachment.
+                 */
+                id: string;
+                /**
+                 * The size of the attachment in bytes.
+                 */
+                file_size?: number;
+                /**
+                 * Is the attachment inline in the content.
+                 */
+                is_inline: boolean;
+                /**
+                 * Reserved for email attachments. The Content-ID (CID) used to reference the attachment inline in the email HTML body via `cid:`. Provided without the surrounding angle brackets.
+                 */
+                content_id?: string;
+                /**
+                 * The attachment is not available for download because it was removed from provider servers.
+                 */
+                is_unavailable?: boolean;
+                /**
+                 * The MIME type of the attachment.
+                 */
+                mimetype: string;
+                /**
+                 * The URL to download the attachment.
+                 */
+                url: string;
+                /**
+                 * The URL expiration timestamp. Uses ISO 8601 UTC datetime (YYYY-MM-DDTHH:MM:SS.sssZ).
+                 */
+                url_expires_at?: string;
+                /**
+                 * The file content encoded as base64, when available directly without an additional download.
+                 */
+                content?: string;
+                type: 'contact_card';
+                /**
+                 * The name of the shared contact.
+                 */
+                display_name?: string;
+                /**
+                 * The organization of the shared contact.
+                 */
+                organization?: string;
+                /**
+                 * The phone numbers of the shared contact.
+                 */
+                phones: Array<{
+                    /**
+                     * The phone number of the shared contact.
+                     */
+                    number: string;
+                    /**
+                     * The label of the phone number, as set by the contact owner (CELL, WORK, ...).
+                     */
+                    type?: string;
+                }>;
+                /**
+                 * The email addresses of the shared contact.
+                 */
+                emails: Array<{
+                    /**
+                     * The email address of the shared contact.
+                     */
+                    address: string;
+                    /**
+                     * The label of the email address, as set by the contact owner (HOME, WORK, ...).
+                     */
+                    type?: string;
+                }>;
+            }>;
+            /**
+             * List of message hyperlinks.
+             */
+            hyperlinks: Array<{
+                /**
+                 * The URL the link points to.
+                 */
+                url: string;
+                /**
+                 * The index in the body where the link starts.
+                 */
+                starts_at: number;
+                /**
+                 * The number of characters in the body that make up the link, starting at the `starts_at` index.
+                 */
+                length: number;
+            }>;
+            /**
+             * List of the users mentioned in the message body. A mention the provider delivered as plain text is not listed.
+             */
+            mentions: Array<{
+                /**
+                 * ID of the mentioned user, which can be used to mention them when sending a message. Absent when the provider reports the mention without an identifier, or when the mention addresses the whole chat rather than a user.
+                 */
+                user_id?: string;
+                /**
+                 * Public profile URL of the mentioned user. Absent when the provider exposes no public profile for them.
+                 */
+                url?: string;
+                /**
+                 * The index in the body where the mention starts.
+                 */
+                start: number;
+                /**
+                 * The number of characters in the body that make up the mention, starting at the `start` index.
+                 */
+                length: number;
+            }>;
+            /**
+             * The quoted message.
+             */
+            quoted?: {
+                object: 'QuotedMessage';
+                /**
+                 * The unique identifier of the message for the provider.
+                 */
+                id: string;
+                /**
+                 * The text content of the message.
+                 */
+                text?: string;
+                specifics?: unknown;
+                /**
+                 * List of message attachments.
+                 */
+                attachments: Array<{
+                    object: 'Attachment';
+                    /**
+                     * The unique identifier of the attachment.
+                     */
+                    id: string;
+                    /**
+                     * The size of the attachment in bytes.
+                     */
+                    file_size?: number;
+                    /**
+                     * Is the attachment inline in the content.
+                     */
+                    is_inline: boolean;
+                    /**
+                     * Reserved for email attachments. The Content-ID (CID) used to reference the attachment inline in the email HTML body via `cid:`. Provided without the surrounding angle brackets.
+                     */
+                    content_id?: string;
+                    /**
+                     * The attachment is not available for download because it was removed from provider servers.
+                     */
+                    is_unavailable?: boolean;
+                    /**
+                     * The MIME type of the attachment.
+                     */
+                    mimetype: string;
+                    /**
+                     * The URL to download the attachment.
+                     */
+                    url: string;
+                    /**
+                     * The URL expiration timestamp. Uses ISO 8601 UTC datetime (YYYY-MM-DDTHH:MM:SS.sssZ).
+                     */
+                    url_expires_at?: string;
+                    /**
+                     * The file content encoded as base64, when available directly without an additional download.
+                     */
+                    content?: string;
+                    type: 'audio';
+                    /**
+                     * The duration of the audio in seconds.
+                     */
+                    duration?: number;
+                    /**
+                     * The audio is a voice note (should be displayed differently)
+                     */
+                    voice_note: boolean;
+                    /**
+                     * The waveform of the voice note, as a list of amplitude values between 0 and 100.
+                     */
+                    waveform?: Array<number>;
+                } | {
+                    object: 'Attachment';
+                    /**
+                     * The unique identifier of the attachment.
+                     */
+                    id: string;
+                    /**
+                     * The size of the attachment in bytes.
+                     */
+                    file_size?: number;
+                    /**
+                     * Is the attachment inline in the content.
+                     */
+                    is_inline: boolean;
+                    /**
+                     * Reserved for email attachments. The Content-ID (CID) used to reference the attachment inline in the email HTML body via `cid:`. Provided without the surrounding angle brackets.
+                     */
+                    content_id?: string;
+                    /**
+                     * The attachment is not available for download because it was removed from provider servers.
+                     */
+                    is_unavailable?: boolean;
+                    /**
+                     * The MIME type of the attachment.
+                     */
+                    mimetype: string;
+                    /**
+                     * The URL to download the attachment.
+                     */
+                    url: string;
+                    /**
+                     * The URL expiration timestamp. Uses ISO 8601 UTC datetime (YYYY-MM-DDTHH:MM:SS.sssZ).
+                     */
+                    url_expires_at?: string;
+                    /**
+                     * The file content encoded as base64, when available directly without an additional download.
+                     */
+                    content?: string;
+                    type: 'img';
+                    /**
+                     * The size of the image in pixels.
+                     */
+                    size?: {
+                        height: number;
+                        width: number;
+                    };
+                    /**
+                     * The image is a sticker (should be displayed differently)
+                     */
+                    sticker: boolean;
+                } | {
+                    object: 'Attachment';
+                    /**
+                     * The unique identifier of the attachment.
+                     */
+                    id: string;
+                    /**
+                     * The size of the attachment in bytes.
+                     */
+                    file_size?: number;
+                    /**
+                     * Is the attachment inline in the content.
+                     */
+                    is_inline: boolean;
+                    /**
+                     * Reserved for email attachments. The Content-ID (CID) used to reference the attachment inline in the email HTML body via `cid:`. Provided without the surrounding angle brackets.
+                     */
+                    content_id?: string;
+                    /**
+                     * The attachment is not available for download because it was removed from provider servers.
+                     */
+                    is_unavailable?: boolean;
+                    /**
+                     * The MIME type of the attachment.
+                     */
+                    mimetype: string;
+                    /**
+                     * The URL to download the attachment.
+                     */
+                    url: string;
+                    /**
+                     * The URL expiration timestamp. Uses ISO 8601 UTC datetime (YYYY-MM-DDTHH:MM:SS.sssZ).
+                     */
+                    url_expires_at?: string;
+                    /**
+                     * The file content encoded as base64, when available directly without an additional download.
+                     */
+                    content?: string;
+                    type: 'video';
+                    /**
+                     * The duration of the video in seconds.
+                     */
+                    duration?: number;
+                    /**
+                     * The size of the video in pixels.
+                     */
+                    size: {
+                        height: number;
+                        width: number;
+                    };
+                    /**
+                     * The video is a GIF (should be displayed differently)
+                     */
+                    gif: boolean;
+                } | {
+                    object: 'Attachment';
+                    /**
+                     * The unique identifier of the attachment.
+                     */
+                    id: string;
+                    /**
+                     * The size of the attachment in bytes.
+                     */
+                    file_size?: number;
+                    /**
+                     * Is the attachment inline in the content.
+                     */
+                    is_inline: boolean;
+                    /**
+                     * Reserved for email attachments. The Content-ID (CID) used to reference the attachment inline in the email HTML body via `cid:`. Provided without the surrounding angle brackets.
+                     */
+                    content_id?: string;
+                    /**
+                     * The attachment is not available for download because it was removed from provider servers.
+                     */
+                    is_unavailable?: boolean;
+                    /**
+                     * The MIME type of the attachment.
+                     */
+                    mimetype: string;
+                    /**
+                     * The URL to download the attachment.
+                     */
+                    url: string;
+                    /**
+                     * The URL expiration timestamp. Uses ISO 8601 UTC datetime (YYYY-MM-DDTHH:MM:SS.sssZ).
+                     */
+                    url_expires_at?: string;
+                    /**
+                     * The file content encoded as base64, when available directly without an additional download.
+                     */
+                    content?: string;
+                    type: 'file';
+                    /**
+                     * The name of the file, including the extension.
+                     */
+                    filename: string;
+                } | {
+                    object: 'Attachment';
+                    /**
+                     * The unique identifier of the attachment.
+                     */
+                    id: string;
+                    /**
+                     * The size of the attachment in bytes.
+                     */
+                    file_size?: number;
+                    /**
+                     * Is the attachment inline in the content.
+                     */
+                    is_inline: boolean;
+                    /**
+                     * Reserved for email attachments. The Content-ID (CID) used to reference the attachment inline in the email HTML body via `cid:`. Provided without the surrounding angle brackets.
+                     */
+                    content_id?: string;
+                    /**
+                     * The attachment is not available for download because it was removed from provider servers.
+                     */
+                    is_unavailable?: boolean;
+                    /**
+                     * The MIME type of the attachment.
+                     */
+                    mimetype: string;
+                    /**
+                     * The URL of the shared content.
+                     */
+                    url: string;
+                    /**
+                     * The URL expiration timestamp. Uses ISO 8601 UTC datetime (YYYY-MM-DDTHH:MM:SS.sssZ).
+                     */
+                    url_expires_at?: string;
+                    /**
+                     * The file content encoded as base64, when available directly without an additional download.
+                     */
+                    content?: string;
+                    type: 'shared_content';
+                    /**
+                     * The type of content being shared.
+                     */
+                    media_type: 'post' | 'story' | 'url' | 'reel' | 'job_posting';
+                    /**
+                     * The author of the shared content, if applicable.
+                     */
+                    author?: string;
+                    /**
+                     * A brief description of the shared content.
+                     */
+                    description?: string;
+                } | {
+                    object: 'Attachment';
+                    /**
+                     * The unique identifier of the attachment.
+                     */
+                    id: string;
+                    /**
+                     * The size of the attachment in bytes.
+                     */
+                    file_size?: number;
+                    /**
+                     * Is the attachment inline in the content.
+                     */
+                    is_inline: boolean;
+                    /**
+                     * Reserved for email attachments. The Content-ID (CID) used to reference the attachment inline in the email HTML body via `cid:`. Provided without the surrounding angle brackets.
+                     */
+                    content_id?: string;
+                    /**
+                     * The attachment is not available for download because it was removed from provider servers.
+                     */
+                    is_unavailable?: boolean;
+                    /**
+                     * The MIME type of the attachment.
+                     */
+                    mimetype: string;
+                    /**
+                     * The URL to download the attachment.
+                     */
+                    url: string;
+                    /**
+                     * The URL expiration timestamp. Uses ISO 8601 UTC datetime (YYYY-MM-DDTHH:MM:SS.sssZ).
+                     */
+                    url_expires_at?: string;
+                    /**
+                     * The file content encoded as base64, when available directly without an additional download.
+                     */
+                    content?: string;
+                    type: 'contact_card';
+                    /**
+                     * The name of the shared contact.
+                     */
+                    display_name?: string;
+                    /**
+                     * The organization of the shared contact.
+                     */
+                    organization?: string;
+                    /**
+                     * The phone numbers of the shared contact.
+                     */
+                    phones: Array<{
+                        /**
+                         * The phone number of the shared contact.
+                         */
+                        number: string;
+                        /**
+                         * The label of the phone number, as set by the contact owner (CELL, WORK, ...).
+                         */
+                        type?: string;
+                    }>;
+                    /**
+                     * The email addresses of the shared contact.
+                     */
+                    emails: Array<{
+                        /**
+                         * The email address of the shared contact.
+                         */
+                        address: string;
+                        /**
+                         * The label of the email address, as set by the contact owner (HOME, WORK, ...).
+                         */
+                        type?: string;
+                    }>;
+                }>;
+                /**
+                 * The user who sent the message.
+                 */
+                sender?: {
+                    /**
+                     * Unique identifier of the user for the provider. Usually an internal identifier used by the API only.
+                     */
+                    id: string;
+                    object: 'User';
+                    /**
+                     * Type of the user
+                     * - `individual` is an individual user.
+                     * - `organization` is an organization / business entity.
+                     * - `other` is an other type of entity.
+                     */
+                    type: 'individual' | 'organization' | 'other';
+                    /**
+                     * Public identifier of the user for the provider. Usually a shareable tag visible in urls and profiles.
+                     */
+                    public_identifier?: string;
+                    /**
+                     * Display name of the user as exposed by the provider.
+                     */
+                    display_name: string;
+                    /**
+                     * First name of the user.
+                     */
+                    first_name?: string;
+                    /**
+                     * Last name of the user.
+                     */
+                    last_name?: string;
+                    /**
+                     * Public url to the profile of the user.
+                     */
+                    profile_url?: string;
+                    /**
+                     * Public url to the profile picture of the user.
+                     */
+                    public_picture_url?: string;
+                    /**
+                     * Private url to download the profile picture of the user. This url require authentication.
+                     */
+                    private_picture_download_url?: string;
+                    /**
+                     * Description of the user.
+                     */
+                    description?: string;
+                    /**
+                     * Provider-specific user data.
+                     */
+                    specifics?: unknown;
+                };
+            };
+            /**
+             * Contains the original message if this message was forwarded from another chat, depending on provider support.
+             * Some providers preserve the original sender and content, treating it as if it were sent by the account owner.
+             * Others wrap the forwarded message within a new message (similar to a quote or attachment), in which case the original message appears here.
+             */
+            forwarded?: {
+                /**
+                 * The text content of the message.
+                 */
+                text?: string;
+                specifics?: unknown;
+                /**
+                 * List of message attachments.
+                 */
+                attachments: Array<{
+                    object: 'Attachment';
+                    /**
+                     * The unique identifier of the attachment.
+                     */
+                    id: string;
+                    /**
+                     * The size of the attachment in bytes.
+                     */
+                    file_size?: number;
+                    /**
+                     * Is the attachment inline in the content.
+                     */
+                    is_inline: boolean;
+                    /**
+                     * Reserved for email attachments. The Content-ID (CID) used to reference the attachment inline in the email HTML body via `cid:`. Provided without the surrounding angle brackets.
+                     */
+                    content_id?: string;
+                    /**
+                     * The attachment is not available for download because it was removed from provider servers.
+                     */
+                    is_unavailable?: boolean;
+                    /**
+                     * The MIME type of the attachment.
+                     */
+                    mimetype: string;
+                    /**
+                     * The URL to download the attachment.
+                     */
+                    url: string;
+                    /**
+                     * The URL expiration timestamp. Uses ISO 8601 UTC datetime (YYYY-MM-DDTHH:MM:SS.sssZ).
+                     */
+                    url_expires_at?: string;
+                    /**
+                     * The file content encoded as base64, when available directly without an additional download.
+                     */
+                    content?: string;
+                    type: 'audio';
+                    /**
+                     * The duration of the audio in seconds.
+                     */
+                    duration?: number;
+                    /**
+                     * The audio is a voice note (should be displayed differently)
+                     */
+                    voice_note: boolean;
+                    /**
+                     * The waveform of the voice note, as a list of amplitude values between 0 and 100.
+                     */
+                    waveform?: Array<number>;
+                } | {
+                    object: 'Attachment';
+                    /**
+                     * The unique identifier of the attachment.
+                     */
+                    id: string;
+                    /**
+                     * The size of the attachment in bytes.
+                     */
+                    file_size?: number;
+                    /**
+                     * Is the attachment inline in the content.
+                     */
+                    is_inline: boolean;
+                    /**
+                     * Reserved for email attachments. The Content-ID (CID) used to reference the attachment inline in the email HTML body via `cid:`. Provided without the surrounding angle brackets.
+                     */
+                    content_id?: string;
+                    /**
+                     * The attachment is not available for download because it was removed from provider servers.
+                     */
+                    is_unavailable?: boolean;
+                    /**
+                     * The MIME type of the attachment.
+                     */
+                    mimetype: string;
+                    /**
+                     * The URL to download the attachment.
+                     */
+                    url: string;
+                    /**
+                     * The URL expiration timestamp. Uses ISO 8601 UTC datetime (YYYY-MM-DDTHH:MM:SS.sssZ).
+                     */
+                    url_expires_at?: string;
+                    /**
+                     * The file content encoded as base64, when available directly without an additional download.
+                     */
+                    content?: string;
+                    type: 'img';
+                    /**
+                     * The size of the image in pixels.
+                     */
+                    size?: {
+                        height: number;
+                        width: number;
+                    };
+                    /**
+                     * The image is a sticker (should be displayed differently)
+                     */
+                    sticker: boolean;
+                } | {
+                    object: 'Attachment';
+                    /**
+                     * The unique identifier of the attachment.
+                     */
+                    id: string;
+                    /**
+                     * The size of the attachment in bytes.
+                     */
+                    file_size?: number;
+                    /**
+                     * Is the attachment inline in the content.
+                     */
+                    is_inline: boolean;
+                    /**
+                     * Reserved for email attachments. The Content-ID (CID) used to reference the attachment inline in the email HTML body via `cid:`. Provided without the surrounding angle brackets.
+                     */
+                    content_id?: string;
+                    /**
+                     * The attachment is not available for download because it was removed from provider servers.
+                     */
+                    is_unavailable?: boolean;
+                    /**
+                     * The MIME type of the attachment.
+                     */
+                    mimetype: string;
+                    /**
+                     * The URL to download the attachment.
+                     */
+                    url: string;
+                    /**
+                     * The URL expiration timestamp. Uses ISO 8601 UTC datetime (YYYY-MM-DDTHH:MM:SS.sssZ).
+                     */
+                    url_expires_at?: string;
+                    /**
+                     * The file content encoded as base64, when available directly without an additional download.
+                     */
+                    content?: string;
+                    type: 'video';
+                    /**
+                     * The duration of the video in seconds.
+                     */
+                    duration?: number;
+                    /**
+                     * The size of the video in pixels.
+                     */
+                    size: {
+                        height: number;
+                        width: number;
+                    };
+                    /**
+                     * The video is a GIF (should be displayed differently)
+                     */
+                    gif: boolean;
+                } | {
+                    object: 'Attachment';
+                    /**
+                     * The unique identifier of the attachment.
+                     */
+                    id: string;
+                    /**
+                     * The size of the attachment in bytes.
+                     */
+                    file_size?: number;
+                    /**
+                     * Is the attachment inline in the content.
+                     */
+                    is_inline: boolean;
+                    /**
+                     * Reserved for email attachments. The Content-ID (CID) used to reference the attachment inline in the email HTML body via `cid:`. Provided without the surrounding angle brackets.
+                     */
+                    content_id?: string;
+                    /**
+                     * The attachment is not available for download because it was removed from provider servers.
+                     */
+                    is_unavailable?: boolean;
+                    /**
+                     * The MIME type of the attachment.
+                     */
+                    mimetype: string;
+                    /**
+                     * The URL to download the attachment.
+                     */
+                    url: string;
+                    /**
+                     * The URL expiration timestamp. Uses ISO 8601 UTC datetime (YYYY-MM-DDTHH:MM:SS.sssZ).
+                     */
+                    url_expires_at?: string;
+                    /**
+                     * The file content encoded as base64, when available directly without an additional download.
+                     */
+                    content?: string;
+                    type: 'file';
+                    /**
+                     * The name of the file, including the extension.
+                     */
+                    filename: string;
+                } | {
+                    object: 'Attachment';
+                    /**
+                     * The unique identifier of the attachment.
+                     */
+                    id: string;
+                    /**
+                     * The size of the attachment in bytes.
+                     */
+                    file_size?: number;
+                    /**
+                     * Is the attachment inline in the content.
+                     */
+                    is_inline: boolean;
+                    /**
+                     * Reserved for email attachments. The Content-ID (CID) used to reference the attachment inline in the email HTML body via `cid:`. Provided without the surrounding angle brackets.
+                     */
+                    content_id?: string;
+                    /**
+                     * The attachment is not available for download because it was removed from provider servers.
+                     */
+                    is_unavailable?: boolean;
+                    /**
+                     * The MIME type of the attachment.
+                     */
+                    mimetype: string;
+                    /**
+                     * The URL of the shared content.
+                     */
+                    url: string;
+                    /**
+                     * The URL expiration timestamp. Uses ISO 8601 UTC datetime (YYYY-MM-DDTHH:MM:SS.sssZ).
+                     */
+                    url_expires_at?: string;
+                    /**
+                     * The file content encoded as base64, when available directly without an additional download.
+                     */
+                    content?: string;
+                    type: 'shared_content';
+                    /**
+                     * The type of content being shared.
+                     */
+                    media_type: 'post' | 'story' | 'url' | 'reel' | 'job_posting';
+                    /**
+                     * The author of the shared content, if applicable.
+                     */
+                    author?: string;
+                    /**
+                     * A brief description of the shared content.
+                     */
+                    description?: string;
+                } | {
+                    object: 'Attachment';
+                    /**
+                     * The unique identifier of the attachment.
+                     */
+                    id: string;
+                    /**
+                     * The size of the attachment in bytes.
+                     */
+                    file_size?: number;
+                    /**
+                     * Is the attachment inline in the content.
+                     */
+                    is_inline: boolean;
+                    /**
+                     * Reserved for email attachments. The Content-ID (CID) used to reference the attachment inline in the email HTML body via `cid:`. Provided without the surrounding angle brackets.
+                     */
+                    content_id?: string;
+                    /**
+                     * The attachment is not available for download because it was removed from provider servers.
+                     */
+                    is_unavailable?: boolean;
+                    /**
+                     * The MIME type of the attachment.
+                     */
+                    mimetype: string;
+                    /**
+                     * The URL to download the attachment.
+                     */
+                    url: string;
+                    /**
+                     * The URL expiration timestamp. Uses ISO 8601 UTC datetime (YYYY-MM-DDTHH:MM:SS.sssZ).
+                     */
+                    url_expires_at?: string;
+                    /**
+                     * The file content encoded as base64, when available directly without an additional download.
+                     */
+                    content?: string;
+                    type: 'contact_card';
+                    /**
+                     * The name of the shared contact.
+                     */
+                    display_name?: string;
+                    /**
+                     * The organization of the shared contact.
+                     */
+                    organization?: string;
+                    /**
+                     * The phone numbers of the shared contact.
+                     */
+                    phones: Array<{
+                        /**
+                         * The phone number of the shared contact.
+                         */
+                        number: string;
+                        /**
+                         * The label of the phone number, as set by the contact owner (CELL, WORK, ...).
+                         */
+                        type?: string;
+                    }>;
+                    /**
+                     * The email addresses of the shared contact.
+                     */
+                    emails: Array<{
+                        /**
+                         * The email address of the shared contact.
+                         */
+                        address: string;
+                        /**
+                         * The label of the email address, as set by the contact owner (HOME, WORK, ...).
+                         */
+                        type?: string;
+                    }>;
+                }>;
+                /**
+                 * The user who sent the message.
+                 */
+                sender?: {
+                    /**
+                     * Unique identifier of the user for the provider. Usually an internal identifier used by the API only.
+                     */
+                    id: string;
+                    object: 'User';
+                    /**
+                     * Type of the user
+                     * - `individual` is an individual user.
+                     * - `organization` is an organization / business entity.
+                     * - `other` is an other type of entity.
+                     */
+                    type: 'individual' | 'organization' | 'other';
+                    /**
+                     * Public identifier of the user for the provider. Usually a shareable tag visible in urls and profiles.
+                     */
+                    public_identifier?: string;
+                    /**
+                     * Display name of the user as exposed by the provider.
+                     */
+                    display_name: string;
+                    /**
+                     * First name of the user.
+                     */
+                    first_name?: string;
+                    /**
+                     * Last name of the user.
+                     */
+                    last_name?: string;
+                    /**
+                     * Public url to the profile of the user.
+                     */
+                    profile_url?: string;
+                    /**
+                     * Public url to the profile picture of the user.
+                     */
+                    public_picture_url?: string;
+                    /**
+                     * Private url to download the profile picture of the user. This url require authentication.
+                     */
+                    private_picture_download_url?: string;
+                    /**
+                     * Description of the user.
+                     */
+                    description?: string;
+                    /**
+                     * Provider-specific user data.
+                     */
+                    specifics?: unknown;
+                };
+                object: 'ForwardedMessage';
+            };
+            specifics?: unknown;
+        }>;
+        /**
+         * Total number of results if supported by the provider.
+         */
+        total_count?: number;
+        /**
+         * Cursor to get the next page of results if supported. Else use `offset`.
+         */
+        next_cursor?: string;
+    };
+};
+
+export type GetWhatsappChannelMessagesListResponse = GetWhatsappChannelMessagesListResponses[keyof GetWhatsappChannelMessagesListResponses];
+
+export type GetWhatsappChannelMessageData = {
+    body?: never;
+    path: {
+        /**
+         * The WhatsApp channel ID returned by List WhatsApp Channels.
+         */
+        channel_id: string;
+        /**
+         * The ID of the Message to retrieve.
+         */
+        message_id: string;
+        /**
+         * ID of the Account (acc_xxx) to call the method on behalf of.
+         */
+        account_id: string;
+    };
+    query?: never;
+    url: '/v2/{account_id}/whatsapp/channels/{channel_id}/messages/{message_id}';
+};
+
+export type GetWhatsappChannelMessageResponses = {
+    /**
+     * Message
+     *
+     * Default Response
+     */
+    200: {
+        object: 'Message';
+        /**
+         * The unique identifier of the message for the provider.
+         */
+        id: string;
+        /**
+         * The text content of the message.
+         */
+        text?: string;
+        /**
+         * Location shared in the message.
+         */
+        location?: {
+            /**
+             * Latitude of the shared position, in degrees.
+             */
+            latitude: number;
+            /**
+             * Longitude of the shared position, in degrees.
+             */
+            longitude: number;
+            /**
+             * Name of the shared place, when available.
+             */
+            name?: string;
+            /**
+             * Address of the shared place, when available.
+             */
+            address?: string;
+            /**
+             * Whether the position was shared as a live location.
+             */
+            is_live: boolean;
+        };
+        /**
+         * Poll created by the message. Votes are not included.
+         */
+        poll?: {
+            /**
+             * Question asked by the poll.
+             */
+            question: string;
+            /**
+             * Options offered by the poll, in order.
+             */
+            options: Array<string>;
+            /**
+             * Maximum number of options a participant can select. 0 means there is no limit.
+             */
+            selectable_count: number;
+        };
+        /**
+         * The ID of the user who sent the message.
+         */
+        sender_id: string;
+        /**
+         * The ID of the chat where the message was sent.
+         */
+        chat_id: string;
+        /**
+         * The timestamp of the message. Uses ISO 8601 UTC datetime (YYYY-MM-DDTHH:MM:SS.sssZ).
+         */
+        timestamp: string;
+        /**
+         * Is the current user the sender of the message.
+         */
+        is_sender: boolean;
+        /**
+         * Is the message hidden. Hidden messages are usually not displayed in the chat but can be as last message is chats list.
+         */
+        is_hidden: boolean;
+        /**
+         * Is the message seen by a participant other than its sender.
+         */
+        is_seen: boolean;
+        /**
+         * Is the message delivered to the other participants.
+         */
+        is_delivered: boolean;
+        /**
+         * Is the message deleted. Some providers show the message as deleted in the chat.
+         */
+        is_deleted: boolean;
+        /**
+         * Is the message edited. Some providers adds an "edited" mark on the message in the chat.
+         */
+        is_edited: boolean;
+        /**
+         * Is the message pinned. Pinned messages are usually displayed at the top of the chat.
+         */
+        is_pinned: boolean;
+        /**
+         * Whether the account has starred the message. This state is private to the account. Absent when unavailable or unsupported.
+         */
+        is_starred?: boolean;
+        /**
+         * Is the message an event. Events are special messages that are not displayed in the chat but can be used to trigger actions.
+         */
+        is_event: boolean;
+        /**
+         * Is the message mentionning the current user. Usually to notify.
+         */
+        is_mentionned: boolean;
+        /**
+         * How the ephemeral content of this message may be viewed: `once` for a single opening, `replayable` when the sender allowed it to be opened again.
+         * Absent when the message is not ephemeral at all - a provider that does not expose the notion, or content the sender chose to keep in the conversation.
+         * Depending on the provider the media may never be delivered: WhatsApp only ever serves it to the phone that owns the account, in which case the attachment is reported with `is_unavailable` and cannot be downloaded.
+         */
+        view_mode?: 'once' | 'replayable';
+        /**
+         * Is the message part of a disappearing conversation, where the provider automatically deletes messages for every participant once the conversation retention delay has elapsed.
+         * Absent when the provider does not expose the notion.
+         * This describes the retention of the conversation the message belongs to, and is distinct from `view_mode`, which describes a single piece of content the recipient may only open a limited number of times.
+         */
+        is_disappearing?: boolean;
+        /**
+         * The date at which a disappearing message is automatically deleted. Uses ISO 8601 UTC datetime (YYYY-MM-DDTHH:MM:SS.sssZ).
+         * Absent when the message is not disappearing, or when the provider does not expose enough information to determine the date.
+         */
+        expires_at?: string;
+        /**
+         * The type of message event.
+         * 0 : Unknown (Not implemented)
+         * 1 : Chat name update
+         * 2 : Chat description update
+         * 3 : New participant added to the chat group
+         * 4 : Participant kicked or left the chat group
+         * 5 : A message is pinned
+         * 6 : Permissions have been updated
+         * 7 : Participant was promoted or demoted
+         * 8 : Reaction
+         * 9 : Call Missed
+         * 10 : Call Started
+         * 11 : Call Ended
+         * 12 : Call Rejected
+         * 13 : Scheduled Call Created
+         * 14 : Scheduled Call Cancelled
+         * 15 : Scheduled Call Started
+         * 16 : Announcement
+         * 17 : Content mention
+         *
+         */
+        event_type?: 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15 | 16 | 17;
+        event_metadata?: {
+            /**
+             * ID of the participant who left or was removed from the group.
+             */
+            user_id?: string;
+            /**
+             * Name of the participant who left or was removed from the group.
+             */
+            user_name?: string;
+            /**
+             * Specifies whether the participant left voluntarily or was removed by an admin.
+             */
+            reason: 'left' | 'kicked' | 'unknown';
+        } | {
+            /**
+             * The updated title.
+             */
+            title: string;
+        } | {
+            /**
+             * The updated description.
+             */
+            description?: string;
+        } | {
+            /**
+             * Unique identifier of the call.
+             */
+            call_id?: string;
+            /**
+             * Indicates whether the call is a video call.
+             */
+            is_video: boolean;
+            /**
+             * The link used to join the call.
+             */
+            link?: string;
+            /**
+             * Start date and time of the call in ISO format.
+             */
+            start?: string;
+            /**
+             * End date and time of the call in ISO format.
+             */
+            end?: string;
+            /**
+             * Duration of the call in seconds (if applicable).
+             */
+            duration?: number;
+        } | {
+            /**
+             * Unique identifier of the call.
+             */
+            call_id?: string;
+            /**
+             * Indicates whether the call is a video call.
+             */
+            is_video: boolean;
+            /**
+             * The link used to join the call.
+             */
+            link?: string;
+            /**
+             * Start date and time of the call in ISO format.
+             */
+            start?: string;
+            /**
+             * End date and time of the call in ISO format.
+             */
+            end?: string;
+            /**
+             * Duration of the call in seconds (if available).
+             */
+            duration?: number;
+        } | {
+            /**
+             * Unique identifier of the call.
+             */
+            call_id?: string;
+            /**
+             * Indicates whether the call is a video call.
+             */
+            is_video: boolean;
+            /**
+             * The link used to join the call.
+             */
+            link?: string;
+            /**
+             * Start date and time of the call in ISO 8601 format.
+             */
+            start?: string;
+        } | {
+            /**
+             * Unique identifier of the call.
+             */
+            call_id?: string;
+            /**
+             * Indicates whether the call is a video call.
+             */
+            is_video: boolean;
+            /**
+             * The link used to join the call.
+             */
+            link?: string;
+            /**
+             * Expected start date and time of the call in ISO format.
+             */
+            start: string;
+            /**
+             * Expected end date and time of the call in ISO format.
+             */
+            end?: string;
+            /**
+             * Expected call duration in seconds.
+             */
+            duration?: number;
+        } | {
+            /**
+             * Unique identifier of the call.
+             */
+            call_id?: string;
+            /**
+             * Indicates whether the call is a video call.
+             */
+            is_video: boolean;
+            /**
+             * The link used to join the call.
+             */
+            link?: string;
+            /**
+             * Expected start date and time of the call in ISO format.
+             */
+            start: string;
+            /**
+             * Expected end date and time of the call in ISO format.
+             */
+            end?: string;
+            /**
+             * Expected duration of the call in seconds
+             */
+            duration?: number;
+        } | {
+            /**
+             * Unique identifier of the call.
+             */
+            call_id?: string;
+            /**
+             * Indicates whether the call is a video call.
+             */
+            is_video: boolean;
+            /**
+             * The link used to join the call.
+             */
+            link?: string;
+            /**
+             * Start date and time of the call in ISO format.
+             */
+            start: string;
+            /**
+             * Expected end date and time of the call in ISO format.
+             */
+            end?: string;
+            /**
+             * Duration of the call in seconds
+             */
+            duration?: number;
+        } | {
+            /**
+             * ID of the message that was pinned or unpinned.
+             */
+            message_id?: string;
+            /**
+             * Indicates whether the message is pinned (true) or unpinned (false).
+             */
+            is_pin: boolean;
+            /**
+             * Duration for which the message remains pinned, if applicable.
+             */
+            duration?: number;
+        } | {
+            /**
+             * The invitation link used to join the group.
+             */
+            link?: string;
+            /**
+             * ID of the participant who joined the group.
+             */
+            user_id: string;
+        } | {
+            /**
+             * ID of the participant whose role was updated.
+             */
+            user_id: string;
+            /**
+             * The type of role change applied to the participant.
+             */
+            reason: 'promoted' | 'demoted' | 'unknown';
+        } | {
+            /**
+             * The updated subject.
+             */
+            subject?: string;
+        } | {
+            /**
+             * The reaction added or removed.
+             */
+            reaction: string;
+            /**
+             * Specifies whether the reaction was added or removed.
+             */
+            reason: 'added' | 'removed';
+            /**
+             * ID of the message to which the reaction was added or removed.
+             */
+            message_id: string;
+        };
+        /**
+         * Content Relation
+         */
+        content_relation?: {
+            /**
+             * How this message relates to a piece of shared content: a normal reply to it, or a provider-generated notice that the current user was mentioned in it.
+             */
+            type: 'reply_to' | 'mentioned_in';
+            /**
+             * The id of this message's shared-content attachment describing the related content, when the provider still makes it available. Absent once the content is no longer retrievable (e.g. an expired story) but the relation is still known.
+             */
+            attachment_id?: string;
+        };
+        /**
+         * A list of reactions to the element.
+         */
+        reactions_counter: Array<{
+            /**
+             * Value of the reaction. Usually an emoji unicode.
+             */
+            reaction: string;
+            /**
+             * The total count of this reaction.
+             */
+            count: number;
+        }>;
+        /**
+         * The user who sent the message.
+         */
+        sender?: {
+            /**
+             * Unique identifier of the user for the provider. Usually an internal identifier used by the API only.
+             */
+            id: string;
+            object: 'User';
+            /**
+             * Type of the user
+             * - `individual` is an individual user.
+             * - `organization` is an organization / business entity.
+             * - `other` is an other type of entity.
+             */
+            type: 'individual' | 'organization' | 'other';
+            /**
+             * Public identifier of the user for the provider. Usually a shareable tag visible in urls and profiles.
+             */
+            public_identifier?: string;
+            /**
+             * Display name of the user as exposed by the provider.
+             */
+            display_name: string;
+            /**
+             * First name of the user.
+             */
+            first_name?: string;
+            /**
+             * Last name of the user.
+             */
+            last_name?: string;
+            /**
+             * Public url to the profile of the user.
+             */
+            profile_url?: string;
+            /**
+             * Public url to the profile picture of the user.
+             */
+            public_picture_url?: string;
+            /**
+             * Private url to download the profile picture of the user. This url require authentication.
+             */
+            private_picture_download_url?: string;
+            /**
+             * Description of the user.
+             */
+            description?: string;
+            /**
+             * Provider-specific user data.
+             */
+            specifics?: unknown;
+        };
+        /**
+         * The provider's of the Account.
+         * - `mock` is mock.
+         * - `whatsapp` is WhatsApp.
+         * - `linkedin` is LinkedIn.
+         * - `instagram` is Instagram.
+         * - `facebook` is Facebook.
+         * - `google_messages` is Google Messages.
+         * - `google` is Google.
+         * - `outlook` is Outlook.
+         * - `telegram` is Telegram.
+         * - `imap` is IMAP.
+         */
+        provider: 'mock' | 'whatsapp' | 'linkedin' | 'google_messages' | 'google' | 'outlook' | 'imap' | 'telegram' | 'instagram' | 'facebook';
+        /**
+         * List of message attachments.
+         */
+        attachments: Array<{
+            object: 'Attachment';
+            /**
+             * The unique identifier of the attachment.
+             */
+            id: string;
+            /**
+             * The size of the attachment in bytes.
+             */
+            file_size?: number;
+            /**
+             * Is the attachment inline in the content.
+             */
+            is_inline: boolean;
+            /**
+             * Reserved for email attachments. The Content-ID (CID) used to reference the attachment inline in the email HTML body via `cid:`. Provided without the surrounding angle brackets.
+             */
+            content_id?: string;
+            /**
+             * The attachment is not available for download because it was removed from provider servers.
+             */
+            is_unavailable?: boolean;
+            /**
+             * The MIME type of the attachment.
+             */
+            mimetype: string;
+            /**
+             * The URL to download the attachment.
+             */
+            url: string;
+            /**
+             * The URL expiration timestamp. Uses ISO 8601 UTC datetime (YYYY-MM-DDTHH:MM:SS.sssZ).
+             */
+            url_expires_at?: string;
+            /**
+             * The file content encoded as base64, when available directly without an additional download.
+             */
+            content?: string;
+            type: 'audio';
+            /**
+             * The duration of the audio in seconds.
+             */
+            duration?: number;
+            /**
+             * The audio is a voice note (should be displayed differently)
+             */
+            voice_note: boolean;
+            /**
+             * The waveform of the voice note, as a list of amplitude values between 0 and 100.
+             */
+            waveform?: Array<number>;
+        } | {
+            object: 'Attachment';
+            /**
+             * The unique identifier of the attachment.
+             */
+            id: string;
+            /**
+             * The size of the attachment in bytes.
+             */
+            file_size?: number;
+            /**
+             * Is the attachment inline in the content.
+             */
+            is_inline: boolean;
+            /**
+             * Reserved for email attachments. The Content-ID (CID) used to reference the attachment inline in the email HTML body via `cid:`. Provided without the surrounding angle brackets.
+             */
+            content_id?: string;
+            /**
+             * The attachment is not available for download because it was removed from provider servers.
+             */
+            is_unavailable?: boolean;
+            /**
+             * The MIME type of the attachment.
+             */
+            mimetype: string;
+            /**
+             * The URL to download the attachment.
+             */
+            url: string;
+            /**
+             * The URL expiration timestamp. Uses ISO 8601 UTC datetime (YYYY-MM-DDTHH:MM:SS.sssZ).
+             */
+            url_expires_at?: string;
+            /**
+             * The file content encoded as base64, when available directly without an additional download.
+             */
+            content?: string;
+            type: 'img';
+            /**
+             * The size of the image in pixels.
+             */
+            size?: {
+                height: number;
+                width: number;
+            };
+            /**
+             * The image is a sticker (should be displayed differently)
+             */
+            sticker: boolean;
+        } | {
+            object: 'Attachment';
+            /**
+             * The unique identifier of the attachment.
+             */
+            id: string;
+            /**
+             * The size of the attachment in bytes.
+             */
+            file_size?: number;
+            /**
+             * Is the attachment inline in the content.
+             */
+            is_inline: boolean;
+            /**
+             * Reserved for email attachments. The Content-ID (CID) used to reference the attachment inline in the email HTML body via `cid:`. Provided without the surrounding angle brackets.
+             */
+            content_id?: string;
+            /**
+             * The attachment is not available for download because it was removed from provider servers.
+             */
+            is_unavailable?: boolean;
+            /**
+             * The MIME type of the attachment.
+             */
+            mimetype: string;
+            /**
+             * The URL to download the attachment.
+             */
+            url: string;
+            /**
+             * The URL expiration timestamp. Uses ISO 8601 UTC datetime (YYYY-MM-DDTHH:MM:SS.sssZ).
+             */
+            url_expires_at?: string;
+            /**
+             * The file content encoded as base64, when available directly without an additional download.
+             */
+            content?: string;
+            type: 'video';
+            /**
+             * The duration of the video in seconds.
+             */
+            duration?: number;
+            /**
+             * The size of the video in pixels.
+             */
+            size: {
+                height: number;
+                width: number;
+            };
+            /**
+             * The video is a GIF (should be displayed differently)
+             */
+            gif: boolean;
+        } | {
+            object: 'Attachment';
+            /**
+             * The unique identifier of the attachment.
+             */
+            id: string;
+            /**
+             * The size of the attachment in bytes.
+             */
+            file_size?: number;
+            /**
+             * Is the attachment inline in the content.
+             */
+            is_inline: boolean;
+            /**
+             * Reserved for email attachments. The Content-ID (CID) used to reference the attachment inline in the email HTML body via `cid:`. Provided without the surrounding angle brackets.
+             */
+            content_id?: string;
+            /**
+             * The attachment is not available for download because it was removed from provider servers.
+             */
+            is_unavailable?: boolean;
+            /**
+             * The MIME type of the attachment.
+             */
+            mimetype: string;
+            /**
+             * The URL to download the attachment.
+             */
+            url: string;
+            /**
+             * The URL expiration timestamp. Uses ISO 8601 UTC datetime (YYYY-MM-DDTHH:MM:SS.sssZ).
+             */
+            url_expires_at?: string;
+            /**
+             * The file content encoded as base64, when available directly without an additional download.
+             */
+            content?: string;
+            type: 'file';
+            /**
+             * The name of the file, including the extension.
+             */
+            filename: string;
+        } | {
+            object: 'Attachment';
+            /**
+             * The unique identifier of the attachment.
+             */
+            id: string;
+            /**
+             * The size of the attachment in bytes.
+             */
+            file_size?: number;
+            /**
+             * Is the attachment inline in the content.
+             */
+            is_inline: boolean;
+            /**
+             * Reserved for email attachments. The Content-ID (CID) used to reference the attachment inline in the email HTML body via `cid:`. Provided without the surrounding angle brackets.
+             */
+            content_id?: string;
+            /**
+             * The attachment is not available for download because it was removed from provider servers.
+             */
+            is_unavailable?: boolean;
+            /**
+             * The MIME type of the attachment.
+             */
+            mimetype: string;
+            /**
+             * The URL of the shared content.
+             */
+            url: string;
+            /**
+             * The URL expiration timestamp. Uses ISO 8601 UTC datetime (YYYY-MM-DDTHH:MM:SS.sssZ).
+             */
+            url_expires_at?: string;
+            /**
+             * The file content encoded as base64, when available directly without an additional download.
+             */
+            content?: string;
+            type: 'shared_content';
+            /**
+             * The type of content being shared.
+             */
+            media_type: 'post' | 'story' | 'url' | 'reel' | 'job_posting';
+            /**
+             * The author of the shared content, if applicable.
+             */
+            author?: string;
+            /**
+             * A brief description of the shared content.
+             */
+            description?: string;
+        } | {
+            object: 'Attachment';
+            /**
+             * The unique identifier of the attachment.
+             */
+            id: string;
+            /**
+             * The size of the attachment in bytes.
+             */
+            file_size?: number;
+            /**
+             * Is the attachment inline in the content.
+             */
+            is_inline: boolean;
+            /**
+             * Reserved for email attachments. The Content-ID (CID) used to reference the attachment inline in the email HTML body via `cid:`. Provided without the surrounding angle brackets.
+             */
+            content_id?: string;
+            /**
+             * The attachment is not available for download because it was removed from provider servers.
+             */
+            is_unavailable?: boolean;
+            /**
+             * The MIME type of the attachment.
+             */
+            mimetype: string;
+            /**
+             * The URL to download the attachment.
+             */
+            url: string;
+            /**
+             * The URL expiration timestamp. Uses ISO 8601 UTC datetime (YYYY-MM-DDTHH:MM:SS.sssZ).
+             */
+            url_expires_at?: string;
+            /**
+             * The file content encoded as base64, when available directly without an additional download.
+             */
+            content?: string;
+            type: 'contact_card';
+            /**
+             * The name of the shared contact.
+             */
+            display_name?: string;
+            /**
+             * The organization of the shared contact.
+             */
+            organization?: string;
+            /**
+             * The phone numbers of the shared contact.
+             */
+            phones: Array<{
+                /**
+                 * The phone number of the shared contact.
+                 */
+                number: string;
+                /**
+                 * The label of the phone number, as set by the contact owner (CELL, WORK, ...).
+                 */
+                type?: string;
+            }>;
+            /**
+             * The email addresses of the shared contact.
+             */
+            emails: Array<{
+                /**
+                 * The email address of the shared contact.
+                 */
+                address: string;
+                /**
+                 * The label of the email address, as set by the contact owner (HOME, WORK, ...).
+                 */
+                type?: string;
+            }>;
+        }>;
+        /**
+         * List of message hyperlinks.
+         */
+        hyperlinks: Array<{
+            /**
+             * The URL the link points to.
+             */
+            url: string;
+            /**
+             * The index in the body where the link starts.
+             */
+            starts_at: number;
+            /**
+             * The number of characters in the body that make up the link, starting at the `starts_at` index.
+             */
+            length: number;
+        }>;
+        /**
+         * List of the users mentioned in the message body. A mention the provider delivered as plain text is not listed.
+         */
+        mentions: Array<{
+            /**
+             * ID of the mentioned user, which can be used to mention them when sending a message. Absent when the provider reports the mention without an identifier, or when the mention addresses the whole chat rather than a user.
+             */
+            user_id?: string;
+            /**
+             * Public profile URL of the mentioned user. Absent when the provider exposes no public profile for them.
+             */
+            url?: string;
+            /**
+             * The index in the body where the mention starts.
+             */
+            start: number;
+            /**
+             * The number of characters in the body that make up the mention, starting at the `start` index.
+             */
+            length: number;
+        }>;
+        /**
+         * The quoted message.
+         */
+        quoted?: {
+            object: 'QuotedMessage';
+            /**
+             * The unique identifier of the message for the provider.
+             */
+            id: string;
+            /**
+             * The text content of the message.
+             */
+            text?: string;
+            specifics?: unknown;
+            /**
+             * List of message attachments.
+             */
+            attachments: Array<{
+                object: 'Attachment';
+                /**
+                 * The unique identifier of the attachment.
+                 */
+                id: string;
+                /**
+                 * The size of the attachment in bytes.
+                 */
+                file_size?: number;
+                /**
+                 * Is the attachment inline in the content.
+                 */
+                is_inline: boolean;
+                /**
+                 * Reserved for email attachments. The Content-ID (CID) used to reference the attachment inline in the email HTML body via `cid:`. Provided without the surrounding angle brackets.
+                 */
+                content_id?: string;
+                /**
+                 * The attachment is not available for download because it was removed from provider servers.
+                 */
+                is_unavailable?: boolean;
+                /**
+                 * The MIME type of the attachment.
+                 */
+                mimetype: string;
+                /**
+                 * The URL to download the attachment.
+                 */
+                url: string;
+                /**
+                 * The URL expiration timestamp. Uses ISO 8601 UTC datetime (YYYY-MM-DDTHH:MM:SS.sssZ).
+                 */
+                url_expires_at?: string;
+                /**
+                 * The file content encoded as base64, when available directly without an additional download.
+                 */
+                content?: string;
+                type: 'audio';
+                /**
+                 * The duration of the audio in seconds.
+                 */
+                duration?: number;
+                /**
+                 * The audio is a voice note (should be displayed differently)
+                 */
+                voice_note: boolean;
+                /**
+                 * The waveform of the voice note, as a list of amplitude values between 0 and 100.
+                 */
+                waveform?: Array<number>;
+            } | {
+                object: 'Attachment';
+                /**
+                 * The unique identifier of the attachment.
+                 */
+                id: string;
+                /**
+                 * The size of the attachment in bytes.
+                 */
+                file_size?: number;
+                /**
+                 * Is the attachment inline in the content.
+                 */
+                is_inline: boolean;
+                /**
+                 * Reserved for email attachments. The Content-ID (CID) used to reference the attachment inline in the email HTML body via `cid:`. Provided without the surrounding angle brackets.
+                 */
+                content_id?: string;
+                /**
+                 * The attachment is not available for download because it was removed from provider servers.
+                 */
+                is_unavailable?: boolean;
+                /**
+                 * The MIME type of the attachment.
+                 */
+                mimetype: string;
+                /**
+                 * The URL to download the attachment.
+                 */
+                url: string;
+                /**
+                 * The URL expiration timestamp. Uses ISO 8601 UTC datetime (YYYY-MM-DDTHH:MM:SS.sssZ).
+                 */
+                url_expires_at?: string;
+                /**
+                 * The file content encoded as base64, when available directly without an additional download.
+                 */
+                content?: string;
+                type: 'img';
+                /**
+                 * The size of the image in pixels.
+                 */
+                size?: {
+                    height: number;
+                    width: number;
+                };
+                /**
+                 * The image is a sticker (should be displayed differently)
+                 */
+                sticker: boolean;
+            } | {
+                object: 'Attachment';
+                /**
+                 * The unique identifier of the attachment.
+                 */
+                id: string;
+                /**
+                 * The size of the attachment in bytes.
+                 */
+                file_size?: number;
+                /**
+                 * Is the attachment inline in the content.
+                 */
+                is_inline: boolean;
+                /**
+                 * Reserved for email attachments. The Content-ID (CID) used to reference the attachment inline in the email HTML body via `cid:`. Provided without the surrounding angle brackets.
+                 */
+                content_id?: string;
+                /**
+                 * The attachment is not available for download because it was removed from provider servers.
+                 */
+                is_unavailable?: boolean;
+                /**
+                 * The MIME type of the attachment.
+                 */
+                mimetype: string;
+                /**
+                 * The URL to download the attachment.
+                 */
+                url: string;
+                /**
+                 * The URL expiration timestamp. Uses ISO 8601 UTC datetime (YYYY-MM-DDTHH:MM:SS.sssZ).
+                 */
+                url_expires_at?: string;
+                /**
+                 * The file content encoded as base64, when available directly without an additional download.
+                 */
+                content?: string;
+                type: 'video';
+                /**
+                 * The duration of the video in seconds.
+                 */
+                duration?: number;
+                /**
+                 * The size of the video in pixels.
+                 */
+                size: {
+                    height: number;
+                    width: number;
+                };
+                /**
+                 * The video is a GIF (should be displayed differently)
+                 */
+                gif: boolean;
+            } | {
+                object: 'Attachment';
+                /**
+                 * The unique identifier of the attachment.
+                 */
+                id: string;
+                /**
+                 * The size of the attachment in bytes.
+                 */
+                file_size?: number;
+                /**
+                 * Is the attachment inline in the content.
+                 */
+                is_inline: boolean;
+                /**
+                 * Reserved for email attachments. The Content-ID (CID) used to reference the attachment inline in the email HTML body via `cid:`. Provided without the surrounding angle brackets.
+                 */
+                content_id?: string;
+                /**
+                 * The attachment is not available for download because it was removed from provider servers.
+                 */
+                is_unavailable?: boolean;
+                /**
+                 * The MIME type of the attachment.
+                 */
+                mimetype: string;
+                /**
+                 * The URL to download the attachment.
+                 */
+                url: string;
+                /**
+                 * The URL expiration timestamp. Uses ISO 8601 UTC datetime (YYYY-MM-DDTHH:MM:SS.sssZ).
+                 */
+                url_expires_at?: string;
+                /**
+                 * The file content encoded as base64, when available directly without an additional download.
+                 */
+                content?: string;
+                type: 'file';
+                /**
+                 * The name of the file, including the extension.
+                 */
+                filename: string;
+            } | {
+                object: 'Attachment';
+                /**
+                 * The unique identifier of the attachment.
+                 */
+                id: string;
+                /**
+                 * The size of the attachment in bytes.
+                 */
+                file_size?: number;
+                /**
+                 * Is the attachment inline in the content.
+                 */
+                is_inline: boolean;
+                /**
+                 * Reserved for email attachments. The Content-ID (CID) used to reference the attachment inline in the email HTML body via `cid:`. Provided without the surrounding angle brackets.
+                 */
+                content_id?: string;
+                /**
+                 * The attachment is not available for download because it was removed from provider servers.
+                 */
+                is_unavailable?: boolean;
+                /**
+                 * The MIME type of the attachment.
+                 */
+                mimetype: string;
+                /**
+                 * The URL of the shared content.
+                 */
+                url: string;
+                /**
+                 * The URL expiration timestamp. Uses ISO 8601 UTC datetime (YYYY-MM-DDTHH:MM:SS.sssZ).
+                 */
+                url_expires_at?: string;
+                /**
+                 * The file content encoded as base64, when available directly without an additional download.
+                 */
+                content?: string;
+                type: 'shared_content';
+                /**
+                 * The type of content being shared.
+                 */
+                media_type: 'post' | 'story' | 'url' | 'reel' | 'job_posting';
+                /**
+                 * The author of the shared content, if applicable.
+                 */
+                author?: string;
+                /**
+                 * A brief description of the shared content.
+                 */
+                description?: string;
+            } | {
+                object: 'Attachment';
+                /**
+                 * The unique identifier of the attachment.
+                 */
+                id: string;
+                /**
+                 * The size of the attachment in bytes.
+                 */
+                file_size?: number;
+                /**
+                 * Is the attachment inline in the content.
+                 */
+                is_inline: boolean;
+                /**
+                 * Reserved for email attachments. The Content-ID (CID) used to reference the attachment inline in the email HTML body via `cid:`. Provided without the surrounding angle brackets.
+                 */
+                content_id?: string;
+                /**
+                 * The attachment is not available for download because it was removed from provider servers.
+                 */
+                is_unavailable?: boolean;
+                /**
+                 * The MIME type of the attachment.
+                 */
+                mimetype: string;
+                /**
+                 * The URL to download the attachment.
+                 */
+                url: string;
+                /**
+                 * The URL expiration timestamp. Uses ISO 8601 UTC datetime (YYYY-MM-DDTHH:MM:SS.sssZ).
+                 */
+                url_expires_at?: string;
+                /**
+                 * The file content encoded as base64, when available directly without an additional download.
+                 */
+                content?: string;
+                type: 'contact_card';
+                /**
+                 * The name of the shared contact.
+                 */
+                display_name?: string;
+                /**
+                 * The organization of the shared contact.
+                 */
+                organization?: string;
+                /**
+                 * The phone numbers of the shared contact.
+                 */
+                phones: Array<{
+                    /**
+                     * The phone number of the shared contact.
+                     */
+                    number: string;
+                    /**
+                     * The label of the phone number, as set by the contact owner (CELL, WORK, ...).
+                     */
+                    type?: string;
+                }>;
+                /**
+                 * The email addresses of the shared contact.
+                 */
+                emails: Array<{
+                    /**
+                     * The email address of the shared contact.
+                     */
+                    address: string;
+                    /**
+                     * The label of the email address, as set by the contact owner (HOME, WORK, ...).
+                     */
+                    type?: string;
+                }>;
+            }>;
+            /**
+             * The user who sent the message.
+             */
+            sender?: {
+                /**
+                 * Unique identifier of the user for the provider. Usually an internal identifier used by the API only.
+                 */
+                id: string;
+                object: 'User';
+                /**
+                 * Type of the user
+                 * - `individual` is an individual user.
+                 * - `organization` is an organization / business entity.
+                 * - `other` is an other type of entity.
+                 */
+                type: 'individual' | 'organization' | 'other';
+                /**
+                 * Public identifier of the user for the provider. Usually a shareable tag visible in urls and profiles.
+                 */
+                public_identifier?: string;
+                /**
+                 * Display name of the user as exposed by the provider.
+                 */
+                display_name: string;
+                /**
+                 * First name of the user.
+                 */
+                first_name?: string;
+                /**
+                 * Last name of the user.
+                 */
+                last_name?: string;
+                /**
+                 * Public url to the profile of the user.
+                 */
+                profile_url?: string;
+                /**
+                 * Public url to the profile picture of the user.
+                 */
+                public_picture_url?: string;
+                /**
+                 * Private url to download the profile picture of the user. This url require authentication.
+                 */
+                private_picture_download_url?: string;
+                /**
+                 * Description of the user.
+                 */
+                description?: string;
+                /**
+                 * Provider-specific user data.
+                 */
+                specifics?: unknown;
+            };
+        };
+        /**
+         * Contains the original message if this message was forwarded from another chat, depending on provider support.
+         * Some providers preserve the original sender and content, treating it as if it were sent by the account owner.
+         * Others wrap the forwarded message within a new message (similar to a quote or attachment), in which case the original message appears here.
+         */
+        forwarded?: {
+            /**
+             * The text content of the message.
+             */
+            text?: string;
+            specifics?: unknown;
+            /**
+             * List of message attachments.
+             */
+            attachments: Array<{
+                object: 'Attachment';
+                /**
+                 * The unique identifier of the attachment.
+                 */
+                id: string;
+                /**
+                 * The size of the attachment in bytes.
+                 */
+                file_size?: number;
+                /**
+                 * Is the attachment inline in the content.
+                 */
+                is_inline: boolean;
+                /**
+                 * Reserved for email attachments. The Content-ID (CID) used to reference the attachment inline in the email HTML body via `cid:`. Provided without the surrounding angle brackets.
+                 */
+                content_id?: string;
+                /**
+                 * The attachment is not available for download because it was removed from provider servers.
+                 */
+                is_unavailable?: boolean;
+                /**
+                 * The MIME type of the attachment.
+                 */
+                mimetype: string;
+                /**
+                 * The URL to download the attachment.
+                 */
+                url: string;
+                /**
+                 * The URL expiration timestamp. Uses ISO 8601 UTC datetime (YYYY-MM-DDTHH:MM:SS.sssZ).
+                 */
+                url_expires_at?: string;
+                /**
+                 * The file content encoded as base64, when available directly without an additional download.
+                 */
+                content?: string;
+                type: 'audio';
+                /**
+                 * The duration of the audio in seconds.
+                 */
+                duration?: number;
+                /**
+                 * The audio is a voice note (should be displayed differently)
+                 */
+                voice_note: boolean;
+                /**
+                 * The waveform of the voice note, as a list of amplitude values between 0 and 100.
+                 */
+                waveform?: Array<number>;
+            } | {
+                object: 'Attachment';
+                /**
+                 * The unique identifier of the attachment.
+                 */
+                id: string;
+                /**
+                 * The size of the attachment in bytes.
+                 */
+                file_size?: number;
+                /**
+                 * Is the attachment inline in the content.
+                 */
+                is_inline: boolean;
+                /**
+                 * Reserved for email attachments. The Content-ID (CID) used to reference the attachment inline in the email HTML body via `cid:`. Provided without the surrounding angle brackets.
+                 */
+                content_id?: string;
+                /**
+                 * The attachment is not available for download because it was removed from provider servers.
+                 */
+                is_unavailable?: boolean;
+                /**
+                 * The MIME type of the attachment.
+                 */
+                mimetype: string;
+                /**
+                 * The URL to download the attachment.
+                 */
+                url: string;
+                /**
+                 * The URL expiration timestamp. Uses ISO 8601 UTC datetime (YYYY-MM-DDTHH:MM:SS.sssZ).
+                 */
+                url_expires_at?: string;
+                /**
+                 * The file content encoded as base64, when available directly without an additional download.
+                 */
+                content?: string;
+                type: 'img';
+                /**
+                 * The size of the image in pixels.
+                 */
+                size?: {
+                    height: number;
+                    width: number;
+                };
+                /**
+                 * The image is a sticker (should be displayed differently)
+                 */
+                sticker: boolean;
+            } | {
+                object: 'Attachment';
+                /**
+                 * The unique identifier of the attachment.
+                 */
+                id: string;
+                /**
+                 * The size of the attachment in bytes.
+                 */
+                file_size?: number;
+                /**
+                 * Is the attachment inline in the content.
+                 */
+                is_inline: boolean;
+                /**
+                 * Reserved for email attachments. The Content-ID (CID) used to reference the attachment inline in the email HTML body via `cid:`. Provided without the surrounding angle brackets.
+                 */
+                content_id?: string;
+                /**
+                 * The attachment is not available for download because it was removed from provider servers.
+                 */
+                is_unavailable?: boolean;
+                /**
+                 * The MIME type of the attachment.
+                 */
+                mimetype: string;
+                /**
+                 * The URL to download the attachment.
+                 */
+                url: string;
+                /**
+                 * The URL expiration timestamp. Uses ISO 8601 UTC datetime (YYYY-MM-DDTHH:MM:SS.sssZ).
+                 */
+                url_expires_at?: string;
+                /**
+                 * The file content encoded as base64, when available directly without an additional download.
+                 */
+                content?: string;
+                type: 'video';
+                /**
+                 * The duration of the video in seconds.
+                 */
+                duration?: number;
+                /**
+                 * The size of the video in pixels.
+                 */
+                size: {
+                    height: number;
+                    width: number;
+                };
+                /**
+                 * The video is a GIF (should be displayed differently)
+                 */
+                gif: boolean;
+            } | {
+                object: 'Attachment';
+                /**
+                 * The unique identifier of the attachment.
+                 */
+                id: string;
+                /**
+                 * The size of the attachment in bytes.
+                 */
+                file_size?: number;
+                /**
+                 * Is the attachment inline in the content.
+                 */
+                is_inline: boolean;
+                /**
+                 * Reserved for email attachments. The Content-ID (CID) used to reference the attachment inline in the email HTML body via `cid:`. Provided without the surrounding angle brackets.
+                 */
+                content_id?: string;
+                /**
+                 * The attachment is not available for download because it was removed from provider servers.
+                 */
+                is_unavailable?: boolean;
+                /**
+                 * The MIME type of the attachment.
+                 */
+                mimetype: string;
+                /**
+                 * The URL to download the attachment.
+                 */
+                url: string;
+                /**
+                 * The URL expiration timestamp. Uses ISO 8601 UTC datetime (YYYY-MM-DDTHH:MM:SS.sssZ).
+                 */
+                url_expires_at?: string;
+                /**
+                 * The file content encoded as base64, when available directly without an additional download.
+                 */
+                content?: string;
+                type: 'file';
+                /**
+                 * The name of the file, including the extension.
+                 */
+                filename: string;
+            } | {
+                object: 'Attachment';
+                /**
+                 * The unique identifier of the attachment.
+                 */
+                id: string;
+                /**
+                 * The size of the attachment in bytes.
+                 */
+                file_size?: number;
+                /**
+                 * Is the attachment inline in the content.
+                 */
+                is_inline: boolean;
+                /**
+                 * Reserved for email attachments. The Content-ID (CID) used to reference the attachment inline in the email HTML body via `cid:`. Provided without the surrounding angle brackets.
+                 */
+                content_id?: string;
+                /**
+                 * The attachment is not available for download because it was removed from provider servers.
+                 */
+                is_unavailable?: boolean;
+                /**
+                 * The MIME type of the attachment.
+                 */
+                mimetype: string;
+                /**
+                 * The URL of the shared content.
+                 */
+                url: string;
+                /**
+                 * The URL expiration timestamp. Uses ISO 8601 UTC datetime (YYYY-MM-DDTHH:MM:SS.sssZ).
+                 */
+                url_expires_at?: string;
+                /**
+                 * The file content encoded as base64, when available directly without an additional download.
+                 */
+                content?: string;
+                type: 'shared_content';
+                /**
+                 * The type of content being shared.
+                 */
+                media_type: 'post' | 'story' | 'url' | 'reel' | 'job_posting';
+                /**
+                 * The author of the shared content, if applicable.
+                 */
+                author?: string;
+                /**
+                 * A brief description of the shared content.
+                 */
+                description?: string;
+            } | {
+                object: 'Attachment';
+                /**
+                 * The unique identifier of the attachment.
+                 */
+                id: string;
+                /**
+                 * The size of the attachment in bytes.
+                 */
+                file_size?: number;
+                /**
+                 * Is the attachment inline in the content.
+                 */
+                is_inline: boolean;
+                /**
+                 * Reserved for email attachments. The Content-ID (CID) used to reference the attachment inline in the email HTML body via `cid:`. Provided without the surrounding angle brackets.
+                 */
+                content_id?: string;
+                /**
+                 * The attachment is not available for download because it was removed from provider servers.
+                 */
+                is_unavailable?: boolean;
+                /**
+                 * The MIME type of the attachment.
+                 */
+                mimetype: string;
+                /**
+                 * The URL to download the attachment.
+                 */
+                url: string;
+                /**
+                 * The URL expiration timestamp. Uses ISO 8601 UTC datetime (YYYY-MM-DDTHH:MM:SS.sssZ).
+                 */
+                url_expires_at?: string;
+                /**
+                 * The file content encoded as base64, when available directly without an additional download.
+                 */
+                content?: string;
+                type: 'contact_card';
+                /**
+                 * The name of the shared contact.
+                 */
+                display_name?: string;
+                /**
+                 * The organization of the shared contact.
+                 */
+                organization?: string;
+                /**
+                 * The phone numbers of the shared contact.
+                 */
+                phones: Array<{
+                    /**
+                     * The phone number of the shared contact.
+                     */
+                    number: string;
+                    /**
+                     * The label of the phone number, as set by the contact owner (CELL, WORK, ...).
+                     */
+                    type?: string;
+                }>;
+                /**
+                 * The email addresses of the shared contact.
+                 */
+                emails: Array<{
+                    /**
+                     * The email address of the shared contact.
+                     */
+                    address: string;
+                    /**
+                     * The label of the email address, as set by the contact owner (HOME, WORK, ...).
+                     */
+                    type?: string;
+                }>;
+            }>;
+            /**
+             * The user who sent the message.
+             */
+            sender?: {
+                /**
+                 * Unique identifier of the user for the provider. Usually an internal identifier used by the API only.
+                 */
+                id: string;
+                object: 'User';
+                /**
+                 * Type of the user
+                 * - `individual` is an individual user.
+                 * - `organization` is an organization / business entity.
+                 * - `other` is an other type of entity.
+                 */
+                type: 'individual' | 'organization' | 'other';
+                /**
+                 * Public identifier of the user for the provider. Usually a shareable tag visible in urls and profiles.
+                 */
+                public_identifier?: string;
+                /**
+                 * Display name of the user as exposed by the provider.
+                 */
+                display_name: string;
+                /**
+                 * First name of the user.
+                 */
+                first_name?: string;
+                /**
+                 * Last name of the user.
+                 */
+                last_name?: string;
+                /**
+                 * Public url to the profile of the user.
+                 */
+                profile_url?: string;
+                /**
+                 * Public url to the profile picture of the user.
+                 */
+                public_picture_url?: string;
+                /**
+                 * Private url to download the profile picture of the user. This url require authentication.
+                 */
+                private_picture_download_url?: string;
+                /**
+                 * Description of the user.
+                 */
+                description?: string;
+                /**
+                 * Provider-specific user data.
+                 */
+                specifics?: unknown;
+            };
+            object: 'ForwardedMessage';
+        };
+        specifics?: unknown;
+    };
+};
+
+export type GetWhatsappChannelMessageResponse = GetWhatsappChannelMessageResponses[keyof GetWhatsappChannelMessageResponses];
+
+export type SendWhatsappChannelMessageData = {
+    /**
+     * Message to publish in a WhatsApp channel. Quoting another message is not supported.
+     */
+    body: {
+        /**
+         * The textual content of first message to be sent. It's recommended not to use HTML or Markdown. To mention a chat participant, write `@` followed by their user ID, as found in `sender_id` or the chat attendees: it is replaced with their name and notifies them where the provider supports mentions. A provider may still deliver the mention as plain text.
+         */
+        text: string;
+        /**
+         * The list of attachments (uploaded files or a shared post or job) to be sent with the message.
+         */
+        attachments?: Array<{
+            /**
+             * Content of the file encoded as base64. For large files, prefer using multipart, learn more here: https://developer.unipile.com/v2.0/reference/api-usage#sending-files
+             */
+            content: string;
+            /**
+             * <a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Basics_of_HTTP/MIME_types/Common_types">MIME type</a> of the file.
+             */
+            content_type: string;
+            /**
+             * Name of the file (including extension).
+             */
+            filename: string;
+            /**
+             * Metadata of the the file.
+             */
+            metadata?: {
+                /**
+                 * Duration of the media file.
+                 */
+                duration?: number;
+                /**
+                 * Waveform of an audio file sent as a voice note, as a list of up to 64 amplitude values between 0 and 100. When omitted, it is computed from the audio file if the provider displays one.
+                 */
+                waveform?: Array<number>;
+            };
+            /**
+             * Defines how the attachment should be sent, if the provider supports multiple modes.
+             * Omitted: use the provider’s native default behavior.
+             * - `file` send as a regular uploaded file.
+             * - `native` send as a native media (displayed picture, animated GIF, voice note, recorded video, etc.)
+             * - `sticker` send an image as a sticker.
+             */
+            send_mode?: 'file' | 'native' | 'sticker';
+            /**
+             * Deprecated compatibility flag for audio attachments. Use `send_mode: "native"` instead.
+             *
+             * @deprecated
+             */
+            voice_note?: boolean;
+        }>;
+    };
+    path: {
+        /**
+         * The WhatsApp channel ID returned by List WhatsApp Channels.
+         */
+        channel_id: string;
+        /**
+         * ID of the Account (acc_xxx) to call the method on behalf of.
+         */
+        account_id: string;
+    };
+    query?: never;
+    url: '/v2/{account_id}/whatsapp/channels/{channel_id}/messages/send';
+};
+
+export type SendWhatsappChannelMessageResponses = {
+    /**
+     * Default Response
+     */
+    200: {
+        object: 'MessageSent';
+        /**
+         * The ID of the message sent. Some providers send attachments separately from the text content, which can result in multiple sent message IDs.
+         */
+        message_id: string | Array<string> | null;
+    };
+};
+
+export type SendWhatsappChannelMessageResponse = SendWhatsappChannelMessageResponses[keyof SendWhatsappChannelMessageResponses];
+
 export type GetEmailCategoriesData = {
     body?: never;
     path: {
@@ -81639,7 +88118,7 @@ export type GetCategoryEmailsListData = {
          */
         q?: string;
         /**
-         * Speed up the response by only returning the email metadata. body and body_plain are empty strings, and attachments metadata is excluded.
+         * Speed up the response by only returning the email metadata. body, body_plain, and snippet are empty strings, and attachments metadata is excluded.
          */
         meta_only?: boolean;
         /**
@@ -81722,7 +88201,7 @@ export type GetCategoryEmailsListResponses = {
              */
             body_plain: string;
             /**
-             * A short preview of the email, not its complete plain-text body. Use body_plain for the full text.
+             * A short preview of the email, not its complete plain-text body. Use body_plain for the full text. An empty string when meta_only=true.
              */
             snippet: string;
             /**
@@ -82256,6 +88735,8 @@ export type SolveCheckpointResponses = {
              */
             channel?: 'EMAIL' | 'SMS' | 'WHATSAPP';
         } | {
+            type: 'EMOJI_CONFIRMATION';
+        } | {
             type: 'CONTRACT_SELECTION';
             /**
              * A list of contracts to choose from.
@@ -82590,12 +89071,13 @@ export type SolveCheckpointResponses = {
          * - `linkedin` is LinkedIn.
          * - `instagram` is Instagram.
          * - `facebook` is Facebook.
+         * - `google_messages` is Google Messages.
          * - `google` is Google.
          * - `outlook` is Outlook.
          * - `telegram` is Telegram.
          * - `imap` is IMAP.
          */
-        provider: 'mock' | 'whatsapp' | 'linkedin' | 'google' | 'outlook' | 'imap' | 'telegram' | 'instagram' | 'facebook';
+        provider: 'mock' | 'whatsapp' | 'linkedin' | 'google_messages' | 'google' | 'outlook' | 'imap' | 'telegram' | 'instagram' | 'facebook';
         /**
          * If the provider is OAuth, this is the scope of comma-separated permissions granted to the account.
          */
@@ -82769,6 +89251,8 @@ export type RequestCheckpointResponses = {
              * The channel the one-time password was sent through, when known.
              */
             channel?: 'EMAIL' | 'SMS' | 'WHATSAPP';
+        } | {
+            type: 'EMOJI_CONFIRMATION';
         } | {
             type: 'CONTRACT_SELECTION';
             /**
@@ -83219,6 +89703,226 @@ export type StartAuthIntentData = {
                  */
                 protocol?: 'https' | 'http' | 'socks5' | 'socks4';
             } | boolean | undefined;
+        };
+    } | {
+        /**
+         * The provider to authenticate with.
+         */
+        provider: 'google_messages';
+        /**
+         * The user agent of the browser used during Hosted Auth. It can be collected with `navigator.userAgent`.
+         */
+        user_agent?: string;
+        /**
+         * Cookie Authentication
+         *
+         * Authenticate using the Google session cookies (SID, HSID, SSID, OSID, APISID, SAPISID, __Secure-1PSIDTS), then confirm the emoji displayed on the phone.
+         */
+        credentials: {
+            /**
+             * Cookie SID.
+             */
+            SID: string;
+            /**
+             * Cookie HSID.
+             */
+            HSID: string;
+            /**
+             * Cookie SSID.
+             */
+            SSID: string;
+            /**
+             * Cookie OSID.
+             */
+            OSID: string;
+            /**
+             * Cookie APISID.
+             */
+            APISID: string;
+            /**
+             * Cookie SAPISID.
+             */
+            SAPISID: string;
+            /**
+             * Cookie __Secure-1PSIDTS. It is renewed by the browser, so it must be collected right before authenticating.
+             */
+            __Secure_1PSIDTS: string;
+            /**
+             * Cookie __Secure-1PSID (long-lived rotation parent).
+             */
+            __Secure_1PSID?: string;
+            /**
+             * Cookie __Secure-3PSID.
+             */
+            __Secure_3PSID?: string;
+            /**
+             * Cookie __Secure-3PSIDTS.
+             */
+            __Secure_3PSIDTS?: string;
+            /**
+             * Cookie SIDCC.
+             */
+            SIDCC?: string;
+            /**
+             * Cookie __Secure-1PSIDCC.
+             */
+            __Secure_1PSIDCC?: string;
+            /**
+             * Cookie __Secure-3PSIDCC.
+             */
+            __Secure_3PSIDCC?: string;
+        };
+        /**
+         * Browser device session
+         *
+         * The Google Messages web device a browser already registered (its key pair and tachyon token), captured by the UniLogin extension. Lets Unipile maintain the session without registering a new device, which Google now refuses without a browser attestation. Google builds the device records (mobile/browser) from the account on connect, so they are not part of this input.
+         */
+        device_session?: {
+            /**
+             * Base64 of the 32-byte P-256 private key the browser registered (localStorage crypto_priv_key).
+             */
+            crypto_priv_key: string;
+            /**
+             * Base64 of the 65-byte uncompressed public key (localStorage crypto_pub_key).
+             */
+            crypto_pub_key: string;
+            /**
+             * Base64 of the message AES key (g_crypto_msg_enc_key).
+             */
+            aes_key: string;
+            /**
+             * Base64 of the message HMAC key (g_crypto_msg_hmac).
+             */
+            hmac_key: string;
+            /**
+             * Base64 of the tachyon auth token (bg_tachyon_auth_token).
+             */
+            tachyon_token: string;
+            /**
+             * The phone's registration UUID (bg_tachyon_dest_registration_id).
+             */
+            dest_reg_id: string;
+            /**
+             * The device registration UUID (bg_tachyon_registration_id).
+             */
+            pairing_id: string;
+            /**
+             * The bugle session UUID (last_bugle_session_id).
+             */
+            session_id?: string;
+        };
+        /**
+         * Index of the Google account to connect when the browser session holds several Google accounts: the N of `messages.google.com/web/u/N`. Without it (nor `google_account_email`), the first account of the session with a Google Messages phone is used.
+         */
+        google_account_index?: number;
+        /**
+         * Email of the Google account to connect, when the browser session holds several Google accounts and its index is unknown. The account is looked up among the session's accounts.
+         */
+        google_account_email?: string;
+        /**
+         * Google Messages specific configuration.
+         */
+        config?: {
+            /**
+             * Custom proxy
+             *
+             * A custom proxy used to connect to the account provider. When Automatic Proxy Protection applies to the provider, Unipile manages the proxy by default. A custom proxy overrides Automatic Proxy Protection. Read more in the Proxy documentation.
+             */
+            custom_proxy?: {
+                /**
+                 * The hostname or IP address of the proxy, without a scheme, port, path or credentials. Enclose IPv6 addresses in brackets.
+                 */
+                host: string;
+                /**
+                 * The port of the proxy, between 1 and 65535.
+                 */
+                port: number;
+                /**
+                 * The username to connect to the proxy. Omitted, null or empty credentials select unauthenticated access when both credentials are absent. SOCKS5 requires both a non-empty username and password for authentication, each at most 255 bytes.
+                 */
+                username?: string | null;
+                /**
+                 * The password to connect to the proxy. Omitted, null or empty credentials select unauthenticated access when both credentials are absent. SOCKS5 requires both a non-empty username and password for authentication, each at most 255 bytes. HTTP Basic authentication permits an empty username or password.
+                 */
+                password?: string | null;
+                /**
+                 * The protocol of the proxy. Defaults to `https`.
+                 * - `https` is HTTPS.
+                 * - `http` is HTTP.
+                 * - `socks5` is SOCKS5.
+                 * - `socks4` is SOCKS4.
+                 */
+                protocol?: 'https' | 'http' | 'socks5' | 'socks4';
+            };
+            /**
+             * Automatic proxy configuration
+             *
+             * Country preferences for automatic proxy assignment. Explicitly selected countries must be part of Unipile’s proxy offering for the provider. If omitted, Unipile determines the preferred country automatically. The fallback setting determines whether an available proxy from another country may be used when no proxy is available in the preferred country.
+             */
+            auto_proxy_config?: {
+                /**
+                 * An ISO 3166-1 alpha-2 country code for the automatic proxy location, normalized to uppercase. Choose from the <a href="https://developer.unipile.com/v2.0/docs/proxys#countries">countries where Unipile offers automatic proxies</a>. A proxy may be temporarily unavailable even in a country included in the offering.
+                 */
+                country?: string;
+                /**
+                 * An IPv4 address used to infer the automatic proxy location. If Unipile does not offer proxies in the inferred country, or no proxy is currently available there, allow_country_fallback controls whether an available proxy from another country may be used.
+                 */
+                ip?: string;
+                /**
+                 * Whether an available proxy from another country may be used when none is available in the rotation country, during authentication and throughout the account lifetime. Defaults to true. An explicitly selected country must be part of Unipile’s proxy offering for the provider, even when fallback is allowed. A proxy may be temporarily unavailable in a country included in the offering. Authentication fails if no proxy is available in any allowed country. If false, authentication fails when no proxy is available in the rotation country. If the selected proxy later fails and no replacement is available there, the account enters Service interruption. Rotation to another available proxy in that country remains allowed.
+                 */
+                allow_country_fallback?: boolean;
+            };
+            /**
+             * The authentication methods to show in the hosted auth, in this order.
+             * `unilogin` : Connect the active browser session through the UniLogin extension
+             * `cookies` : Cookies Authentication
+             *
+             */
+            allow_methods?: Array<'cookies' | 'unilogin'>;
+            /**
+             * Name of the connection in the phone's Google Messages device list. Defaults to the name of the application connecting the account.
+             */
+            device_name?: string;
+            [key: string]: unknown | {
+                /**
+                 * The hostname or IP address of the proxy, without a scheme, port, path or credentials. Enclose IPv6 addresses in brackets.
+                 */
+                host: string;
+                /**
+                 * The port of the proxy, between 1 and 65535.
+                 */
+                port: number;
+                /**
+                 * The username to connect to the proxy. Omitted, null or empty credentials select unauthenticated access when both credentials are absent. SOCKS5 requires both a non-empty username and password for authentication, each at most 255 bytes.
+                 */
+                username?: string | null;
+                /**
+                 * The password to connect to the proxy. Omitted, null or empty credentials select unauthenticated access when both credentials are absent. SOCKS5 requires both a non-empty username and password for authentication, each at most 255 bytes. HTTP Basic authentication permits an empty username or password.
+                 */
+                password?: string | null;
+                /**
+                 * The protocol of the proxy. Defaults to `https`.
+                 * - `https` is HTTPS.
+                 * - `http` is HTTP.
+                 * - `socks5` is SOCKS5.
+                 * - `socks4` is SOCKS4.
+                 */
+                protocol?: 'https' | 'http' | 'socks5' | 'socks4';
+            } | {
+                /**
+                 * An ISO 3166-1 alpha-2 country code for the automatic proxy location, normalized to uppercase. Choose from the <a href="https://developer.unipile.com/v2.0/docs/proxys#countries">countries where Unipile offers automatic proxies</a>. A proxy may be temporarily unavailable even in a country included in the offering.
+                 */
+                country?: string;
+                /**
+                 * An IPv4 address used to infer the automatic proxy location. If Unipile does not offer proxies in the inferred country, or no proxy is currently available there, allow_country_fallback controls whether an available proxy from another country may be used.
+                 */
+                ip?: string;
+                /**
+                 * Whether an available proxy from another country may be used when none is available in the rotation country, during authentication and throughout the account lifetime. Defaults to true. An explicitly selected country must be part of Unipile’s proxy offering for the provider, even when fallback is allowed. A proxy may be temporarily unavailable in a country included in the offering. Authentication fails if no proxy is available in any allowed country. If false, authentication fails when no proxy is available in the rotation country. If the selected proxy later fails and no replacement is available there, the account enters Service interruption. Rotation to another available proxy in that country remains allowed.
+                 */
+                allow_country_fallback?: boolean;
+            } | Array<'cookies' | 'unilogin'> | string | undefined;
         };
     } | {
         /**
@@ -83989,9 +90693,9 @@ export type StartAuthIntentData = {
         /**
          * The provider to connect with UniLogin.
          */
-        provider: 'linkedin' | 'instagram' | 'facebook';
+        provider: 'linkedin' | 'instagram' | 'facebook' | 'google_messages';
         /**
-         * The existing LinkedIn, Instagram or Facebook Account to reconnect. Omit it to link a new Account.
+         * The existing LinkedIn, Instagram, Facebook or Google Messages Account to reconnect. Omit it to link a new Account.
          */
         account_id?: string;
         /**
@@ -84095,6 +90799,8 @@ export type StartAuthIntentResponses = {
              * The channel the one-time password was sent through, when known.
              */
             channel?: 'EMAIL' | 'SMS' | 'WHATSAPP';
+        } | {
+            type: 'EMOJI_CONFIRMATION';
         } | {
             type: 'CONTRACT_SELECTION';
             /**
@@ -84430,12 +91136,13 @@ export type StartAuthIntentResponses = {
          * - `linkedin` is LinkedIn.
          * - `instagram` is Instagram.
          * - `facebook` is Facebook.
+         * - `google_messages` is Google Messages.
          * - `google` is Google.
          * - `outlook` is Outlook.
          * - `telegram` is Telegram.
          * - `imap` is IMAP.
          */
-        provider: 'mock' | 'whatsapp' | 'linkedin' | 'google' | 'outlook' | 'imap' | 'telegram' | 'instagram' | 'facebook';
+        provider: 'mock' | 'whatsapp' | 'linkedin' | 'google_messages' | 'google' | 'outlook' | 'imap' | 'telegram' | 'instagram' | 'facebook';
         /**
          * If the provider is OAuth, this is the scope of comma-separated permissions granted to the account.
          */
@@ -84828,6 +91535,111 @@ export type CreateAuthLinkData = {
                 allow_methods?: Array<'qr' | 'pairing'>;
             };
             /**
+             * Google Messages specific configuration.
+             */
+            google_messages?: {
+                /**
+                 * Custom proxy
+                 *
+                 * A custom proxy used to connect to the account provider. When Automatic Proxy Protection applies to the provider, Unipile manages the proxy by default. A custom proxy overrides Automatic Proxy Protection. Read more in the Proxy documentation.
+                 */
+                custom_proxy?: {
+                    /**
+                     * The hostname or IP address of the proxy, without a scheme, port, path or credentials. Enclose IPv6 addresses in brackets.
+                     */
+                    host: string;
+                    /**
+                     * The port of the proxy, between 1 and 65535.
+                     */
+                    port: number;
+                    /**
+                     * The username to connect to the proxy. Omitted, null or empty credentials select unauthenticated access when both credentials are absent. SOCKS5 requires both a non-empty username and password for authentication, each at most 255 bytes.
+                     */
+                    username?: string | null;
+                    /**
+                     * The password to connect to the proxy. Omitted, null or empty credentials select unauthenticated access when both credentials are absent. SOCKS5 requires both a non-empty username and password for authentication, each at most 255 bytes. HTTP Basic authentication permits an empty username or password.
+                     */
+                    password?: string | null;
+                    /**
+                     * The protocol of the proxy. Defaults to `https`.
+                     * - `https` is HTTPS.
+                     * - `http` is HTTP.
+                     * - `socks5` is SOCKS5.
+                     * - `socks4` is SOCKS4.
+                     */
+                    protocol?: 'https' | 'http' | 'socks5' | 'socks4';
+                };
+                /**
+                 * Automatic proxy configuration
+                 *
+                 * Country preferences for automatic proxy assignment. Explicitly selected countries must be part of Unipile’s proxy offering for the provider. If omitted, Unipile determines the preferred country automatically. The fallback setting determines whether an available proxy from another country may be used when no proxy is available in the preferred country.
+                 */
+                auto_proxy_config?: {
+                    /**
+                     * An ISO 3166-1 alpha-2 country code for the automatic proxy location, normalized to uppercase. Choose from the <a href="https://developer.unipile.com/v2.0/docs/proxys#countries">countries where Unipile offers automatic proxies</a>. A proxy may be temporarily unavailable even in a country included in the offering.
+                     */
+                    country?: string;
+                    /**
+                     * An IPv4 address used to infer the automatic proxy location. If Unipile does not offer proxies in the inferred country, or no proxy is currently available there, allow_country_fallback controls whether an available proxy from another country may be used.
+                     */
+                    ip?: string;
+                    /**
+                     * Whether an available proxy from another country may be used when none is available in the rotation country, during authentication and throughout the account lifetime. Defaults to true. An explicitly selected country must be part of Unipile’s proxy offering for the provider, even when fallback is allowed. A proxy may be temporarily unavailable in a country included in the offering. Authentication fails if no proxy is available in any allowed country. If false, authentication fails when no proxy is available in the rotation country. If the selected proxy later fails and no replacement is available there, the account enters Service interruption. Rotation to another available proxy in that country remains allowed.
+                     */
+                    allow_country_fallback?: boolean;
+                };
+                /**
+                 * The authentication methods to show in the hosted auth, in this order.
+                 * `unilogin` : Connect the active browser session through the UniLogin extension
+                 * `cookies` : Cookies Authentication
+                 *
+                 */
+                allow_methods?: Array<'cookies' | 'unilogin'>;
+                /**
+                 * Name of the connection in the phone's Google Messages device list. Defaults to the name of the application connecting the account.
+                 */
+                device_name?: string;
+                [key: string]: unknown | {
+                    /**
+                     * The hostname or IP address of the proxy, without a scheme, port, path or credentials. Enclose IPv6 addresses in brackets.
+                     */
+                    host: string;
+                    /**
+                     * The port of the proxy, between 1 and 65535.
+                     */
+                    port: number;
+                    /**
+                     * The username to connect to the proxy. Omitted, null or empty credentials select unauthenticated access when both credentials are absent. SOCKS5 requires both a non-empty username and password for authentication, each at most 255 bytes.
+                     */
+                    username?: string | null;
+                    /**
+                     * The password to connect to the proxy. Omitted, null or empty credentials select unauthenticated access when both credentials are absent. SOCKS5 requires both a non-empty username and password for authentication, each at most 255 bytes. HTTP Basic authentication permits an empty username or password.
+                     */
+                    password?: string | null;
+                    /**
+                     * The protocol of the proxy. Defaults to `https`.
+                     * - `https` is HTTPS.
+                     * - `http` is HTTP.
+                     * - `socks5` is SOCKS5.
+                     * - `socks4` is SOCKS4.
+                     */
+                    protocol?: 'https' | 'http' | 'socks5' | 'socks4';
+                } | {
+                    /**
+                     * An ISO 3166-1 alpha-2 country code for the automatic proxy location, normalized to uppercase. Choose from the <a href="https://developer.unipile.com/v2.0/docs/proxys#countries">countries where Unipile offers automatic proxies</a>. A proxy may be temporarily unavailable even in a country included in the offering.
+                     */
+                    country?: string;
+                    /**
+                     * An IPv4 address used to infer the automatic proxy location. If Unipile does not offer proxies in the inferred country, or no proxy is currently available there, allow_country_fallback controls whether an available proxy from another country may be used.
+                     */
+                    ip?: string;
+                    /**
+                     * Whether an available proxy from another country may be used when none is available in the rotation country, during authentication and throughout the account lifetime. Defaults to true. An explicitly selected country must be part of Unipile’s proxy offering for the provider, even when fallback is allowed. A proxy may be temporarily unavailable in a country included in the offering. Authentication fails if no proxy is available in any allowed country. If false, authentication fails when no proxy is available in the rotation country. If the selected proxy later fails and no replacement is available there, the account enters Service interruption. Rotation to another available proxy in that country remains allowed.
+                     */
+                    allow_country_fallback?: boolean;
+                } | Array<'cookies' | 'unilogin'> | string | undefined;
+            };
+            /**
              * Instagram specific configuration.
              */
             instagram?: {
@@ -85214,7 +92026,7 @@ export type CreateAuthLinkData = {
          * - a specific provider to list only that provider.
          * - give an array of specific providers.
          */
-        providers: '*' | '*:MESSAGING' | '*:EMAILS' | '*:CALENDAR' | '*:SOCIAL' | 'linkedin' | 'mock' | 'whatsapp' | 'google' | 'outlook' | 'imap' | 'telegram' | 'instagram' | 'facebook' | Array<'linkedin' | 'mock' | 'whatsapp' | 'google' | 'outlook' | 'imap' | 'telegram' | 'instagram' | 'facebook'>;
+        providers: '*' | '*:MESSAGING' | '*:EMAILS' | '*:CALENDAR' | '*:SOCIAL' | 'linkedin' | 'mock' | 'whatsapp' | 'google' | 'outlook' | 'imap' | 'telegram' | 'instagram' | 'facebook' | 'google_messages' | Array<'linkedin' | 'mock' | 'whatsapp' | 'google' | 'outlook' | 'imap' | 'telegram' | 'instagram' | 'facebook' | 'google_messages'>;
         /**
          * The Scope assigned to the newly linked account.
          */
@@ -85509,6 +92321,111 @@ export type CreateAuthLinkData = {
                  *
                  */
                 allow_methods?: Array<'qr' | 'pairing'>;
+            };
+            /**
+             * Google Messages specific configuration.
+             */
+            google_messages?: {
+                /**
+                 * Custom proxy
+                 *
+                 * A custom proxy used to connect to the account provider. When Automatic Proxy Protection applies to the provider, Unipile manages the proxy by default. A custom proxy overrides Automatic Proxy Protection. Read more in the Proxy documentation.
+                 */
+                custom_proxy?: {
+                    /**
+                     * The hostname or IP address of the proxy, without a scheme, port, path or credentials. Enclose IPv6 addresses in brackets.
+                     */
+                    host: string;
+                    /**
+                     * The port of the proxy, between 1 and 65535.
+                     */
+                    port: number;
+                    /**
+                     * The username to connect to the proxy. Omitted, null or empty credentials select unauthenticated access when both credentials are absent. SOCKS5 requires both a non-empty username and password for authentication, each at most 255 bytes.
+                     */
+                    username?: string | null;
+                    /**
+                     * The password to connect to the proxy. Omitted, null or empty credentials select unauthenticated access when both credentials are absent. SOCKS5 requires both a non-empty username and password for authentication, each at most 255 bytes. HTTP Basic authentication permits an empty username or password.
+                     */
+                    password?: string | null;
+                    /**
+                     * The protocol of the proxy. Defaults to `https`.
+                     * - `https` is HTTPS.
+                     * - `http` is HTTP.
+                     * - `socks5` is SOCKS5.
+                     * - `socks4` is SOCKS4.
+                     */
+                    protocol?: 'https' | 'http' | 'socks5' | 'socks4';
+                };
+                /**
+                 * Automatic proxy configuration
+                 *
+                 * Country preferences for automatic proxy assignment. Explicitly selected countries must be part of Unipile’s proxy offering for the provider. If omitted, Unipile determines the preferred country automatically. The fallback setting determines whether an available proxy from another country may be used when no proxy is available in the preferred country.
+                 */
+                auto_proxy_config?: {
+                    /**
+                     * An ISO 3166-1 alpha-2 country code for the automatic proxy location, normalized to uppercase. Choose from the <a href="https://developer.unipile.com/v2.0/docs/proxys#countries">countries where Unipile offers automatic proxies</a>. A proxy may be temporarily unavailable even in a country included in the offering.
+                     */
+                    country?: string;
+                    /**
+                     * An IPv4 address used to infer the automatic proxy location. If Unipile does not offer proxies in the inferred country, or no proxy is currently available there, allow_country_fallback controls whether an available proxy from another country may be used.
+                     */
+                    ip?: string;
+                    /**
+                     * Whether an available proxy from another country may be used when none is available in the rotation country, during authentication and throughout the account lifetime. Defaults to true. An explicitly selected country must be part of Unipile’s proxy offering for the provider, even when fallback is allowed. A proxy may be temporarily unavailable in a country included in the offering. Authentication fails if no proxy is available in any allowed country. If false, authentication fails when no proxy is available in the rotation country. If the selected proxy later fails and no replacement is available there, the account enters Service interruption. Rotation to another available proxy in that country remains allowed.
+                     */
+                    allow_country_fallback?: boolean;
+                };
+                /**
+                 * The authentication methods to show in the hosted auth, in this order.
+                 * `unilogin` : Connect the active browser session through the UniLogin extension
+                 * `cookies` : Cookies Authentication
+                 *
+                 */
+                allow_methods?: Array<'cookies' | 'unilogin'>;
+                /**
+                 * Name of the connection in the phone's Google Messages device list. Defaults to the name of the application connecting the account.
+                 */
+                device_name?: string;
+                [key: string]: unknown | {
+                    /**
+                     * The hostname or IP address of the proxy, without a scheme, port, path or credentials. Enclose IPv6 addresses in brackets.
+                     */
+                    host: string;
+                    /**
+                     * The port of the proxy, between 1 and 65535.
+                     */
+                    port: number;
+                    /**
+                     * The username to connect to the proxy. Omitted, null or empty credentials select unauthenticated access when both credentials are absent. SOCKS5 requires both a non-empty username and password for authentication, each at most 255 bytes.
+                     */
+                    username?: string | null;
+                    /**
+                     * The password to connect to the proxy. Omitted, null or empty credentials select unauthenticated access when both credentials are absent. SOCKS5 requires both a non-empty username and password for authentication, each at most 255 bytes. HTTP Basic authentication permits an empty username or password.
+                     */
+                    password?: string | null;
+                    /**
+                     * The protocol of the proxy. Defaults to `https`.
+                     * - `https` is HTTPS.
+                     * - `http` is HTTP.
+                     * - `socks5` is SOCKS5.
+                     * - `socks4` is SOCKS4.
+                     */
+                    protocol?: 'https' | 'http' | 'socks5' | 'socks4';
+                } | {
+                    /**
+                     * An ISO 3166-1 alpha-2 country code for the automatic proxy location, normalized to uppercase. Choose from the <a href="https://developer.unipile.com/v2.0/docs/proxys#countries">countries where Unipile offers automatic proxies</a>. A proxy may be temporarily unavailable even in a country included in the offering.
+                     */
+                    country?: string;
+                    /**
+                     * An IPv4 address used to infer the automatic proxy location. If Unipile does not offer proxies in the inferred country, or no proxy is currently available there, allow_country_fallback controls whether an available proxy from another country may be used.
+                     */
+                    ip?: string;
+                    /**
+                     * Whether an available proxy from another country may be used when none is available in the rotation country, during authentication and throughout the account lifetime. Defaults to true. An explicitly selected country must be part of Unipile’s proxy offering for the provider, even when fallback is allowed. A proxy may be temporarily unavailable in a country included in the offering. Authentication fails if no proxy is available in any allowed country. If false, authentication fails when no proxy is available in the rotation country. If the selected proxy later fails and no replacement is available there, the account enters Service interruption. Rotation to another available proxy in that country remains allowed.
+                     */
+                    allow_country_fallback?: boolean;
+                } | Array<'cookies' | 'unilogin'> | string | undefined;
             };
             /**
              * Instagram specific configuration.
@@ -86000,12 +92917,13 @@ export type GetAccountResponses = {
          * - `linkedin` is LinkedIn.
          * - `instagram` is Instagram.
          * - `facebook` is Facebook.
+         * - `google_messages` is Google Messages.
          * - `google` is Google.
          * - `outlook` is Outlook.
          * - `telegram` is Telegram.
          * - `imap` is IMAP.
          */
-        provider: 'mock' | 'whatsapp' | 'linkedin' | 'google' | 'outlook' | 'imap' | 'telegram' | 'instagram' | 'facebook';
+        provider: 'mock' | 'whatsapp' | 'linkedin' | 'google_messages' | 'google' | 'outlook' | 'imap' | 'telegram' | 'instagram' | 'facebook';
         /**
          * If the provider is OAuth, this is the scope of comma-separated permissions granted to the account.
          */
@@ -86221,12 +93139,13 @@ export type UpdateAccountResponses = {
          * - `linkedin` is LinkedIn.
          * - `instagram` is Instagram.
          * - `facebook` is Facebook.
+         * - `google_messages` is Google Messages.
          * - `google` is Google.
          * - `outlook` is Outlook.
          * - `telegram` is Telegram.
          * - `imap` is IMAP.
          */
-        provider: 'mock' | 'whatsapp' | 'linkedin' | 'google' | 'outlook' | 'imap' | 'telegram' | 'instagram' | 'facebook';
+        provider: 'mock' | 'whatsapp' | 'linkedin' | 'google_messages' | 'google' | 'outlook' | 'imap' | 'telegram' | 'instagram' | 'facebook';
         /**
          * If the provider is OAuth, this is the scope of comma-separated permissions granted to the account.
          */
@@ -86345,12 +93264,13 @@ export type ListAccountsData = {
          * - `linkedin` is LinkedIn.
          * - `instagram` is Instagram.
          * - `facebook` is Facebook.
+         * - `google_messages` is Google Messages.
          * - `google` is Google.
          * - `outlook` is Outlook.
          * - `telegram` is Telegram.
          * - `imap` is IMAP.
          */
-        provider?: 'linkedin' | 'mock' | 'whatsapp' | 'google' | 'outlook' | 'imap' | 'telegram' | 'instagram' | 'facebook';
+        provider?: 'linkedin' | 'mock' | 'whatsapp' | 'google' | 'outlook' | 'imap' | 'telegram' | 'instagram' | 'facebook' | 'google_messages';
         /**
          * Filter to return only accounts matching the given search term on `name` or `id`.
          */
@@ -86423,12 +93343,13 @@ export type ListAccountsResponses = {
              * - `linkedin` is LinkedIn.
              * - `instagram` is Instagram.
              * - `facebook` is Facebook.
+             * - `google_messages` is Google Messages.
              * - `google` is Google.
              * - `outlook` is Outlook.
              * - `telegram` is Telegram.
              * - `imap` is IMAP.
              */
-            provider: 'mock' | 'whatsapp' | 'linkedin' | 'google' | 'outlook' | 'imap' | 'telegram' | 'instagram' | 'facebook';
+            provider: 'mock' | 'whatsapp' | 'linkedin' | 'google_messages' | 'google' | 'outlook' | 'imap' | 'telegram' | 'instagram' | 'facebook';
             /**
              * If the provider is OAuth, this is the scope of comma-separated permissions granted to the account.
              */
@@ -87154,6 +94075,10 @@ export type ListWebhookEndpointsData = {
     path?: never;
     query?: {
         /**
+         * Return only webhook destinations assigned to this Scope.
+         */
+        account_scope_id?: string;
+        /**
          * An offset used for pagination.
          */
         offset?: string;
@@ -87180,6 +94105,10 @@ export type ListWebhookEndpointsResponses = {
             object: 'WebhookEndpoint';
             id: string;
             application_id: string;
+            /**
+             * Scope that bounds the destination when linked to a Scope.
+             */
+            account_scope_id?: string;
             account_ids: Array<string>;
             account_targets: Array<{
                 account_name: string | null;
@@ -87190,12 +94119,13 @@ export type ListWebhookEndpointsResponses = {
                  * - `linkedin` is LinkedIn.
                  * - `instagram` is Instagram.
                  * - `facebook` is Facebook.
+                 * - `google_messages` is Google Messages.
                  * - `google` is Google.
                  * - `outlook` is Outlook.
                  * - `telegram` is Telegram.
                  * - `imap` is IMAP.
                  */
-                account_provider: 'mock' | 'whatsapp' | 'linkedin' | 'google' | 'outlook' | 'imap' | 'telegram' | 'instagram' | 'facebook';
+                account_provider: 'mock' | 'whatsapp' | 'linkedin' | 'google_messages' | 'google' | 'outlook' | 'imap' | 'telegram' | 'instagram' | 'facebook';
                 object: 'WebhookEndpointAccountTarget';
                 id: string;
                 status: 'active' | 'deleted';
@@ -87210,12 +94140,16 @@ export type ListWebhookEndpointsResponse = ListWebhookEndpointsResponses[keyof L
 export type CreateWebhookEndpointData = {
     body: {
         /**
+         * Immutable Scope of this destination. A scoped API key inherits its own Scope. With a service key, omit this field to create an application destination. All Account keys in the selected Scope can manage this destination and read its signing secret.
+         */
+        account_scope_id?: string;
+        /**
          * The events that will trigger the webhook endpoint.
          * Refer to [Events Types](https://developer.unipile.com/v2.0/reference/event-types-1) to see the list of available values.
          */
         trigger_events: Array<'account.status.disconnected' | 'account.status.running' | 'account.status.errored' | 'account.status.degraded' | 'account.status.partial' | 'account.locked' | 'account.unlocked' | 'account.add' | 'account.reconnect' | 'account.remove' | 'account.initial_sync.running' | 'account.initial_sync.failed' | 'account.initial_sync.completed' | 'message.new' | 'message.update' | 'message.delete' | 'message.receipt.read' | 'message.receipt.delivery' | 'message.reaction.new' | 'message.reaction.delete' | 'chat.delete' | 'chat.update' | 'email.new' | 'email.new.bounce' | 'email.update' | 'email.delete' | 'email.draft.new' | 'email.draft.delete' | 'email.folder.create' | 'email.folder.update' | 'email.folder.delete' | 'calendar.create' | 'calendar.update' | 'calendar.delete' | 'calendar.event.new' | 'calendar.event.update' | 'calendar.event.delete' | 'tracking.open' | 'tracking.click' | 'relation.new' | 'follower.new' | 'blocked.new'>;
         /**
-         * Restrict the webhook to specific accounts. Leave empty or omit the field to listen to events from every account in the application.
+         * Select accounts within the destination’s Scope or application. An empty or omitted list includes all current and future accounts within that boundary.
          */
         account_ids?: Array<string>;
         /**
@@ -87245,6 +94179,10 @@ export type CreateWebhookEndpointResponses = {
         object: 'WebhookEndpoint';
         id: string;
         application_id: string;
+        /**
+         * Scope that bounds the destination when linked to a Scope.
+         */
+        account_scope_id?: string;
         account_ids: Array<string>;
         account_targets: Array<{
             account_name: string | null;
@@ -87255,12 +94193,13 @@ export type CreateWebhookEndpointResponses = {
              * - `linkedin` is LinkedIn.
              * - `instagram` is Instagram.
              * - `facebook` is Facebook.
+             * - `google_messages` is Google Messages.
              * - `google` is Google.
              * - `outlook` is Outlook.
              * - `telegram` is Telegram.
              * - `imap` is IMAP.
              */
-            account_provider: 'mock' | 'whatsapp' | 'linkedin' | 'google' | 'outlook' | 'imap' | 'telegram' | 'instagram' | 'facebook';
+            account_provider: 'mock' | 'whatsapp' | 'linkedin' | 'google_messages' | 'google' | 'outlook' | 'imap' | 'telegram' | 'instagram' | 'facebook';
             object: 'WebhookEndpointAccountTarget';
             id: string;
             status: 'active' | 'deleted';
@@ -87318,6 +94257,10 @@ export type GetWebhookEndpointResponses = {
         object: 'WebhookEndpoint';
         id: string;
         application_id: string;
+        /**
+         * Scope that bounds the destination when linked to a Scope.
+         */
+        account_scope_id?: string;
         account_ids: Array<string>;
         account_targets: Array<{
             account_name: string | null;
@@ -87328,12 +94271,13 @@ export type GetWebhookEndpointResponses = {
              * - `linkedin` is LinkedIn.
              * - `instagram` is Instagram.
              * - `facebook` is Facebook.
+             * - `google_messages` is Google Messages.
              * - `google` is Google.
              * - `outlook` is Outlook.
              * - `telegram` is Telegram.
              * - `imap` is IMAP.
              */
-            account_provider: 'mock' | 'whatsapp' | 'linkedin' | 'google' | 'outlook' | 'imap' | 'telegram' | 'instagram' | 'facebook';
+            account_provider: 'mock' | 'whatsapp' | 'linkedin' | 'google_messages' | 'google' | 'outlook' | 'imap' | 'telegram' | 'instagram' | 'facebook';
             object: 'WebhookEndpointAccountTarget';
             id: string;
             status: 'active' | 'deleted';
@@ -87351,7 +94295,11 @@ export type UpdateWebhookEndpointData = {
          */
         trigger_events?: Array<'account.status.disconnected' | 'account.status.running' | 'account.status.errored' | 'account.status.degraded' | 'account.status.partial' | 'account.locked' | 'account.unlocked' | 'account.add' | 'account.reconnect' | 'account.remove' | 'account.initial_sync.running' | 'account.initial_sync.failed' | 'account.initial_sync.completed' | 'message.new' | 'message.update' | 'message.delete' | 'message.receipt.read' | 'message.receipt.delivery' | 'message.reaction.new' | 'message.reaction.delete' | 'chat.delete' | 'chat.update' | 'email.new' | 'email.new.bounce' | 'email.update' | 'email.delete' | 'email.draft.new' | 'email.draft.delete' | 'email.folder.create' | 'email.folder.update' | 'email.folder.delete' | 'calendar.create' | 'calendar.update' | 'calendar.delete' | 'calendar.event.new' | 'calendar.event.update' | 'calendar.event.delete' | 'tracking.open' | 'tracking.click' | 'relation.new' | 'follower.new' | 'blocked.new'>;
         /**
-         * Restrict the webhook to specific accounts. Leave empty or omit the field to listen to events from every account in the application.
+         * When replacing account_ids, provide the previously read selection to reject stale edits with HTTP 409. Order is ignored.
+         */
+        expected_account_ids?: Array<string>;
+        /**
+         * Omit to keep the current selection. An empty array selects all current and future accounts within the destination’s Scope or application.
          */
         account_ids?: Array<string>;
         /**
@@ -87390,6 +94338,10 @@ export type UpdateWebhookEndpointResponses = {
         object: 'WebhookEndpoint';
         id: string;
         application_id: string;
+        /**
+         * Scope that bounds the destination when linked to a Scope.
+         */
+        account_scope_id?: string;
         account_ids: Array<string>;
         account_targets: Array<{
             account_name: string | null;
@@ -87400,12 +94352,13 @@ export type UpdateWebhookEndpointResponses = {
              * - `linkedin` is LinkedIn.
              * - `instagram` is Instagram.
              * - `facebook` is Facebook.
+             * - `google_messages` is Google Messages.
              * - `google` is Google.
              * - `outlook` is Outlook.
              * - `telegram` is Telegram.
              * - `imap` is IMAP.
              */
-            account_provider: 'mock' | 'whatsapp' | 'linkedin' | 'google' | 'outlook' | 'imap' | 'telegram' | 'instagram' | 'facebook';
+            account_provider: 'mock' | 'whatsapp' | 'linkedin' | 'google_messages' | 'google' | 'outlook' | 'imap' | 'telegram' | 'instagram' | 'facebook';
             object: 'WebhookEndpointAccountTarget';
             id: string;
             status: 'active' | 'deleted';
