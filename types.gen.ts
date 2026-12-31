@@ -754,6 +754,10 @@ export type GetChatsListResponses = {
                     content?: string;
                     type: 'img';
                     /**
+                     * Alternative text describing the image for accessibility, when available.
+                     */
+                    alternative_text?: string;
+                    /**
                      * The size of the image in pixels.
                      */
                     size?: {
@@ -1131,6 +1135,10 @@ export type GetChatsListResponses = {
                          */
                         content?: string;
                         type: 'img';
+                        /**
+                         * Alternative text describing the image for accessibility, when available.
+                         */
+                        alternative_text?: string;
                         /**
                          * The size of the image in pixels.
                          */
@@ -1522,6 +1530,10 @@ export type GetChatsListResponses = {
                          */
                         content?: string;
                         type: 'img';
+                        /**
+                         * Alternative text describing the image for accessibility, when available.
+                         */
+                        alternative_text?: string;
                         /**
                          * The size of the image in pixels.
                          */
@@ -3003,6 +3015,10 @@ export type GetInboxChatsListResponses = {
                     content?: string;
                     type: 'img';
                     /**
+                     * Alternative text describing the image for accessibility, when available.
+                     */
+                    alternative_text?: string;
+                    /**
                      * The size of the image in pixels.
                      */
                     size?: {
@@ -3380,6 +3396,10 @@ export type GetInboxChatsListResponses = {
                          */
                         content?: string;
                         type: 'img';
+                        /**
+                         * Alternative text describing the image for accessibility, when available.
+                         */
+                        alternative_text?: string;
                         /**
                          * The size of the image in pixels.
                          */
@@ -3771,6 +3791,10 @@ export type GetInboxChatsListResponses = {
                          */
                         content?: string;
                         type: 'img';
+                        /**
+                         * Alternative text describing the image for accessibility, when available.
+                         */
+                        alternative_text?: string;
                         /**
                          * The size of the image in pixels.
                          */
@@ -5077,6 +5101,10 @@ export type GetChatResponses = {
                 content?: string;
                 type: 'img';
                 /**
+                 * Alternative text describing the image for accessibility, when available.
+                 */
+                alternative_text?: string;
+                /**
                  * The size of the image in pixels.
                  */
                 size?: {
@@ -5454,6 +5482,10 @@ export type GetChatResponses = {
                      */
                     content?: string;
                     type: 'img';
+                    /**
+                     * Alternative text describing the image for accessibility, when available.
+                     */
+                    alternative_text?: string;
                     /**
                      * The size of the image in pixels.
                      */
@@ -5845,6 +5877,10 @@ export type GetChatResponses = {
                      */
                     content?: string;
                     type: 'img';
+                    /**
+                     * Alternative text describing the image for accessibility, when available.
+                     */
+                    alternative_text?: string;
                     /**
                      * The size of the image in pixels.
                      */
@@ -6426,6 +6462,10 @@ export type UpdateChatData = {
              * Metadata of the the file.
              */
             metadata?: {
+                /**
+                 * Alternative text describing an image for accessibility, if supported by the provider.
+                 */
+                alternative_text?: string;
                 /**
                  * Duration of the media file.
                  */
@@ -7248,6 +7288,10 @@ export type UpdateChatResponses = {
                 content?: string;
                 type: 'img';
                 /**
+                 * Alternative text describing the image for accessibility, when available.
+                 */
+                alternative_text?: string;
+                /**
                  * The size of the image in pixels.
                  */
                 size?: {
@@ -7625,6 +7669,10 @@ export type UpdateChatResponses = {
                      */
                     content?: string;
                     type: 'img';
+                    /**
+                     * Alternative text describing the image for accessibility, when available.
+                     */
+                    alternative_text?: string;
                     /**
                      * The size of the image in pixels.
                      */
@@ -8016,6 +8064,10 @@ export type UpdateChatResponses = {
                      */
                     content?: string;
                     type: 'img';
+                    /**
+                     * Alternative text describing the image for accessibility, when available.
+                     */
+                    alternative_text?: string;
                     /**
                      * The size of the image in pixels.
                      */
@@ -8481,6 +8533,10 @@ export type StartChatData = {
              */
             metadata?: {
                 /**
+                 * Alternative text describing an image for accessibility, if supported by the provider.
+                 */
+                alternative_text?: string;
+                /**
                  * Duration of the media file.
                  */
                 duration?: number;
@@ -8634,6 +8690,10 @@ export type StartChatData = {
                              * Metadata of the the file.
                              */
                             metadata?: {
+                                /**
+                                 * Alternative text describing an image for accessibility, if supported by the provider.
+                                 */
+                                alternative_text?: string;
                                 /**
                                  * Duration of the media file.
                                  */
@@ -8749,6 +8809,10 @@ export type StartChatFromInboxData = {
              */
             metadata?: {
                 /**
+                 * Alternative text describing an image for accessibility, if supported by the provider.
+                 */
+                alternative_text?: string;
+                /**
                  * Duration of the media file.
                  */
                 duration?: number;
@@ -8902,6 +8966,10 @@ export type StartChatFromInboxData = {
                              * Metadata of the the file.
                              */
                             metadata?: {
+                                /**
+                                 * Alternative text describing an image for accessibility, if supported by the provider.
+                                 */
+                                alternative_text?: string;
                                 /**
                                  * Duration of the media file.
                                  */
@@ -9774,6 +9842,10 @@ export type AcceptChatRequestResponses = {
                 content?: string;
                 type: 'img';
                 /**
+                 * Alternative text describing the image for accessibility, when available.
+                 */
+                alternative_text?: string;
+                /**
                  * The size of the image in pixels.
                  */
                 size?: {
@@ -10151,6 +10223,10 @@ export type AcceptChatRequestResponses = {
                      */
                     content?: string;
                     type: 'img';
+                    /**
+                     * Alternative text describing the image for accessibility, when available.
+                     */
+                    alternative_text?: string;
                     /**
                      * The size of the image in pixels.
                      */
@@ -10542,6 +10618,10 @@ export type AcceptChatRequestResponses = {
                      */
                     content?: string;
                     type: 'img';
+                    /**
+                     * Alternative text describing the image for accessibility, when available.
+                     */
+                    alternative_text?: string;
                     /**
                      * The size of the image in pixels.
                      */
@@ -11444,6 +11524,10 @@ export type GetMessagesListResponses = {
                 content?: string;
                 type: 'img';
                 /**
+                 * Alternative text describing the image for accessibility, when available.
+                 */
+                alternative_text?: string;
+                /**
                  * The size of the image in pixels.
                  */
                 size?: {
@@ -12234,6 +12318,10 @@ export type GetMessagesListResponses = {
                     content?: string;
                     type: 'img';
                     /**
+                     * Alternative text describing the image for accessibility, when available.
+                     */
+                    alternative_text?: string;
+                    /**
                      * The size of the image in pixels.
                      */
                     size?: {
@@ -12972,6 +13060,10 @@ export type GetMessagesListResponses = {
                      */
                     content?: string;
                     type: 'img';
+                    /**
+                     * Alternative text describing the image for accessibility, when available.
+                     */
+                    alternative_text?: string;
                     /**
                      * The size of the image in pixels.
                      */
@@ -14169,6 +14261,10 @@ export type GetMessageResponses = {
             content?: string;
             type: 'img';
             /**
+             * Alternative text describing the image for accessibility, when available.
+             */
+            alternative_text?: string;
+            /**
              * The size of the image in pixels.
              */
             size?: {
@@ -14959,6 +15055,10 @@ export type GetMessageResponses = {
                 content?: string;
                 type: 'img';
                 /**
+                 * Alternative text describing the image for accessibility, when available.
+                 */
+                alternative_text?: string;
+                /**
                  * The size of the image in pixels.
                  */
                 size?: {
@@ -15698,6 +15798,10 @@ export type GetMessageResponses = {
                 content?: string;
                 type: 'img';
                 /**
+                 * Alternative text describing the image for accessibility, when available.
+                 */
+                alternative_text?: string;
+                /**
                  * The size of the image in pixels.
                  */
                 size?: {
@@ -16369,6 +16473,10 @@ export type SendMessageData = {
              * Metadata of the the file.
              */
             metadata?: {
+                /**
+                 * Alternative text describing an image for accessibility, if supported by the provider.
+                 */
+                alternative_text?: string;
                 /**
                  * Duration of the media file.
                  */
@@ -17461,6 +17569,10 @@ export type ModifyMessageResponses = {
             content?: string;
             type: 'img';
             /**
+             * Alternative text describing the image for accessibility, when available.
+             */
+            alternative_text?: string;
+            /**
              * The size of the image in pixels.
              */
             size?: {
@@ -17838,6 +17950,10 @@ export type ModifyMessageResponses = {
                  */
                 content?: string;
                 type: 'img';
+                /**
+                 * Alternative text describing the image for accessibility, when available.
+                 */
+                alternative_text?: string;
                 /**
                  * The size of the image in pixels.
                  */
@@ -18229,6 +18345,10 @@ export type ModifyMessageResponses = {
                  */
                 content?: string;
                 type: 'img';
+                /**
+                 * Alternative text describing the image for accessibility, when available.
+                 */
+                alternative_text?: string;
                 /**
                  * The size of the image in pixels.
                  */
@@ -19047,6 +19167,10 @@ export type StarMessageResponses = {
             content?: string;
             type: 'img';
             /**
+             * Alternative text describing the image for accessibility, when available.
+             */
+            alternative_text?: string;
+            /**
              * The size of the image in pixels.
              */
             size?: {
@@ -19837,6 +19961,10 @@ export type StarMessageResponses = {
                 content?: string;
                 type: 'img';
                 /**
+                 * Alternative text describing the image for accessibility, when available.
+                 */
+                alternative_text?: string;
+                /**
                  * The size of the image in pixels.
                  */
                 size?: {
@@ -20575,6 +20703,10 @@ export type StarMessageResponses = {
                  */
                 content?: string;
                 type: 'img';
+                /**
+                 * Alternative text describing the image for accessibility, when available.
+                 */
+                alternative_text?: string;
                 /**
                  * The size of the image in pixels.
                  */
@@ -22165,6 +22297,10 @@ export type GetEmailsListResponses = {
                 content?: string;
                 type: 'img';
                 /**
+                 * Alternative text describing the image for accessibility, when available.
+                 */
+                alternative_text?: string;
+                /**
                  * The size of the image in pixels.
                  */
                 size?: {
@@ -22707,6 +22843,10 @@ export type GetFolderEmailsListResponses = {
                 content?: string;
                 type: 'img';
                 /**
+                 * Alternative text describing the image for accessibility, when available.
+                 */
+                alternative_text?: string;
+                /**
                  * The size of the image in pixels.
                  */
                 size?: {
@@ -23201,6 +23341,10 @@ export type GetThreadResponses = {
                  */
                 content?: string;
                 type: 'img';
+                /**
+                 * Alternative text describing the image for accessibility, when available.
+                 */
+                alternative_text?: string;
                 /**
                  * The size of the image in pixels.
                  */
@@ -23709,6 +23853,10 @@ export type GetEmailResponses = {
              */
             content?: string;
             type: 'img';
+            /**
+             * Alternative text describing the image for accessibility, when available.
+             */
+            alternative_text?: string;
             /**
              * The size of the image in pixels.
              */
@@ -24228,6 +24376,10 @@ export type ModifyEmailResponses = {
             content?: string;
             type: 'img';
             /**
+             * Alternative text describing the image for accessibility, when available.
+             */
+            alternative_text?: string;
+            /**
              * The size of the image in pixels.
              */
             size?: {
@@ -24638,6 +24790,10 @@ export type SendEmailData = {
              */
             metadata?: {
                 /**
+                 * Alternative text describing an image for accessibility, if supported by the provider.
+                 */
+                alternative_text?: string;
+                /**
                  * Duration of the media file.
                  */
                 duration?: number;
@@ -24931,6 +25087,10 @@ export type GetDraftsListResponses = {
                  */
                 content?: string;
                 type: 'img';
+                /**
+                 * Alternative text describing the image for accessibility, when available.
+                 */
+                alternative_text?: string;
                 /**
                  * The size of the image in pixels.
                  */
@@ -25287,6 +25447,10 @@ export type CreateDraftData = {
              */
             metadata?: {
                 /**
+                 * Alternative text describing an image for accessibility, if supported by the provider.
+                 */
+                alternative_text?: string;
+                /**
                  * Duration of the media file.
                  */
                 duration?: number;
@@ -25516,6 +25680,10 @@ export type CreateDraftResponses = {
              */
             content?: string;
             type: 'img';
+            /**
+             * Alternative text describing the image for accessibility, when available.
+             */
+            alternative_text?: string;
             /**
              * The size of the image in pixels.
              */
@@ -25982,6 +26150,10 @@ export type GetDraftResponses = {
             content?: string;
             type: 'img';
             /**
+             * Alternative text describing the image for accessibility, when available.
+             */
+            alternative_text?: string;
+            /**
              * The size of the image in pixels.
              */
             size?: {
@@ -26328,6 +26500,10 @@ export type UpdateDraftData = {
              */
             metadata?: {
                 /**
+                 * Alternative text describing an image for accessibility, if supported by the provider.
+                 */
+                alternative_text?: string;
+                /**
                  * Duration of the media file.
                  */
                 duration?: number;
@@ -26569,6 +26745,10 @@ export type UpdateDraftResponses = {
              */
             content?: string;
             type: 'img';
+            /**
+             * Alternative text describing the image for accessibility, when available.
+             */
+            alternative_text?: string;
             /**
              * The size of the image in pixels.
              */
@@ -30217,6 +30397,10 @@ export type UpdateUserProfileData = {
              */
             metadata?: {
                 /**
+                 * Alternative text describing an image for accessibility, if supported by the provider.
+                 */
+                alternative_text?: string;
+                /**
                  * Duration of the media file.
                  */
                 duration?: number;
@@ -30246,6 +30430,10 @@ export type UpdateUserProfileData = {
              * Metadata of the the file.
              */
             metadata?: {
+                /**
+                 * Alternative text describing an image for accessibility, if supported by the provider.
+                 */
+                alternative_text?: string;
                 /**
                  * Duration of the media file.
                  */
@@ -30401,6 +30589,10 @@ export type UpdateUserProfileData = {
                              */
                             metadata?: {
                                 /**
+                                 * Alternative text describing an image for accessibility, if supported by the provider.
+                                 */
+                                alternative_text?: string;
+                                /**
                                  * Duration of the media file.
                                  */
                                 duration?: number;
@@ -30444,6 +30636,10 @@ export type UpdateUserProfileData = {
                              * Metadata of the the file.
                              */
                             metadata?: {
+                                /**
+                                 * Alternative text describing an image for accessibility, if supported by the provider.
+                                 */
+                                alternative_text?: string;
                                 /**
                                  * Duration of the media file.
                                  */
@@ -30574,6 +30770,10 @@ export type UpdateUserProfileData = {
                              */
                             metadata?: {
                                 /**
+                                 * Alternative text describing an image for accessibility, if supported by the provider.
+                                 */
+                                alternative_text?: string;
+                                /**
                                  * Duration of the media file.
                                  */
                                 duration?: number;
@@ -30617,6 +30817,10 @@ export type UpdateUserProfileData = {
                              * Metadata of the the file.
                              */
                             metadata?: {
+                                /**
+                                 * Alternative text describing an image for accessibility, if supported by the provider.
+                                 */
+                                alternative_text?: string;
                                 /**
                                  * Duration of the media file.
                                  */
@@ -30754,6 +30958,10 @@ export type UpdateUserProfileData = {
                              */
                             metadata?: {
                                 /**
+                                 * Alternative text describing an image for accessibility, if supported by the provider.
+                                 */
+                                alternative_text?: string;
+                                /**
                                  * Duration of the media file.
                                  */
                                 duration?: number;
@@ -30797,6 +31005,10 @@ export type UpdateUserProfileData = {
                              * Metadata of the the file.
                              */
                             metadata?: {
+                                /**
+                                 * Alternative text describing an image for accessibility, if supported by the provider.
+                                 */
+                                alternative_text?: string;
                                 /**
                                  * Duration of the media file.
                                  */
@@ -30923,6 +31135,10 @@ export type UpdateUserProfileData = {
                              */
                             metadata?: {
                                 /**
+                                 * Alternative text describing an image for accessibility, if supported by the provider.
+                                 */
+                                alternative_text?: string;
+                                /**
                                  * Duration of the media file.
                                  */
                                 duration?: number;
@@ -30966,6 +31182,10 @@ export type UpdateUserProfileData = {
                              * Metadata of the the file.
                              */
                             metadata?: {
+                                /**
+                                 * Alternative text describing an image for accessibility, if supported by the provider.
+                                 */
+                                alternative_text?: string;
                                 /**
                                  * Duration of the media file.
                                  */
@@ -32796,6 +33016,10 @@ export type GetPostsListResponses = {
                 content?: string;
                 type: 'img';
                 /**
+                 * Alternative text describing the image for accessibility, when available.
+                 */
+                alternative_text?: string;
+                /**
                  * The size of the image in pixels.
                  */
                 size?: {
@@ -33596,6 +33820,10 @@ export type GetPostsListResponses = {
                      */
                     content?: string;
                     type: 'img';
+                    /**
+                     * Alternative text describing the image for accessibility, when available.
+                     */
+                    alternative_text?: string;
                     /**
                      * The size of the image in pixels.
                      */
@@ -34455,6 +34683,10 @@ export type GetPostResponses = {
             content?: string;
             type: 'img';
             /**
+             * Alternative text describing the image for accessibility, when available.
+             */
+            alternative_text?: string;
+            /**
              * The size of the image in pixels.
              */
             size?: {
@@ -35255,6 +35487,10 @@ export type GetPostResponses = {
                  */
                 content?: string;
                 type: 'img';
+                /**
+                 * Alternative text describing the image for accessibility, when available.
+                 */
+                alternative_text?: string;
                 /**
                  * The size of the image in pixels.
                  */
@@ -36145,6 +36381,10 @@ export type UpdatePostResponses = {
             content?: string;
             type: 'img';
             /**
+             * Alternative text describing the image for accessibility, when available.
+             */
+            alternative_text?: string;
+            /**
              * The size of the image in pixels.
              */
             size?: {
@@ -36822,6 +37062,10 @@ export type UpdatePostResponses = {
                 content?: string;
                 type: 'img';
                 /**
+                 * Alternative text describing the image for accessibility, when available.
+                 */
+                alternative_text?: string;
+                /**
                  * The size of the image in pixels.
                  */
                 size?: {
@@ -37127,6 +37371,10 @@ export type CreatePostData = {
              * Metadata of the the file.
              */
             metadata?: {
+                /**
+                 * Alternative text describing an image for accessibility, if supported by the provider.
+                 */
+                alternative_text?: string;
                 /**
                  * Duration of the media file.
                  */
@@ -37448,6 +37696,10 @@ export type CreatePostResponses = {
              */
             content?: string;
             type: 'img';
+            /**
+             * Alternative text describing the image for accessibility, when available.
+             */
+            alternative_text?: string;
             /**
              * The size of the image in pixels.
              */
@@ -38249,6 +38501,10 @@ export type CreatePostResponses = {
                  */
                 content?: string;
                 type: 'img';
+                /**
+                 * Alternative text describing the image for accessibility, when available.
+                 */
+                alternative_text?: string;
                 /**
                  * The size of the image in pixels.
                  */
@@ -39064,6 +39320,10 @@ export type CreatePostResponses = {
                 content?: string;
                 type: 'img';
                 /**
+                 * Alternative text describing the image for accessibility, when available.
+                 */
+                alternative_text?: string;
+                /**
                  * The size of the image in pixels.
                  */
                 size?: {
@@ -39864,6 +40124,10 @@ export type CreatePostResponses = {
                      */
                     content?: string;
                     type: 'img';
+                    /**
+                     * Alternative text describing the image for accessibility, when available.
+                     */
+                    alternative_text?: string;
                     /**
                      * The size of the image in pixels.
                      */
@@ -40734,6 +40998,10 @@ export type ResolvePostDraftResponses = {
                 content?: string;
                 type: 'img';
                 /**
+                 * Alternative text describing the image for accessibility, when available.
+                 */
+                alternative_text?: string;
+                /**
                  * The size of the image in pixels.
                  */
                 size?: {
@@ -41534,6 +41802,10 @@ export type ResolvePostDraftResponses = {
                      */
                     content?: string;
                     type: 'img';
+                    /**
+                     * Alternative text describing the image for accessibility, when available.
+                     */
+                    alternative_text?: string;
                     /**
                      * The size of the image in pixels.
                      */
@@ -42350,6 +42622,10 @@ export type ResolvePostDraftResponses = {
                 content?: string;
                 type: 'img';
                 /**
+                 * Alternative text describing the image for accessibility, when available.
+                 */
+                alternative_text?: string;
+                /**
                  * The size of the image in pixels.
                  */
                 size?: {
@@ -43150,6 +43426,10 @@ export type ResolvePostDraftResponses = {
                      */
                     content?: string;
                     type: 'img';
+                    /**
+                     * Alternative text describing the image for accessibility, when available.
+                     */
+                    alternative_text?: string;
                     /**
                      * The size of the image in pixels.
                      */
@@ -43739,6 +44019,10 @@ export type CreateStoryData = {
              */
             metadata?: {
                 /**
+                 * Alternative text describing an image for accessibility, if supported by the provider.
+                 */
+                alternative_text?: string;
+                /**
                  * Duration of the media file.
                  */
                 duration?: number;
@@ -43822,6 +44106,256 @@ export type CreateStoryResponses = {
 };
 
 export type CreateStoryResponse = CreateStoryResponses[keyof CreateStoryResponses];
+
+export type GetSavedPostsListData = {
+    body?: never;
+    path: {
+        /**
+         * ID of the Account (acc_xxx) to call the method on behalf of.
+         */
+        account_id: string;
+    };
+    query?: {
+        /**
+         * An offset used for pagination, if supported by the provider, else use `cursor`.
+         */
+        offset?: number;
+        /**
+         * A cursor used for pagination. If supported by the provider, use `next_cursor` given by the previous page of the list, else use `offset`.
+         */
+        cursor?: string;
+        /**
+         * The limit of items to be returned. The maximum allowed value depends on the provider. This is a ceiling, not a guarantee: some providers can return fewer items than requested for a given page.
+         */
+        limit?: number;
+    };
+    url: '/v2/{account_id}/posts/saved';
+};
+
+export type GetSavedPostsListResponses = {
+    /**
+     * A page of saved posts.
+     */
+    200: {
+        data: Array<{
+            object: 'PostPreview';
+            /**
+             * The ID of the post for the provider.
+             */
+            id: string;
+            /**
+             * The URL to share the post.
+             */
+            share_url?: string;
+            /**
+             * The creation date of the post. Uses ISO 8601 UTC datetime (YYYY-MM-DDTHH:MM:SS.sssZ).
+             */
+            created_at?: string;
+            /**
+             * The text content of the post.
+             */
+            text?: string;
+            /**
+             * Attachments of the post (e.g. post image).
+             */
+            attachments?: Array<{
+                object: 'Attachment';
+                type: 'img';
+                /**
+                 * The URL of the attachment.
+                 */
+                url: string;
+            }>;
+            /**
+             * The author of the post.
+             */
+            author?: {
+                /**
+                 * Unique identifier of the user for the provider. Usually an internal identifier used by the API only.
+                 */
+                id: string;
+                object: 'User';
+                /**
+                 * Type of the user
+                 * - `individual` is an individual user.
+                 * - `organization` is an organization / business entity.
+                 * - `other` is an other type of entity.
+                 */
+                type: 'individual' | 'organization' | 'other';
+                /**
+                 * Public identifier of the user for the provider. Usually a shareable tag visible in urls and profiles.
+                 */
+                public_identifier?: string;
+                /**
+                 * Display name of the user as exposed by the provider.
+                 */
+                display_name: string;
+                /**
+                 * First name of the user.
+                 */
+                first_name?: string;
+                /**
+                 * Last name of the user.
+                 */
+                last_name?: string;
+                /**
+                 * Public url to the profile of the user.
+                 */
+                profile_url?: string;
+                /**
+                 * Public url to the profile picture of the user.
+                 */
+                public_picture_url?: string;
+                /**
+                 * Private url to download the profile picture of the user. This url require authentication.
+                 */
+                private_picture_download_url?: string;
+                /**
+                 * Description of the user.
+                 */
+                description?: string;
+                /**
+                 * Object containing provider-specific user profile data.
+                 */
+                specifics?: {
+                    /**
+                     * Name saved by the connected account owner in their WhatsApp address book.
+                     */
+                    contact_name: string;
+                } | {
+                    /**
+                     * Messaging identifier of the user. Messages sent by this user carry it as their sender_id.
+                     */
+                    messaging_identifier: string;
+                } | {
+                    /**
+                     * The geographical location of the user.
+                     */
+                    location?: string;
+                    /**
+                     * Network distance to a User.
+                     * `SELF`: Yourself.
+                     * `FIRST_DEGREE`: 1st degree connection.
+                     * `SECOND_DEGREE`: 2nd degree connection (connection of a 1st degree).
+                     * `THIRD_DEGREE`: 3rd degree connection (connection of a 2nd degree).
+                     * `OUT_OF_NETWORK`: Unreachable user.'
+                     */
+                    network_distance?: 'SELF' | 'FIRST_DEGREE' | 'SECOND_DEGREE' | 'THIRD_DEGREE' | 'OUT_OF_NETWORK';
+                    /**
+                     * The user's industry.
+                     */
+                    industry?: string;
+                    /**
+                     * Whether the current user follows the user.
+                     */
+                    is_following?: boolean;
+                    /**
+                     * The number of followers of the user.
+                     */
+                    followers_count?: number;
+                    /**
+                     * The number of relations of the user.
+                     */
+                    relations_count?: number;
+                    /**
+                     * The number of relations that you share with the user.
+                     */
+                    shared_relations_count?: number;
+                    /**
+                     * The URL of the website provided by the user.
+                     */
+                    website_url?: string;
+                    /**
+                     * The URL of the portfolio provided by the user.
+                     */
+                    portfolio_url?: string;
+                    /**
+                     * The LinkedIn internal URL of the user's services page.
+                     */
+                    services_page_url?: string;
+                    /**
+                     * Whether the User has a premium account.
+                     */
+                    is_premium?: boolean;
+                    /**
+                     * Whether the User has a verified account.
+                     */
+                    is_verified?: boolean;
+                };
+            };
+        }>;
+        /**
+         * Total number of results if supported by the provider.
+         */
+        total_count?: number;
+        /**
+         * Cursor to get the next page of results if supported. Else use `offset`.
+         */
+        next_cursor?: string;
+    };
+};
+
+export type GetSavedPostsListResponse = GetSavedPostsListResponses[keyof GetSavedPostsListResponses];
+
+export type SavePostData = {
+    body?: never;
+    path: {
+        /**
+         * The ID of the Post to save.<br>Use IDs from *List Saved Posts*, *Get a Post* or *List all User's Posts* methods responses. An ID from another source may be rejected: retrieve the post with *Get a Post* first and use the ID it returns.
+         */
+        post_id: string;
+        /**
+         * ID of the Account (acc_xxx) to call the method on behalf of.
+         */
+        account_id: string;
+    };
+    query?: never;
+    url: '/v2/{account_id}/posts/{post_id}/save';
+};
+
+export type SavePostResponses = {
+    /**
+     * Confirms the post has been saved.
+     */
+    200: {
+        /**
+         * The type of the response.
+         */
+        object: 'PostSaved';
+    };
+};
+
+export type SavePostResponse = SavePostResponses[keyof SavePostResponses];
+
+export type UnsavePostData = {
+    body?: never;
+    path: {
+        /**
+         * The ID of the Post to unsave.<br>Use IDs from *List Saved Posts*, *Get a Post* or *List all User's Posts* methods responses. An ID from another source may be rejected: retrieve the post with *Get a Post* first and use the ID it returns.
+         */
+        post_id: string;
+        /**
+         * ID of the Account (acc_xxx) to call the method on behalf of.
+         */
+        account_id: string;
+    };
+    query?: never;
+    url: '/v2/{account_id}/posts/{post_id}/unsave';
+};
+
+export type UnsavePostResponses = {
+    /**
+     * Confirms the post has been unsaved.
+     */
+    200: {
+        /**
+         * The type of the response.
+         */
+        object: 'PostUnsaved';
+    };
+};
+
+export type UnsavePostResponse = UnsavePostResponses[keyof UnsavePostResponses];
 
 export type RemovePostReactionData = {
     body: {
@@ -44332,6 +44866,10 @@ export type GetPostRepostsListResponses = {
                  */
                 content?: string;
                 type: 'img';
+                /**
+                 * Alternative text describing the image for accessibility, when available.
+                 */
+                alternative_text?: string;
                 /**
                  * The size of the image in pixels.
                  */
@@ -45133,6 +45671,10 @@ export type GetPostRepostsListResponses = {
                      */
                     content?: string;
                     type: 'img';
+                    /**
+                     * Alternative text describing the image for accessibility, when available.
+                     */
+                    alternative_text?: string;
                     /**
                      * The size of the image in pixels.
                      */
@@ -45857,6 +46399,10 @@ export type GetPostCommentsListResponses = {
                 content?: string;
                 type: 'img';
                 /**
+                 * Alternative text describing the image for accessibility, when available.
+                 */
+                alternative_text?: string;
+                /**
                  * The size of the image in pixels.
                  */
                 size?: {
@@ -46284,6 +46830,10 @@ export type AddPostCommentData = {
              */
             metadata?: {
                 /**
+                 * Alternative text describing an image for accessibility, if supported by the provider.
+                 */
+                alternative_text?: string;
+                /**
                  * Duration of the media file.
                  */
                 duration?: number;
@@ -46476,6 +47026,10 @@ export type AddPostCommentResponses = {
              */
             content?: string;
             type: 'img';
+            /**
+             * Alternative text describing the image for accessibility, when available.
+             */
+            alternative_text?: string;
             /**
              * The size of the image in pixels.
              */
@@ -46970,6 +47524,10 @@ export type UpdatePostCommentResponses = {
             content?: string;
             type: 'img';
             /**
+             * Alternative text describing the image for accessibility, when available.
+             */
+            alternative_text?: string;
+            /**
              * The size of the image in pixels.
              */
             size?: {
@@ -47271,6 +47829,10 @@ export type ReplyToCommentData = {
              */
             metadata?: {
                 /**
+                 * Alternative text describing an image for accessibility, if supported by the provider.
+                 */
+                alternative_text?: string;
+                /**
                  * Duration of the media file.
                  */
                 duration?: number;
@@ -47467,6 +48029,10 @@ export type ReplyToCommentResponses = {
              */
             content?: string;
             type: 'img';
+            /**
+             * Alternative text describing the image for accessibility, when available.
+             */
+            alternative_text?: string;
             /**
              * The size of the image in pixels.
              */
@@ -47955,6 +48521,10 @@ export type GetPostCommentRepliesListResponses = {
                  */
                 content?: string;
                 type: 'img';
+                /**
+                 * Alternative text describing the image for accessibility, when available.
+                 */
+                alternative_text?: string;
                 /**
                  * The size of the image in pixels.
                  */
@@ -48748,6 +49318,10 @@ export type GetUserCommentsListResponses = {
                 content?: string;
                 type: 'img';
                 /**
+                 * Alternative text describing the image for accessibility, when available.
+                 */
+                alternative_text?: string;
+                /**
                  * The size of the image in pixels.
                  */
                 size?: {
@@ -49141,11 +49715,15 @@ export type GetUserCommentsListResponses = {
                  */
                 share_url?: string;
                 /**
+                 * The creation date of the post. Uses ISO 8601 UTC datetime (YYYY-MM-DDTHH:MM:SS.sssZ).
+                 */
+                created_at?: string;
+                /**
                  * The text content of the post.
                  */
                 text?: string;
                 /**
-                 * Attachments of the parent post (e.g. post image).
+                 * Attachments of the post (e.g. post image).
                  */
                 attachments?: Array<{
                     object: 'Attachment';
@@ -49509,6 +50087,10 @@ export type GetUserCommentsListResponses = {
                      */
                     content?: string;
                     type: 'img';
+                    /**
+                     * Alternative text describing the image for accessibility, when available.
+                     */
+                    alternative_text?: string;
                     /**
                      * The size of the image in pixels.
                      */
@@ -50310,6 +50892,10 @@ export type GetUserCommentsListResponses = {
                          */
                         content?: string;
                         type: 'img';
+                        /**
+                         * Alternative text describing the image for accessibility, when available.
+                         */
+                        alternative_text?: string;
                         /**
                          * The size of the image in pixels.
                          */
@@ -51054,11 +51640,15 @@ export type GetUserReactionsListResponses = {
                  */
                 share_url?: string;
                 /**
+                 * The creation date of the post. Uses ISO 8601 UTC datetime (YYYY-MM-DDTHH:MM:SS.sssZ).
+                 */
+                created_at?: string;
+                /**
                  * The text content of the post.
                  */
                 text?: string;
                 /**
-                 * Attachments of the parent post (e.g. post image).
+                 * Attachments of the post (e.g. post image).
                  */
                 attachments?: Array<{
                     object: 'Attachment';
@@ -51422,6 +52012,10 @@ export type GetUserReactionsListResponses = {
                      */
                     content?: string;
                     type: 'img';
+                    /**
+                     * Alternative text describing the image for accessibility, when available.
+                     */
+                    alternative_text?: string;
                     /**
                      * The size of the image in pixels.
                      */
@@ -52223,6 +52817,10 @@ export type GetUserReactionsListResponses = {
                          */
                         content?: string;
                         type: 'img';
+                        /**
+                         * Alternative text describing the image for accessibility, when available.
+                         */
+                        alternative_text?: string;
                         /**
                          * The size of the image in pixels.
                          */
@@ -53070,6 +53668,10 @@ export type GetGroupPostsListResponses = {
                 content?: string;
                 type: 'img';
                 /**
+                 * Alternative text describing the image for accessibility, when available.
+                 */
+                alternative_text?: string;
+                /**
                  * The size of the image in pixels.
                  */
                 size?: {
@@ -53871,6 +54473,10 @@ export type GetGroupPostsListResponses = {
                     content?: string;
                     type: 'img';
                     /**
+                     * Alternative text describing the image for accessibility, when available.
+                     */
+                    alternative_text?: string;
+                    /**
                      * The size of the image in pixels.
                      */
                     size?: {
@@ -54474,6 +55080,10 @@ export type CreateGroupPostData = {
              */
             metadata?: {
                 /**
+                 * Alternative text describing an image for accessibility, if supported by the provider.
+                 */
+                alternative_text?: string;
+                /**
                  * Duration of the media file.
                  */
                 duration?: number;
@@ -54794,6 +55404,10 @@ export type CreateGroupPostResponses = {
              */
             content?: string;
             type: 'img';
+            /**
+             * Alternative text describing the image for accessibility, when available.
+             */
+            alternative_text?: string;
             /**
              * The size of the image in pixels.
              */
@@ -55472,6 +56086,10 @@ export type CreateGroupPostResponses = {
                 content?: string;
                 type: 'img';
                 /**
+                 * Alternative text describing the image for accessibility, when available.
+                 */
+                alternative_text?: string;
+                /**
                  * The size of the image in pixels.
                  */
                 size?: {
@@ -56000,6 +56618,10 @@ export type CreateGroupPostResponses = {
                  */
                 content?: string;
                 type: 'img';
+                /**
+                 * Alternative text describing the image for accessibility, when available.
+                 */
+                alternative_text?: string;
                 /**
                  * The size of the image in pixels.
                  */
@@ -56801,6 +57423,10 @@ export type CreateGroupPostResponses = {
                      */
                     content?: string;
                     type: 'img';
+                    /**
+                     * Alternative text describing the image for accessibility, when available.
+                     */
+                    alternative_text?: string;
                     /**
                      * The size of the image in pixels.
                      */
@@ -62921,6 +63547,10 @@ export type PerformFacebookPostsSearchResponses = {
                 content?: string;
                 type: 'img';
                 /**
+                 * Alternative text describing the image for accessibility, when available.
+                 */
+                alternative_text?: string;
+                /**
                  * The size of the image in pixels.
                  */
                 size?: {
@@ -63597,6 +64227,10 @@ export type PerformFacebookPostsSearchResponses = {
                      */
                     content?: string;
                     type: 'img';
+                    /**
+                     * Alternative text describing the image for accessibility, when available.
+                     */
+                    alternative_text?: string;
                     /**
                      * The size of the image in pixels.
                      */
@@ -64628,6 +65262,21 @@ export type GetClassicCompanyProfileResponses = {
             /**
              * A list of time markers to create a chart showing the evolution of the number of employees.
              */
+            headcount_growth?: Array<{
+                /**
+                 * The date of the marker. Uses ISO 8601 en_US datetime (MM/DD/YYYY).
+                 */
+                date: string;
+                /**
+                 * The number of employees at the specified date.
+                 */
+                headcount: number;
+            }>;
+            /**
+             * Deprecated alias of headcount_growth. Use headcount_growth instead.
+             *
+             * @deprecated
+             */
             heacount_growth?: Array<{
                 /**
                  * The date of the marker. Uses ISO 8601 en_US datetime (MM/DD/YYYY).
@@ -65504,6 +66153,10 @@ export type PerformClassicSearchFromUrlResponses = {
                 content?: string;
                 type: 'img';
                 /**
+                 * Alternative text describing the image for accessibility, when available.
+                 */
+                alternative_text?: string;
+                /**
                  * The size of the image in pixels.
                  */
                 size?: {
@@ -66180,6 +66833,10 @@ export type PerformClassicSearchFromUrlResponses = {
                      */
                     content?: string;
                     type: 'img';
+                    /**
+                     * Alternative text describing the image for accessibility, when available.
+                     */
+                    alternative_text?: string;
                     /**
                      * The size of the image in pixels.
                      */
@@ -67291,6 +67948,10 @@ export type PerformClassicPostsSearchResponses = {
                 content?: string;
                 type: 'img';
                 /**
+                 * Alternative text describing the image for accessibility, when available.
+                 */
+                alternative_text?: string;
+                /**
                  * The size of the image in pixels.
                  */
                 size?: {
@@ -67967,6 +68628,10 @@ export type PerformClassicPostsSearchResponses = {
                      */
                     content?: string;
                     type: 'img';
+                    /**
+                     * Alternative text describing the image for accessibility, when available.
+                     */
+                    alternative_text?: string;
                     /**
                      * The size of the image in pixels.
                      */
@@ -74198,17 +74863,17 @@ export type GetRecruiterPipelineCandidatesResponse = GetRecruiterPipelineCandida
 export type SaveRecruiterCandidateToPipelineData = {
     body: {
         /**
-         * The ID of the Pipeline stage.
+         * The ID of the target pipeline stage.
          */
         stage_id: string;
         /**
-         * The ID of the Candidate (or the User Profile ID) to be saved to the Pipeline.
+         * The candidate ID or user profile ID of the person to add or move in the project pipeline.
          */
         candidate_id: string;
     };
     path: {
         /**
-         * The ID of the Hiring Project where the candidate should be saved to.
+         * The ID of the hiring project whose pipeline the candidate should be added to or moved within.
          */
         project_id: string;
         /**
@@ -74222,9 +74887,12 @@ export type SaveRecruiterCandidateToPipelineData = {
 
 export type SaveRecruiterCandidateToPipelineResponses = {
     /**
-     * Default Response
+     * Confirmation that the candidate was added to or moved within the project pipeline.
      */
     200: {
+        /**
+         * Confirms that the candidate was added to or moved within the project pipeline.
+         */
         object: 'CandidateSaved';
     };
 };
@@ -75788,7 +76456,7 @@ export type CreateRecruiterJobPostingDraftInExistingProjectData = {
             suggested_value: string;
         }>;
         /**
-         * The base salary for the job.
+         * The base salary for the job. Set to null to remove compensation when no other compensation is provided.
          */
         salary?: {
             currency: string;
@@ -75804,9 +76472,9 @@ export type CreateRecruiterJobPostingDraftInExistingProjectData = {
              * The maximum in the compensation range.
              */
             max: number;
-        };
+        } | null;
         /**
-         * Any additional compensation for the job.
+         * Any additional compensation for the job. Set to null to remove compensation when no salary is provided.
          */
         additional_compensation?: {
             currency: string;
@@ -75822,7 +76490,7 @@ export type CreateRecruiterJobPostingDraftInExistingProjectData = {
              * The maximum in the compensation range.
              */
             max: number;
-        };
+        } | null;
         /**
          * The settings for automated rejection system.
          */
@@ -76216,7 +76884,7 @@ export type CreateRecruiterJobPostingDraftInNewProjectData = {
             suggested_value: string;
         }>;
         /**
-         * The base salary for the job.
+         * The base salary for the job. Set to null to remove compensation when no other compensation is provided.
          */
         salary?: {
             currency: string;
@@ -76232,9 +76900,9 @@ export type CreateRecruiterJobPostingDraftInNewProjectData = {
              * The maximum in the compensation range.
              */
             max: number;
-        };
+        } | null;
         /**
-         * Any additional compensation for the job.
+         * Any additional compensation for the job. Set to null to remove compensation when no salary is provided.
          */
         additional_compensation?: {
             currency: string;
@@ -76250,7 +76918,7 @@ export type CreateRecruiterJobPostingDraftInNewProjectData = {
              * The maximum in the compensation range.
              */
             max: number;
-        };
+        } | null;
         /**
          * The settings for automated rejection system.
          */
@@ -76447,7 +77115,7 @@ export type EditRecruiterJobPostingData = {
             suggested_value: string;
         }>;
         /**
-         * The base salary for the job.
+         * The base salary for the job. Set to null to remove compensation when no other compensation is provided.
          */
         salary?: {
             currency: string;
@@ -76463,9 +77131,9 @@ export type EditRecruiterJobPostingData = {
              * The maximum in the compensation range.
              */
             max: number;
-        };
+        } | null;
         /**
-         * Any additional compensation for the job.
+         * Any additional compensation for the job. Set to null to remove compensation when no salary is provided.
          */
         additional_compensation?: {
             currency: string;
@@ -76481,7 +77149,7 @@ export type EditRecruiterJobPostingData = {
              * The maximum in the compensation range.
              */
             max: number;
-        };
+        } | null;
         /**
          * The settings for automated rejection system.
          */
@@ -84670,6 +85338,10 @@ export type ExploreInstagramPostsAndReelsResponses = {
                 content?: string;
                 type: 'img';
                 /**
+                 * Alternative text describing the image for accessibility, when available.
+                 */
+                alternative_text?: string;
+                /**
                  * The size of the image in pixels.
                  */
                 size?: {
@@ -85346,6 +86018,10 @@ export type ExploreInstagramPostsAndReelsResponses = {
                      */
                     content?: string;
                     type: 'img';
+                    /**
+                     * Alternative text describing the image for accessibility, when available.
+                     */
+                    alternative_text?: string;
                     /**
                      * The size of the image in pixels.
                      */
@@ -86484,6 +87160,10 @@ export type GetWhatsappChannelMessagesListResponses = {
                 content?: string;
                 type: 'img';
                 /**
+                 * Alternative text describing the image for accessibility, when available.
+                 */
+                alternative_text?: string;
+                /**
                  * The size of the image in pixels.
                  */
                 size?: {
@@ -86861,6 +87541,10 @@ export type GetWhatsappChannelMessagesListResponses = {
                      */
                     content?: string;
                     type: 'img';
+                    /**
+                     * Alternative text describing the image for accessibility, when available.
+                     */
+                    alternative_text?: string;
                     /**
                      * The size of the image in pixels.
                      */
@@ -87252,6 +87936,10 @@ export type GetWhatsappChannelMessagesListResponses = {
                      */
                     content?: string;
                     type: 'img';
+                    /**
+                     * Alternative text describing the image for accessibility, when available.
+                     */
+                    alternative_text?: string;
                     /**
                      * The size of the image in pixels.
                      */
@@ -88127,6 +88815,10 @@ export type GetWhatsappChannelMessageResponses = {
             content?: string;
             type: 'img';
             /**
+             * Alternative text describing the image for accessibility, when available.
+             */
+            alternative_text?: string;
+            /**
              * The size of the image in pixels.
              */
             size?: {
@@ -88504,6 +89196,10 @@ export type GetWhatsappChannelMessageResponses = {
                  */
                 content?: string;
                 type: 'img';
+                /**
+                 * Alternative text describing the image for accessibility, when available.
+                 */
+                alternative_text?: string;
                 /**
                  * The size of the image in pixels.
                  */
@@ -88896,6 +89592,10 @@ export type GetWhatsappChannelMessageResponses = {
                 content?: string;
                 type: 'img';
                 /**
+                 * Alternative text describing the image for accessibility, when available.
+                 */
+                alternative_text?: string;
+                /**
                  * The size of the image in pixels.
                  */
                 size?: {
@@ -89218,6 +89918,10 @@ export type SendWhatsappChannelMessageData = {
              * Metadata of the the file.
              */
             metadata?: {
+                /**
+                 * Alternative text describing an image for accessibility, if supported by the provider.
+                 */
+                alternative_text?: string;
                 /**
                  * Duration of the media file.
                  */
@@ -89707,6 +90411,10 @@ export type GetCategoryEmailsListResponses = {
                 content?: string;
                 type: 'img';
                 /**
+                 * Alternative text describing the image for accessibility, when available.
+                 */
+                alternative_text?: string;
+                /**
                  * The size of the image in pixels.
                  */
                 size?: {
@@ -89964,20 +90672,6 @@ export type GetCategoryEmailsListResponses = {
 };
 
 export type GetCategoryEmailsListResponse = GetCategoryEmailsListResponses[keyof GetCategoryEmailsListResponses];
-
-export type GetV2Data = {
-    body?: never;
-    path?: never;
-    query?: never;
-    url: '/v2/';
-};
-
-export type GetV2Responses = {
-    /**
-     * Default Response
-     */
-    200: unknown;
-};
 
 export type SolveCheckpointData = {
     body: {
@@ -90447,6 +91141,10 @@ export type SolveCheckpointResponses = {
             custom_data?: {
                 [key: string]: string;
             };
+            /**
+             * The identifier of the delegated or shared mailbox this account follows instead of the authenticating user’s own mailbox, for providers that support it.
+             */
+            mailbox_id?: string;
         };
         /**
          * Sync details if the account has initial sync enabled.
@@ -91527,13 +92225,7 @@ export type StartAuthIntentData = {
         };
     } | {
         /**
-         * The provider that use Oauth as authentication method.
-         * - `google` is Google.
-         * - `outlook` is Outlook.
-         */
-        provider: 'google' | 'outlook';
-        /**
-         * The URL to redirect to after the user has authenticated using the Provider's oAuth screen.
+         * The URL to redirect to after the user has authenticated using the Provider's OAuth screen.
          */
         oauth_callback_redirect_uri: string;
         /**
@@ -91541,7 +92233,7 @@ export type StartAuthIntentData = {
          */
         login_hint?: string;
         /**
-         * Oauth authentication configuration.
+         * OAuth authentication configuration.
          */
         config?: {
             /**
@@ -91606,6 +92298,93 @@ export type StartAuthIntentData = {
                 protocol?: 'https' | 'http' | 'socks5' | 'socks4';
             } | Array<string> | undefined;
         };
+        /**
+         * Authenticate a Google account.
+         */
+        provider: 'google';
+    } | {
+        /**
+         * The URL to redirect to after the user has authenticated using the Provider's OAuth screen.
+         */
+        oauth_callback_redirect_uri: string;
+        /**
+         * Uses the hint to simplify the login flow either by prefilling the email / username / phone number field in the authentication form.
+         */
+        login_hint?: string;
+        /**
+         * OAuth authentication configuration.
+         */
+        config?: {
+            /**
+             * Custom proxy
+             *
+             * A custom proxy used to connect to the account provider. When Automatic Proxy Protection applies to the provider, Unipile manages the proxy by default. A custom proxy overrides Automatic Proxy Protection. Read more in the Proxy documentation.
+             */
+            custom_proxy?: {
+                /**
+                 * The hostname or IP address of the proxy, without a scheme, port, path or credentials. Enclose IPv6 addresses in brackets.
+                 */
+                host: string;
+                /**
+                 * The port of the proxy, between 1 and 65535.
+                 */
+                port: number;
+                /**
+                 * The username to connect to the proxy. Omitted, null or empty credentials select unauthenticated access when both credentials are absent. SOCKS5 requires both a non-empty username and password for authentication, each at most 255 bytes.
+                 */
+                username?: string | null;
+                /**
+                 * The password to connect to the proxy. Omitted, null or empty credentials select unauthenticated access when both credentials are absent. SOCKS5 requires both a non-empty username and password for authentication, each at most 255 bytes. HTTP Basic authentication permits an empty username or password.
+                 */
+                password?: string | null;
+                /**
+                 * The protocol of the proxy. Defaults to `https`.
+                 * - `https` is HTTPS.
+                 * - `http` is HTTP.
+                 * - `socks5` is SOCKS5.
+                 * - `socks4` is SOCKS4.
+                 */
+                protocol?: 'https' | 'http' | 'socks5' | 'socks4';
+            };
+            /**
+             * The final list of authorizations to request from the Provider. Use this field to expand or narrow the scope of API access. For example, if your application only uses the Calendar API, you may request authorization solely for the calendar, excluding email access for providers like Google. Make sure to give only authorizations accepted by your registered provider application. For a new account, omitting this field requests the authorizations defined in the Provider OAuth settings. For a reconnect, omitting it preserves already granted authorizations and adds the authorizations currently defined in the Provider OAuth settings.
+             */
+            oauth_scope?: Array<string>;
+            [key: string]: unknown | {
+                /**
+                 * The hostname or IP address of the proxy, without a scheme, port, path or credentials. Enclose IPv6 addresses in brackets.
+                 */
+                host: string;
+                /**
+                 * The port of the proxy, between 1 and 65535.
+                 */
+                port: number;
+                /**
+                 * The username to connect to the proxy. Omitted, null or empty credentials select unauthenticated access when both credentials are absent. SOCKS5 requires both a non-empty username and password for authentication, each at most 255 bytes.
+                 */
+                username?: string | null;
+                /**
+                 * The password to connect to the proxy. Omitted, null or empty credentials select unauthenticated access when both credentials are absent. SOCKS5 requires both a non-empty username and password for authentication, each at most 255 bytes. HTTP Basic authentication permits an empty username or password.
+                 */
+                password?: string | null;
+                /**
+                 * The protocol of the proxy. Defaults to `https`.
+                 * - `https` is HTTPS.
+                 * - `http` is HTTP.
+                 * - `socks5` is SOCKS5.
+                 * - `socks4` is SOCKS4.
+                 */
+                protocol?: 'https' | 'http' | 'socks5' | 'socks4';
+            } | Array<string> | undefined;
+        };
+        /**
+         * Authenticate an Outlook account.
+         */
+        provider: 'outlook';
+        /**
+         * The identifier (email address, user principal name, or object ID) of a delegated or shared mailbox to connect instead of the authenticating user’s own mailbox. The user must have delegated access. The Microsoft OAuth configuration must include Mail.Read.Shared or Mail.ReadWrite.Shared, and User.ReadBasic.All.
+         */
+        mailbox_id?: string;
     } | {
         /**
          * The provider to authenticate with.
@@ -92512,6 +93291,10 @@ export type StartAuthIntentResponses = {
             custom_data?: {
                 [key: string]: string;
             };
+            /**
+             * The identifier of the delegated or shared mailbox this account follows instead of the authenticating user’s own mailbox, for providers that support it.
+             */
+            mailbox_id?: string;
         };
         /**
          * Sync details if the account has initial sync enabled.
@@ -92588,7 +93371,7 @@ export type CreateAuthLinkData = {
          */
         config?: {
             /**
-             * Oauth authentication configuration.
+             * Google configuration for Hosted Auth.
              */
             google?: {
                 /**
@@ -92654,7 +93437,7 @@ export type CreateAuthLinkData = {
                 } | Array<string> | undefined;
             };
             /**
-             * Oauth authentication configuration.
+             * Outlook configuration for Hosted Auth.
              */
             outlook?: {
                 /**
@@ -92692,32 +93475,10 @@ export type CreateAuthLinkData = {
                  * The final list of authorizations to request from the Provider. Use this field to expand or narrow the scope of API access. For example, if your application only uses the Calendar API, you may request authorization solely for the calendar, excluding email access for providers like Google. Make sure to give only authorizations accepted by your registered provider application. For a new account, omitting this field requests the authorizations defined in the Provider OAuth settings. For a reconnect, omitting it preserves already granted authorizations and adds the authorizations currently defined in the Provider OAuth settings.
                  */
                 oauth_scope?: Array<string>;
-                [key: string]: unknown | {
-                    /**
-                     * The hostname or IP address of the proxy, without a scheme, port, path or credentials. Enclose IPv6 addresses in brackets.
-                     */
-                    host: string;
-                    /**
-                     * The port of the proxy, between 1 and 65535.
-                     */
-                    port: number;
-                    /**
-                     * The username to connect to the proxy. Omitted, null or empty credentials select unauthenticated access when both credentials are absent. SOCKS5 requires both a non-empty username and password for authentication, each at most 255 bytes.
-                     */
-                    username?: string | null;
-                    /**
-                     * The password to connect to the proxy. Omitted, null or empty credentials select unauthenticated access when both credentials are absent. SOCKS5 requires both a non-empty username and password for authentication, each at most 255 bytes. HTTP Basic authentication permits an empty username or password.
-                     */
-                    password?: string | null;
-                    /**
-                     * The protocol of the proxy. Defaults to `https`.
-                     * - `https` is HTTPS.
-                     * - `http` is HTTP.
-                     * - `socks5` is SOCKS5.
-                     * - `socks4` is SOCKS4.
-                     */
-                    protocol?: 'https' | 'http' | 'socks5' | 'socks4';
-                } | Array<string> | undefined;
+                /**
+                 * Shows an optional shared mailbox field before Microsoft sign-in for new Outlook connections. Requires shared mail and directory permissions.
+                 */
+                enable_delegated?: boolean;
             };
             /**
              * LinkedIn specific configuration.
@@ -93376,7 +94137,7 @@ export type CreateAuthLinkData = {
          */
         config?: {
             /**
-             * Oauth authentication configuration.
+             * Google configuration for Hosted Auth.
              */
             google?: {
                 /**
@@ -93442,7 +94203,7 @@ export type CreateAuthLinkData = {
                 } | Array<string> | undefined;
             };
             /**
-             * Oauth authentication configuration.
+             * Outlook configuration for Hosted Auth.
              */
             outlook?: {
                 /**
@@ -93480,32 +94241,10 @@ export type CreateAuthLinkData = {
                  * The final list of authorizations to request from the Provider. Use this field to expand or narrow the scope of API access. For example, if your application only uses the Calendar API, you may request authorization solely for the calendar, excluding email access for providers like Google. Make sure to give only authorizations accepted by your registered provider application. For a new account, omitting this field requests the authorizations defined in the Provider OAuth settings. For a reconnect, omitting it preserves already granted authorizations and adds the authorizations currently defined in the Provider OAuth settings.
                  */
                 oauth_scope?: Array<string>;
-                [key: string]: unknown | {
-                    /**
-                     * The hostname or IP address of the proxy, without a scheme, port, path or credentials. Enclose IPv6 addresses in brackets.
-                     */
-                    host: string;
-                    /**
-                     * The port of the proxy, between 1 and 65535.
-                     */
-                    port: number;
-                    /**
-                     * The username to connect to the proxy. Omitted, null or empty credentials select unauthenticated access when both credentials are absent. SOCKS5 requires both a non-empty username and password for authentication, each at most 255 bytes.
-                     */
-                    username?: string | null;
-                    /**
-                     * The password to connect to the proxy. Omitted, null or empty credentials select unauthenticated access when both credentials are absent. SOCKS5 requires both a non-empty username and password for authentication, each at most 255 bytes. HTTP Basic authentication permits an empty username or password.
-                     */
-                    password?: string | null;
-                    /**
-                     * The protocol of the proxy. Defaults to `https`.
-                     * - `https` is HTTPS.
-                     * - `http` is HTTP.
-                     * - `socks5` is SOCKS5.
-                     * - `socks4` is SOCKS4.
-                     */
-                    protocol?: 'https' | 'http' | 'socks5' | 'socks4';
-                } | Array<string> | undefined;
+                /**
+                 * Shows an optional shared mailbox field before Microsoft sign-in for new Outlook connections. Requires shared mail and directory permissions.
+                 */
+                enable_delegated?: boolean;
             };
             /**
              * LinkedIn specific configuration.
@@ -94293,6 +95032,10 @@ export type GetAccountResponses = {
             custom_data?: {
                 [key: string]: string;
             };
+            /**
+             * The identifier of the delegated or shared mailbox this account follows instead of the authenticating user’s own mailbox, for providers that support it.
+             */
+            mailbox_id?: string;
         };
         /**
          * Sync details if the account has initial sync enabled.
@@ -94515,6 +95258,10 @@ export type UpdateAccountResponses = {
             custom_data?: {
                 [key: string]: string;
             };
+            /**
+             * The identifier of the delegated or shared mailbox this account follows instead of the authenticating user’s own mailbox, for providers that support it.
+             */
+            mailbox_id?: string;
         };
         /**
          * Sync details if the account has initial sync enabled.
@@ -94719,6 +95466,10 @@ export type ListAccountsResponses = {
                 custom_data?: {
                     [key: string]: string;
                 };
+                /**
+                 * The identifier of the delegated or shared mailbox this account follows instead of the authenticating user’s own mailbox, for providers that support it.
+                 */
+                mailbox_id?: string;
             };
             /**
              * Sync details if the account has initial sync enabled.
